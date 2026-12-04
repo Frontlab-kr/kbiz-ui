@@ -9,10 +9,12 @@ import { DashboardPage } from './pages/DashboardPage';
 import { InquiryPage } from './pages/InquiryPage';
 import { LoginPage } from './pages/LoginPage';
 import { MemberPage } from './pages/MemberPage';
+import { MyPage } from './pages/MyPage';
 import { NoticeDetailPage } from './pages/notices/NoticeDetailPage';
 import { NoticeFormPage } from './pages/notices/NoticeFormPage';
 import { NoticeListPage } from './pages/notices/NoticeListPage';
 import { OrderPage } from './pages/OrderPage';
+import { ProductPage } from './pages/ProductPage';
 import { SignupPage } from './pages/SignupPage';
 import type { Page } from './routes';
 import { match, useRoute } from './router';
@@ -32,6 +34,7 @@ const routes: Route[] = [
   { path: '/members', title: '회원 관리', page: MemberPage },
   { path: '/orders', title: '주문 관리', page: OrderPage },
   { path: '/customers', title: '거래처 관리', page: CustomerPage },
+  { path: '/products', title: '상품 관리', page: ProductPage },
   { path: '/notices', title: '공지사항', page: NoticeListPage },
   { path: '/notices/new', title: '공지사항 등록', page: NoticeFormPage },
   { path: '/notices/:id/edit', title: '공지사항 수정', page: NoticeFormPage },
@@ -40,6 +43,8 @@ const routes: Route[] = [
   { path: '/codes', title: '공통코드 관리', page: CodePage },
   { path: '/admins', title: '관리자·권한 관리', page: AdminPage },
   { path: '/access-logs', title: '접속 이력', page: AccessLogPage },
+  { path: '/me', title: '내 정보', page: MyPage },
+  { path: '/me/password', title: '비밀번호 변경', page: MyPage },
 ];
 
 function resolve(path: string) {

@@ -1,0 +1,35 @@
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--kb-space-sm);
+}
+.product-bulk {
+  display: inline-flex;
+  gap: var(--kb-space-xs);
+}
+.product-dirty {
+  color: var(--kb-status-warning-text);
+  font-size: var(--kb-font-size-sm);
+  font-weight: var(--kb-font-weight-semibold);
+  white-space: nowrap;
+}
+.product-low {
+  color: var(--kb-color-error);
+  font-weight: var(--kb-font-weight-semibold);
+}
+.product-form {
+  display: grid;
+  gap: var(--kb-space-xl);
+}
+.product-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kb-space-lg);
+}
+.product-preview {
+  margin: 0;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+}

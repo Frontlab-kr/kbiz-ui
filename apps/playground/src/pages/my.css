@@ -1,0 +1,57 @@
+.my-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--kb-space-xl);
+  align-items: start;
+  margin-top: var(--kb-space-xl);
+}
+@media (max-width: 900px) {
+  .my-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.my-form {
+  display: grid;
+  gap: var(--kb-space-xl);
+}
+.my-form--spaced {
+  margin-top: var(--kb-space-xl);
+}
+.my-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.my-note {
+  margin: var(--kb-space-lg) 0 0;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+}
+.my-rules {
+  display: grid;
+  gap: var(--kb-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--kb-color-text-secondary);
+}
+.my-rules li {
+  display: flex;
+  align-items: center;
+  gap: var(--kb-space-md);
+}
+.my-rules li.is-ok {
+  color: var(--kb-color-success);
+  font-weight: var(--kb-font-weight-semibold);
+}
+.my-rule-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--kb-color-bg-muted);
+  font-size: 12px;
+}
+.is-ok .my-rule-mark {
+  background: var(--kb-status-new-bg);
+}

@@ -95,6 +95,8 @@ export function AdminLayout({ path, children }: { path: string; children: ReactN
                 ],
                 onClick: ({ key }) => {
                   if (key === 'logout') navigate('/login');
+                  else if (key === 'me') navigate('/me');
+                  else if (key === 'password') navigate('/me/password');
                 },
               }}
             >

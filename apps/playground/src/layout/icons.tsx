@@ -7,6 +7,7 @@ import {
   Forum,
   Group,
   History,
+  Inventory2,
   Logout,
   Menu,
   ShoppingCart,
@@ -23,6 +24,7 @@ export const icons = {
   code: <DataTable size={18} />,
   shield: <AdminPanelSettings size={18} />,
   history: <History size={18} />,
+  product: <Inventory2 size={18} />,
   logout: <Logout size={18} />,
   menu: <Menu size={20} />,
 };
