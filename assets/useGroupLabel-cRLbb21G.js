@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{Ivn as t}from"./index-BxVuiEI_.js";var n=e(t(),1);function r(e,t){let[r,i]=(0,n.useState)();return(0,n.useLayoutEffect)(()=>{if(!e||t)return;let n=e.replace(/["\\]/g,`\\$&`),r=document.querySelector(`label[for="${n}"]`);r&&(r.id||=`${e}-label`,i(r.id))},[e,t]),t??r}export{r as t};
