@@ -1,0 +1,1 @@
+import{E as e,j as t,k as n}from"./index-U4CCh3s-.js";var r=t(n(),1);e();var i=Object.defineProperty,a=(e,t)=>i(e,`name`,{value:t,configurable:!0}),o={LTR:`ltr`,RTL:`rtl`},s=r.createContext(void 0);function c(e){let t=r.useContext(s);return e||t||o.LTR}a(c,`useDirection`);export{c as t};
