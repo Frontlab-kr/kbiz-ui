@@ -95,8 +95,8 @@ function SearchPanelRoot({
     if (!el || typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(() => {
       const w = el.clientWidth;
-      setStacked(w < 640);
-      setFit(Math.max(1, Math.floor((w - 200) / 360)));
+      setStacked(w < 690);
+      setFit(Math.max(1, Math.floor((w - 250) / 360)));
     });
     ro.observe(el);
     return () => ro.disconnect();
