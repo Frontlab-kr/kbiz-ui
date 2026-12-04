@@ -5,6 +5,8 @@ import { KeyTable, Section, SubSection } from '../../../doc/DocPage';
 import { PropsTable } from '../../../doc/PropsTable';
 import Basic from './examples/Basic';
 import basicSrc from './examples/Basic.tsx?raw';
+import CheckAll from './examples/CheckAll';
+import checkAllSrc from './examples/CheckAll.tsx?raw';
 import Group from './examples/Group';
 import groupSrc from './examples/Group.tsx?raw';
 import SelectAll from './examples/SelectAll';
@@ -44,7 +46,14 @@ export default function CheckboxDoc() {
         </SubSection>
         <SubSection id="select-all" title="전체 선택">
           <p>
-            일부만 골랐을 때는 <code>indeterminate</code>로 "일부 선택"을 보여 줍니다.
+            CheckboxGroup에 <code>checkAll</code>을 주면 맨 앞에 "전체" 체크박스가 붙습니다(문자열을 주면 그 글자가 라벨). 일부만 고르면 "일부 선택"(–)으로
+            보이고, 누르면 비활성이 아닌 선택지를 모두 고르거나 모두 풉니다.
+          </p>
+          <Demo code={checkAllSrc} label="checkAll 예제 코드">
+            <CheckAll />
+          </Demo>
+          <p>
+            전체 선택을 묶음과 떨어진 곳에 두려면 Checkbox의 <code>indeterminate</code>로 직접 만듭니다.
           </p>
           <Demo code={selectAllSrc} label="전체 선택 예제 코드">
             <SelectAll />

@@ -1,4 +1,5 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
+import { Tooltip } from '../Tooltip/Tooltip';
 import { cx } from '../utils/cx';
 import { FormFieldContext } from './context';
 import styles from './FormField.module.css';
@@ -21,6 +22,15 @@ export interface FormFieldProps {
   layout?: 'vertical' | 'horizontal';
   /** `horizontal`일 때 라벨 너비. @default 96 */
   labelWidth?: number | string;
+  /** `horizontal`일 때 라벨 정렬. 라벨 끝을 입력 상자에 붙이는 화면은 `right`를 쓴다. @default 'left' */
+  labelAlign?: 'left' | 'right';
+  /** 라벨 뒤에 쌍점(:)을 붙인다. @default false */
+  colon?: boolean;
+  /**
+   * 라벨 옆 도움말 아이콘의 말풍선 내용. 마우스를 올리거나 아이콘에 포커스하면 보인다.
+   * 꼭 알아야 하는 내용은 말풍선 대신 `help`에 쓴다.
+   */
+  tooltip?: ReactNode;
   /** 입력 요소 id를 직접 정한다. 없으면 자동으로 만든다. */
   htmlFor?: string;
   className?: string;
@@ -42,6 +52,9 @@ export function FormField({
   disabled = false,
   layout = 'vertical',
   labelWidth,
+  labelAlign = 'left',
+  colon = false,
+  tooltip,
   htmlFor,
   className,
   style,
@@ -63,17 +76,35 @@ export function FormField({
       value={{ id, describedBy: [errorId, helpId].filter(Boolean).join(' ') || undefined, invalid, required, disabled }}
     >
       <div
-        className={cx(styles.root, layout === 'horizontal' && styles.horizontal, disabled && styles.disabled, className)}
+        className={cx(
+          styles.root,
+          layout === 'horizontal' && styles.horizontal,
+          layout === 'horizontal' && labelAlign === 'right' && styles.labelRight,
+          disabled && styles.disabled,
+          className,
+        )}
         style={rootStyle}
       >
-        <label id={`${id}-label`} className={styles.label} htmlFor={id}>
-          {label}
-          {required && (
-            <span className={styles.required} aria-hidden="true">
-              *
-            </span>
+        <div className={styles.labelWrap}>
+          <label id={`${id}-label`} className={cx(styles.label, colon && styles.colon)} htmlFor={id}>
+            {label}
+            {required && (
+              <span className={styles.required} aria-hidden="true">
+                *
+              </span>
+            )}
+          </label>
+          {tooltip != null && tooltip !== false && (
+            <Tooltip title={tooltip}>
+              <button type="button" className={styles.tooltipIcon} aria-label={typeof label === 'string' ? `${label} 도움말` : '도움말'}>
+                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                  <path d="M6.3 6.2a1.8 1.8 0 1 1 2.5 1.7c-.5.2-.8.6-.8 1.1v.4M8 11.3v.1" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                </svg>
+              </button>
+            </Tooltip>
           )}
-        </label>
+        </div>
         <div className={styles.control}>
           {children}
           {invalid && (

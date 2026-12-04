@@ -1,0 +1,69 @@
+.root {
+  --_h: 8px;
+  --_fill: var(--kb-color-primary);
+  --_text: var(--kb-color-text-secondary);
+
+  display: flex;
+  align-items: center;
+  gap: var(--kb-space-md);
+  min-width: 0;
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  line-height: var(--kb-line-height-tight);
+  word-break: keep-all;
+}
+
+.small {
+  --_h: 4px;
+
+  font-size: var(--kb-font-size-sm);
+}
+
+.success {
+  --_fill: var(--kb-color-success);
+  --_text: var(--kb-color-success);
+}
+
+.exception {
+  --_fill: var(--kb-color-error);
+  --_text: var(--kb-color-error);
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  min-width: 40px;
+  height: var(--_h);
+  overflow: hidden;
+  border-radius: var(--kb-radius-full);
+  /* 막대 바탕도 배경과 구분되도록(비텍스트 대비) 테두리색을 쓴다 */
+  background: var(--kb-color-border-subtle);
+}
+
+.bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--_fill);
+  transition: width var(--kb-duration-normal) ease;
+}
+
+.info {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  min-width: 3.5em;
+  color: var(--_text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

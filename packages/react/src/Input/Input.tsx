@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useId, useImperativeHandle, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { useFieldProps } from '../FormField/context';
 import { cx } from '../utils/cx';
 import styles from './Input.module.css';
@@ -17,6 +17,8 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   suffix?: ReactNode;
   /** 값이 있을 때 지우기 버튼을 보여 준다. 지우면 `onChange`가 빈 값으로 호출된다. */
   allowClear?: boolean;
+  /** 글자 수 표시. `maxLength`가 있으면 `12 / 50` 형식이고, 최대 글자 수를 화면 낭독기에도 알려 준다. */
+  showCount?: boolean;
 }
 
 /** React가 onChange를 받도록 값을 바꾸고 input 이벤트를 보낸다. */
@@ -38,6 +40,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     prefix,
     suffix,
     allowClear = false,
+    showCount = false,
     className,
     style,
     disabled,
@@ -53,13 +56,22 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const inputRef = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => inputRef.current!);
 
-  const field = useFieldProps({ ...rest, disabled, invalid: status === 'error' });
+  const countId = `kb-input-count-${useId()}`;
+  const maxLength = rest.maxLength;
+  const hasLimitHint = showCount && maxLength !== undefined;
+  const field = useFieldProps({
+    ...rest,
+    'aria-describedby': [rest['aria-describedby'], hasLimitHint ? countId : undefined].filter(Boolean).join(' ') || undefined,
+    disabled,
+    invalid: status === 'error',
+  });
   const isDisabled = field.disabled ?? false;
   const resolvedStatus: InputStatus | undefined = field.invalid ? 'error' : status;
 
   // 지우기 버튼 표시를 위해 비제어 입력의 값 유무를 추적한다.
-  const [hasValue, setHasValue] = useState(() => String(value ?? defaultValue ?? '') !== '');
-  const showClear = allowClear && !isDisabled && !readOnly && (value !== undefined ? String(value) !== '' : hasValue);
+  const [innerLength, setInnerLength] = useState(() => String(value ?? defaultValue ?? '').length);
+  const length = value !== undefined && value !== null ? String(value).length : innerLength;
+  const showClear = allowClear && !isDisabled && !readOnly && length > 0;
 
   return (
     <span
@@ -95,7 +107,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         value={value}
         defaultValue={defaultValue}
         onChange={(e) => {
-          setHasValue(e.target.value !== '');
+          setInnerLength(e.target.value.length);
           onChange?.(e);
         }}
       />
@@ -117,6 +129,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             <path d="m1.5 1.5 7 7m0-7-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </button>
+      )}
+      {showCount && (
+        <span className={cx(styles.count, maxLength !== undefined && length > maxLength && styles.countOver)} aria-hidden="true">
+          {maxLength !== undefined ? `${length.toLocaleString()} / ${maxLength.toLocaleString()}` : length.toLocaleString()}
+        </span>
+      )}
+      {hasLimitHint && (
+        <span id={countId} className={styles.srOnly}>
+          최대 {maxLength.toLocaleString()}자
+        </span>
       )}
       {suffix != null && <span className={styles.affix}>{suffix}</span>}
     </span>

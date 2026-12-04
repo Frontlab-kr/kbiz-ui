@@ -5,8 +5,12 @@ import { KeyTable, Section, SubSection } from '../../../doc/DocPage';
 import { PropsTable } from '../../../doc/PropsTable';
 import Basic from './examples/Basic';
 import basicSrc from './examples/Basic.tsx?raw';
+import Card from './examples/Card';
+import cardSrc from './examples/Card.tsx?raw';
 import Controlled from './examples/Controlled';
 import controlledSrc from './examples/Controlled.tsx?raw';
+import Editable from './examples/Editable';
+import editableSrc from './examples/Editable.tsx?raw';
 import Small from './examples/Small';
 import smallSrc from './examples/Small.tsx?raw';
 
@@ -48,6 +52,28 @@ export default function TabsDoc() {
             </div>
           </Demo>
         </SubSection>
+        <SubSection id="card" title="카드형">
+          <p>
+            <code>type="card"</code>는 탭을 카드 모양으로 그립니다. 상세 영역이 테두리 상자 안에 있을 때 어울립니다.
+          </p>
+          <Demo code={cardSrc} label="카드형 예제 코드">
+            <div style={{ width: '100%', maxWidth: 560 }}>
+              <Card />
+            </div>
+          </Demo>
+        </SubSection>
+        <SubSection id="editable" title="닫기·추가 (여러 화면 열기)">
+          <p>
+            <code>type="editable-card"</code>는 탭마다 닫기 버튼과 추가(+) 버튼을 둡니다. 메뉴를 누를 때마다 화면을 탭으로 여는 업무 시스템에 씁니다.
+            닫거나 추가하면 <code>onEdit(key, 'remove' | 'add')</code>가 불리므로 <code>items</code>를 직접 고칩니다. 열린 탭을 닫으면 이웃 탭으로{' '}
+            <code>onChange</code>가 먼저 불립니다. 닫으면 안 되는 탭은 <code>closable: false</code>로 둡니다.
+          </p>
+          <Demo code={editableSrc} label="닫기·추가 예제 코드">
+            <div style={{ width: '100%', maxWidth: 560 }}>
+              <Editable />
+            </div>
+          </Demo>
+        </SubSection>
         <SubSection id="small" title="작은 크기">
           <Demo code={smallSrc} label="작은 크기 예제 코드">
             <div style={{ width: '100%', maxWidth: 560 }}>
@@ -67,8 +93,13 @@ export default function TabsDoc() {
             ['← / →', '이전·다음 탭으로 이동합니다(끝에서 처음으로 돌아감).'],
             ['Home / End', '첫 탭·마지막 탭으로 이동합니다.'],
             ['Enter / Space', '`manual` 모드에서 포커스한 탭을 선택합니다.'],
+            ['Delete / Backspace', '닫을 수 있는 탭을 닫습니다. 포커스는 이웃 탭으로 옮겨집니다.'],
           ]}
         />
+        <p>
+          닫기 버튼은 마우스용입니다. <code>tablist</code> 안에는 탭만 둘 수 있으므로 닫기 버튼은 접근성 트리에서 빼고, 키보드·화면 낭독기 사용자는
+          탭에서 Delete로 닫습니다(탭에 <code>aria-keyshortcuts="Delete"</code>로 알림). 추가 버튼은 탭 목록 밖의 일반 버튼입니다.
+        </p>
       </Section>
 
       <Section id="api" title="API">

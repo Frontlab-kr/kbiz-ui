@@ -1,0 +1,59 @@
+/* transform 없이 위치를 잡는다(안쪽 position: fixed 팝업의 기준이 어긋나지 않게). */
+.content {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: var(--kb-z-index-modal);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: calc(100vw - 32px);
+  background: var(--kb-color-bg);
+  box-shadow: var(--kb-shadow-lg);
+  color: var(--kb-color-text);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  word-break: keep-all;
+  animation: var(--kb-duration-normal) ease-out both;
+}
+
+.content:focus {
+  outline: none;
+}
+
+.right {
+  right: 0;
+  animation-name: kb-drawer-in-right;
+}
+
+.left {
+  left: 0;
+  animation-name: kb-drawer-in-left;
+}
+
+.extra {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--kb-space-sm);
+}
+
+@keyframes kb-drawer-in-right {
+  from {
+    right: -32px;
+    opacity: 0;
+  }
+}
+
+@keyframes kb-drawer-in-left {
+  from {
+    left: -32px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    animation: none;
+  }
+}

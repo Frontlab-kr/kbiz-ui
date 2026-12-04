@@ -106,4 +106,47 @@ describe('Toast', () => {
     });
     await expectNoA11yViolations(document.body);
   });
+
+  it('duration 0은 닫을 때까지 남고, key로 닫으면 onClose를 부른다', async () => {
+    setup();
+    const onClose = vi.fn();
+    act(() => {
+      api.warning('승인 대기 중입니다.', { key: 'wait', duration: 0, onClose });
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(60000);
+    });
+    expect(screen.getAllByText('승인 대기 중입니다.').length).toBeGreaterThan(0);
+    act(() => api.dismiss('wait'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      vi.advanceTimersByTime(500);
+    });
+    expect(screen.queryAllByText('승인 대기 중입니다.')).toHaveLength(0);
+  });
+
+  it('실행 버튼을 누르면 동작하고 알림이 닫힌다', async () => {
+    setup();
+    const undo = vi.fn();
+    const onClose = vi.fn();
+    act(() => {
+      api.success('3건 삭제했습니다.', { action: { label: '실행 취소', onClick: undo }, duration: 0, onClose });
+    });
+    await userEvent.click(screen.getByRole('button', { name: '실행 취소' }));
+    expect(undo).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      vi.advanceTimersByTime(500);
+    });
+    expect(screen.queryByRole('button', { name: '실행 취소' })).not.toBeInTheDocument();
+  });
+
+  it('실행 버튼이 있어도 접근성 위반이 없다', async () => {
+    const { baseElement } = setup();
+    act(() => {
+      api.success('3건 삭제했습니다.', { action: { label: '실행 취소', onClick: () => {}, altText: '휴지통에서 되돌릴 수 있습니다' }, duration: 0 });
+    });
+    const region = baseElement.querySelector('[role="region"]')!;
+    await expectNoA11yViolations(region);
+  });
 });

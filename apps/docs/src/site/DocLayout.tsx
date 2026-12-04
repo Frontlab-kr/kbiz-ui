@@ -51,6 +51,8 @@ export function DocLayout({ theme, onThemeChange }: { theme: ThemeState; onTheme
                 </p>
                 <h1>{doc.title}</h1>
                 <p className="lead">{doc.description}</p>
+                {/* 맨 위 대표 예제 안의 제목(h3 등)이 h1 바로 다음에 오지 않게 보이지 않는 h2를 둔다. */}
+                {Page && <h2 className="sr-only">대표 예제</h2>}
                 {Page ? (
                   <Suspense fallback={<p className="loading">불러오는 중…</p>}>
                     <Page />

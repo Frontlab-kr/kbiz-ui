@@ -6,3 +6,43 @@
 .left input {
   text-align: left;
 }
+
+/* 늘리기·줄이기 버튼 */
+.root.withControls {
+  padding-right: 0;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  height: calc(var(--kb-size-control-height) - var(--kb-border-width-default) * 2);
+  border-left: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+}
+
+.spin {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--kb-color-text-secondary);
+  cursor: pointer;
+}
+
+.spin + .spin {
+  border-top: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+}
+
+.spin:hover:not(:disabled) {
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text);
+}
+
+.spin:disabled {
+  color: var(--kb-color-text-disabled);
+  cursor: not-allowed;
+}

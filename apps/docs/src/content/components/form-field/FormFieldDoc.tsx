@@ -11,6 +11,8 @@ import Validation from './examples/Validation';
 import validationSrc from './examples/Validation.tsx?raw';
 import Vertical from './examples/Vertical';
 import verticalSrc from './examples/Vertical.tsx?raw';
+import LabelAlign from './examples/LabelAlign';
+import labelAlignSrc from './examples/LabelAlign.tsx?raw';
 
 const customSrc = `import { useFormField } from '@kbiz-ui/react';
 
@@ -76,6 +78,12 @@ export default function FormFieldDoc() {
             <code>useFormField</code>로 연결 정보를 받아 이 시스템에 없는 입력 요소도 FormField에 넣을 수 있습니다.
           </p>
           <CodeBlock label="직접 만든 입력 연결 코드" code={customSrc} />
+        </SubSection>
+        <SubSection id="label-align" title="라벨 정렬·도움말 아이콘">
+          <p>가로 배치에서 <code>labelAlign="right"</code>는 라벨 끝을 입력 상자에 붙이고, <code>colon</code>은 쌍점을 붙입니다. <code>tooltip</code>을 주면 라벨 옆에 도움말 아이콘이 생기고 마우스를 올리거나 포커스하면 설명이 뜹니다. 꼭 알아야 하는 내용은 <code>help</code>로 화면에 보입니다.</p>
+          <Demo code={labelAlignSrc} label="라벨 정렬 예제 코드">
+            <LabelAlign />
+          </Demo>
         </SubSection>
       </Section>
 

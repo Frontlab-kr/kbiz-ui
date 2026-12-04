@@ -99,4 +99,45 @@ describe('Button', () => {
       message: expect.stringMatching(/button-name/),
     });
   });
+
+  describe('href', () => {
+    it('링크로 그리고 새 창이면 rel을 붙인다', () => {
+      render(
+        <Button href="/help" target="_blank">
+          도움말
+        </Button>,
+      );
+      const link = screen.getByRole('link', { name: '도움말' });
+      expect(link).toHaveAttribute('href', '/help');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    });
+
+    it('비활성이면 이동하지 않고 aria-disabled를 붙인다', async () => {
+      const onClick = vi.fn();
+      render(
+        <Button href="/help" disabled onClick={onClick}>
+          도움말
+        </Button>,
+      );
+      const link = screen.getByRole('link', { name: '도움말' });
+      expect(link).not.toHaveAttribute('href');
+      expect(link).toHaveAttribute('aria-disabled', 'true');
+      await userEvent.click(link);
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it('접근성 위반이 없다', async () => {
+      const { container } = render(
+        <>
+          <Button href="/a" type="primary">
+            이동
+          </Button>
+          <Button href="/b" disabled>
+            비활성
+          </Button>
+        </>,
+      );
+      await expectNoA11yViolations(container);
+    });
+  });
 });

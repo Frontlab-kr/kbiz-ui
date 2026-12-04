@@ -12,6 +12,8 @@ import Precision from './examples/Precision';
 import precisionSrc from './examples/Precision.tsx?raw';
 import Range from './examples/Range';
 import rangeSrc from './examples/Range.tsx?raw';
+import Controls from './examples/Controls';
+import controlsSrc from './examples/Controls.tsx?raw';
 
 const heroSrc = `<FormField label="공급가액" required>
   <NumberInput defaultValue={1500000} min={0} suffix="원" />
@@ -70,6 +72,12 @@ export default function NumberInputDoc() {
           </p>
           <Demo code={formSrc} label="폼 제출 예제 코드">
             <Form />
+          </Demo>
+        </SubSection>
+        <SubSection id="controls" title="늘리기·줄이기 버튼">
+          <p><code>controls</code>를 주면 오른쪽에 ▲▼ 버튼이 생깁니다. 키보드는 ↑↓(Shift와 함께 10배)로 같은 일을 하므로 버튼은 Tab 순서에서 빠집니다. 범위 끝에서는 해당 버튼이 막힙니다.</p>
+          <Demo code={controlsSrc} label="늘리기·줄이기 예제 코드">
+            <Controls />
           </Demo>
         </SubSection>
       </Section>

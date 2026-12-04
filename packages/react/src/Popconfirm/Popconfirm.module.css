@@ -1,0 +1,31 @@
+.content {
+  max-width: min(320px, calc(100vw - 16px));
+  padding: var(--kb-space-md);
+}
+
+.message {
+  display: flex;
+  gap: var(--kb-space-sm);
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--kb-color-warning);
+}
+
+.title {
+  font-weight: var(--kb-font-weight-semibold);
+}
+
+.description {
+  margin-top: var(--kb-space-xs);
+  color: var(--kb-color-text-secondary);
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--kb-space-sm);
+  margin-top: var(--kb-space-md);
+}

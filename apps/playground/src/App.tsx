@@ -5,16 +5,22 @@ import {
   Combobox,
   DatePicker,
   DateRangePicker,
+  Descriptions,
   Dialog,
+  DropdownButton,
   FormField,
   Input,
   NumberInput,
+  Progress,
   RadioGroup,
   Select,
   Switch,
   Tabs,
+  Tag,
   Textarea,
   ToastProvider,
+  Upload,
+  type UploadFile,
   useToast,
 } from '@kbiz-ui/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -58,6 +64,8 @@ type Confirm = { title: string; description: string; okText: string; danger?: bo
 function CustomerPage() {
   const toast = useToast();
   const grid = useRef<DataGridRef<Customer>>(null);
+  // 첨부 파일은 예제라 화면 안에만 둔다(실제로는 저장할 때 FormData로 서버에 보낸다).
+  const [files, setFiles] = useState<Record<string, UploadFile[]>>({});
   const fileInput = useRef<HTMLInputElement>(null);
 
   const [query, setQuery] = useState<CustomerQuery>(emptyQuery);
@@ -191,6 +199,59 @@ function CustomerPage() {
             ),
           },
           {
+            key: 'status',
+            label: '거래 현황',
+            children: (
+              <div className="detail-status">
+                <Descriptions
+                  aria-label="거래 현황"
+                  column={1}
+                  size="small"
+                  labelWidth={84}
+                  items={[
+                    {
+                      label: '상태',
+                      children: (
+                        <Tag color={r.active ? 'success' : 'default'}>{r.active ? '거래 중' : '거래 중지'}</Tag>
+                      ),
+                    },
+                    { label: '여신한도', children: `${r.limit.toLocaleString('ko-KR')}원` },
+                    { label: '미수금', children: `${r.balance.toLocaleString('ko-KR')}원` },
+                    {
+                      label: '여신 사용률',
+                      children: (
+                        <Progress
+                          aria-label="여신 사용률"
+                          size="small"
+                          percent={r.limit ? Math.round((r.balance / r.limit) * 100) : 0}
+                          status={r.limit && r.balance / r.limit >= 0.9 ? 'exception' : 'normal'}
+                        />
+                      ),
+                    },
+                    { label: '등록일', children: r.since.replaceAll('-', '.') },
+                  ]}
+                />
+              </div>
+            ),
+          },
+          {
+            key: 'files',
+            label: `첨부 파일${files[current.key]?.length ? ` (${files[current.key]!.length})` : ''}`,
+            children: (
+              <FormField label="첨부 파일" help="사업자등록증·통장 사본 등. 파일당 10MB까지">
+                <Upload
+                  drag
+                  multiple
+                  maxCount={5}
+                  maxSize={10 * 1024 * 1024}
+                  accept=".pdf,.jpg,.png,.xlsx"
+                  fileList={files[current.key] ?? []}
+                  onChange={(list) => setFiles((prev) => ({ ...prev, [current.key]: list }))}
+                />
+              </FormField>
+            ),
+          },
+          {
             key: 'memo',
             label: '비고',
             children: (
@@ -203,7 +264,7 @@ function CustomerPage() {
       />
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [current]);
+  }, [current, files]);
 
   return (
     <div className="page" data-density={compact ? 'compact' : 'default'}>
@@ -219,8 +280,21 @@ function CustomerPage() {
             <Button danger onClick={remove}>
               삭제
             </Button>
-            <Button onClick={() => grid.current!.exportExcel({ fileName: '거래처목록', sheetName: '거래처' })}>엑셀 다운로드</Button>
-            <Button onClick={() => fileInput.current!.click()}>엑셀 업로드</Button>
+            <DropdownButton
+              onClick={() => grid.current!.exportExcel({ fileName: '거래처목록', sheetName: '거래처' })}
+              menu={{
+                items: [
+                  { key: 'selected', label: '선택한 행만 다운로드' },
+                  { key: 'upload', label: '엑셀 업로드' },
+                ],
+                onClick: ({ key }) => {
+                  if (key === 'selected') void grid.current!.exportExcel({ fileName: '거래처목록', sheetName: '거래처', selectedOnly: true });
+                  if (key === 'upload') fileInput.current!.click();
+                },
+              }}
+            >
+              엑셀 다운로드
+            </DropdownButton>
             <Button type="primary" onClick={save}>
               저장
             </Button>
@@ -293,7 +367,11 @@ function CustomerPage() {
             rowNumber
             summary
             loading={loading}
-            height={480}
+            height={520}
+            filterable
+            columnSettings
+            stateKey="playground-customers"
+            pagination={{ pageSize: 50, showSizeChanger: true, pageSizeOptions: [20, 50, 100] }}
             newRow={() => ({ code: '', name: '', kind: 'B' as const, owner: '', phone: '', limit: 0, balance: 0, since: new Date().toISOString().slice(0, 10), active: true, memo: '' })}
             onRowsChange={(all) => setDirty(all.some((r) => r.status))}
             onActiveRowChange={(row, key) => setCurrent(row && key ? { key, row } : null)}

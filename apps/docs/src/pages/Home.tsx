@@ -166,7 +166,7 @@ export function Home({ theme, onThemeChange }: { theme: ThemeState; onThemeChang
                 </tr>
                 <tr>
                   <th scope="row"><code>@kbiz-ui/react</code></th>
-                  <td>기본 컴포넌트 (버튼·입력·선택·날짜·탭·대화상자·알림 등)</td>
+                  <td>기본 컴포넌트 (버튼·입력·선택·날짜·시간·표시·피드백·탐색·오버레이 등)</td>
                   <td>사용 가능</td>
                 </tr>
                 <tr>

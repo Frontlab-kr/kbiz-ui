@@ -73,4 +73,18 @@ describe('Input', () => {
     );
     await expectNoA11yViolations(container);
   });
+
+  it('showCount는 글자 수를 보여 주고 최대 글자 수를 설명으로 연결한다', async () => {
+    render(<Input aria-label="거래처명" showCount maxLength={10} defaultValue="한빛" />);
+    const input = screen.getByRole('textbox');
+    expect(screen.getByText('2 / 10')).toHaveAttribute('aria-hidden', 'true');
+    expect(input).toHaveAccessibleDescription('최대 10자');
+    await userEvent.type(input, '상사');
+    expect(screen.getByText('4 / 10')).toBeInTheDocument();
+  });
+
+  it('showCount 접근성 위반이 없다', async () => {
+    const { container } = render(<Input aria-label="거래처명" showCount maxLength={10} />);
+    await expectNoA11yViolations(container);
+  });
 });

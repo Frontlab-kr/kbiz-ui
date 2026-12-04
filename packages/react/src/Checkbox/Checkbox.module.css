@@ -93,3 +93,17 @@
   flex-direction: column;
   align-items: flex-start;
 }
+
+/* 전체 선택: 선택지와 구분선으로 나눈다 */
+.checkAll {
+  padding-right: var(--kb-space-lg);
+  border-right: var(--kb-border-width-default) solid var(--kb-color-border);
+}
+
+.vertical .checkAll {
+  width: 100%;
+  padding-right: 0;
+  padding-bottom: var(--kb-space-xs);
+  border-right: 0;
+  border-bottom: var(--kb-border-width-default) solid var(--kb-color-border);
+}

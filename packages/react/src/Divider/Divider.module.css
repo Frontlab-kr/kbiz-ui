@@ -1,0 +1,48 @@
+.horizontal {
+  height: 0;
+  margin: var(--kb-space-lg) 0;
+  border-top: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+}
+
+.vertical {
+  display: inline-block;
+  width: 0;
+  height: 0.9em;
+  margin: 0 var(--kb-space-md);
+  border-left: var(--kb-border-width-default) solid var(--kb-color-border);
+  vertical-align: middle;
+}
+
+.withText {
+  display: flex;
+  align-items: center;
+  gap: var(--kb-space-md);
+  margin: var(--kb-space-lg) 0;
+  color: var(--kb-color-text);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  font-weight: var(--kb-font-weight-semibold);
+  word-break: keep-all;
+}
+
+.withText::before,
+.withText::after {
+  flex: 1;
+  border-top: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  content: '';
+}
+
+.left::before {
+  flex: 0 0 var(--kb-space-xl);
+}
+
+.text > :is(h1, h2, h3, h4, h5, h6, p) {
+  margin: 0;
+  font: inherit;
+}
+
+.dashed,
+.dashed::before,
+.dashed::after {
+  border-style: dashed;
+}

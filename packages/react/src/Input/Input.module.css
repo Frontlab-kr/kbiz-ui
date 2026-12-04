@@ -137,3 +137,104 @@
   height: var(--kb-size-control-height-lg);
   font-size: var(--kb-font-size-lg);
 }
+
+/* 글자 수 */
+.count {
+  flex: none;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.countOver {
+  color: var(--kb-color-error);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 입력 안에 붙는 작은 버튼(검색·비밀번호 보기) */
+.innerButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kb-radius-sm);
+  background: transparent;
+  color: var(--kb-color-text-secondary);
+  cursor: pointer;
+}
+
+.innerButton:hover {
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text);
+}
+
+.innerButton:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: 1px;
+}
+
+.innerButton:disabled {
+  color: var(--kb-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.innerButton:disabled:hover {
+  background: transparent;
+}
+
+/* 조회 버튼이 붙은 검색 입력 */
+.group {
+  display: inline-flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.group > .root {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.group > .root:focus-within {
+  position: relative;
+  z-index: 1;
+}
+
+.groupButton {
+  flex: none;
+  margin-left: calc(var(--kb-border-width-default) * -1);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.spin {
+  animation: kb-input-spin 0.8s linear infinite;
+}
+
+@keyframes kb-input-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 2.4s;
+  }
+}

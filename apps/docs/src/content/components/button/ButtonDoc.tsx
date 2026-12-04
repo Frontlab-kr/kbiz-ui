@@ -20,6 +20,8 @@ import Toolbar from './examples/Toolbar';
 import toolbarSrc from './examples/Toolbar.tsx?raw';
 import Types from './examples/Types';
 import typesSrc from './examples/Types.tsx?raw';
+import LinkButton from './examples/LinkButton';
+import linkButtonSrc from './examples/LinkButton.tsx?raw';
 
 export default function ButtonDoc() {
   return (
@@ -89,6 +91,12 @@ export default function ButtonDoc() {
           </p>
           <Demo code={submitSrc} label="폼 제출 예제 코드">
             <Submit />
+          </Demo>
+        </SubSection>
+        <SubSection id="link" title="링크 버튼">
+          <p><code>href</code>를 주면 <code>&lt;a&gt;</code>로 그립니다. 화면 이동은 링크, 동작 실행은 버튼으로 구분해야 화면 낭독기 사용자가 결과를 예상할 수 있습니다. 새 창(<code>target="_blank"</code>)이면 <code>rel="noopener noreferrer"</code>가 붙고, 비활성이면 링크를 없애고 <code>aria-disabled</code>를 붙입니다. 버튼을 늘어놓을 때는 <Link to="/docs/space">Space</Link>를 씁니다.</p>
+          <Demo code={linkButtonSrc} label="링크 버튼 예제 코드">
+            <LinkButton />
           </Demo>
         </SubSection>
       </Section>

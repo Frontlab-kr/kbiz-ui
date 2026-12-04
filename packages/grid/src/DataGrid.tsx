@@ -24,12 +24,19 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type ClipboardEvent,
   type KeyboardEvent,
   type ReactElement,
   type ReactNode,
   type Ref,
 } from 'react';
+import { Pagination } from '@kbiz-ui/react';
+import { fromClipboardText, parseTSV, toClipboardText, toTSV } from './clipboard';
+import { ColumnSettings } from './ColumnSettings';
+import { applyOrder, applyVisibility, loadColumnState, saveColumnState, topId } from './columnState';
 import { CellEditor, type EditMove } from './editors';
+import { FilterInput } from './FilterInput';
+import { matchFilter, type GridFilters } from './filter';
 import { readXlsx, downloadBytes, fromSerial, writeXlsx, columnName, type XlsxValue } from './excel/xlsx';
 import { defaultAlign, formatNumber, formatValue, isEmpty, parseDate, summarize, type DateFormat } from './format';
 import * as store from './rows';
@@ -39,6 +46,7 @@ import type {
   ExcelExportOptions,
   ExcelImportOptions,
   GridColumn,
+  GridPagination,
   GridRow,
   GridValidationError,
   RowStatus,
@@ -85,6 +93,27 @@ export interface DataGridProps<T> {
   onSelectionChange?: (keys: string[], rows: T[]) => void;
   /** 행을 두 번 눌렀을 때(편집 가능한 칸이 아닐 때) */
   onRowDoubleClick?: (row: T, key: string) => void;
+  /**
+   * 페이지 나누기. `true`면 받은 데이터를 화면에서 나눈다(클라이언트 모드).
+   * `total`을 주면 서버 모드: `data`에는 현재 페이지 행만 넣고 `onChange`에서 다시 조회한다.
+   */
+  pagination?: boolean | GridPagination;
+  /** 모든 열에 헤더 아래 필터 칸을 둔다. 열마다 `filterable`로 따로 정할 수 있다. @default false */
+  filterable?: boolean;
+  /** 필터가 바뀔 때. 서버 페이지 모드에서는 이 값으로 다시 조회한다. */
+  onFilterChange?: (filters: GridFilters) => void;
+  /** 그리드 위에 '열 설정' 버튼(열 보이기·순서)을 둔다. @default false */
+  columnSettings?: boolean;
+  /** 열 보이기(제어). `{ 열키: false }`면 숨긴다. */
+  columnVisibility?: Record<string, boolean>;
+  /** 처음 열 보이기(비제어) */
+  defaultColumnVisibility?: Record<string, boolean>;
+  /** 열 보이기가 바뀔 때. 모든 열의 보이기 여부를 준다. */
+  onColumnVisibilityChange?: (visibility: Record<string, boolean>) => void;
+  /** 열 순서·숨김·너비를 이 이름으로 브라우저(localStorage)에 저장해 다음에 들어와도 유지한다. 화면마다 다른 이름을 쓴다. */
+  stateKey?: string;
+  /** 체크한 행을 Ctrl+C로 복사할 때 머리글 줄을 함께 복사한다. @default true */
+  copyHeaders?: boolean;
   className?: string;
   style?: CSSProperties;
 }
@@ -185,12 +214,71 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
     onActiveRowChange,
     onSelectionChange,
     onRowDoubleClick,
+    pagination,
+    filterable = false,
+    onFilterChange,
+    columnSettings = false,
+    stateKey,
+    copyHeaders = true,
     className,
     style,
   } = props;
 
-  const leaves = useMemo(() => flattenLeaves(columns), [columns]);
+  // ---------- 열 설정(순서·숨김·너비) ----------
+  const [saved] = useState(() => loadColumnState(stateKey));
+  const defaultHidden = () =>
+    Object.entries(props.defaultColumnVisibility ?? {})
+      .filter(([, v]) => v === false)
+      .map(([k]) => k);
+  const [order, setOrder] = useState<string[]>(saved?.order ?? []);
+  const [innerHidden, setInnerHidden] = useState<string[]>(() => saved?.hidden ?? defaultHidden());
+  const hiddenList = props.columnVisibility
+    ? Object.entries(props.columnVisibility)
+        .filter(([, v]) => v === false)
+        .map(([k]) => k)
+    : innerHidden;
+  const hiddenSig = hiddenList.join('\u0000');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const hidden = useMemo(() => new Set(hiddenList), [hiddenSig]);
+  const [columnSizing, setColumnSizing] = useState<Record<string, number>>(saved?.widths ?? {});
+  const orderedColumns = useMemo(() => applyOrder(columns, order), [columns, order]);
+  const shownColumns = useMemo(() => applyVisibility(orderedColumns, hidden), [orderedColumns, hidden]);
+  const allLeaves = useMemo(() => flattenLeaves(columns), [columns]);
+
+  useEffect(() => {
+    saveColumnState(stateKey, { order, hidden: [...hidden], widths: columnSizing });
+  }, [stateKey, order, hidden, columnSizing]);
+
+  const setHidden = (next: string[]) => {
+    if (!props.columnVisibility) setInnerHidden(next);
+    const set = new Set(next);
+    props.onColumnVisibilityChange?.(Object.fromEntries(allLeaves.map((c) => [c.key as string, !set.has(c.key as string)])));
+  };
+  const toggleColumn = (key: string, visible: boolean) =>
+    setHidden(visible ? hiddenList.filter((k) => k !== key) : [...hiddenList.filter((k) => k !== key), key]);
+  const moveColumn = (id: string, delta: -1 | 1) => {
+    const ids = orderedColumns.map(topId);
+    const i = ids.indexOf(id);
+    const j = i + delta;
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j]!, ids[i]!];
+    setOrder(ids);
+  };
+  const resetColumnState = () => {
+    setOrder([]);
+    setColumnSizing({});
+    setHidden(defaultHidden());
+  };
+
+  const leaves = useMemo(() => flattenLeaves(shownColumns), [shownColumns]);
   const leafById = useMemo(() => new Map(leaves.map((c) => [c.key as string, c])), [leaves]);
+
+  // ---------- 페이지 ----------
+  const pg: GridPagination | null = pagination ? (pagination === true ? {} : pagination) : null;
+  const serverPaging = !!pg && pg.total !== undefined;
+  const [innerPage, setInnerPage] = useState(pg?.defaultCurrent ?? 1);
+  const [innerPageSize, setInnerPageSize] = useState(pg?.defaultPageSize ?? 20);
+  const pageSize = Math.max(1, pg?.pageSize ?? innerPageSize);
   const showStatus = props.rowStatus ?? leaves.some((c) => !!c.editable);
 
   const getKey = useCallback(
@@ -219,16 +307,18 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
     setErrors(new Map());
     setEditing(null);
     setActive({ row: 0, col: active.col });
+    // 다시 조회하면 첫 페이지로(서버 페이지 모드는 부모가 정한다).
+    if (pg && !serverPaging && pg.current === undefined) setInnerPage(1);
   }
 
-  const numberWidth = Math.max(48, String(rowStore.rows.length).length * 8 + 20);
+  const numberWidth = Math.max(48, String(serverPaging ? (pg!.total ?? 0) : rowStore.rows.length).length * 8 + 20);
   const defs = useMemo<Def<T>[]>(() => {
     const special: Def<T>[] = [];
     if (rowSelection) special.push({ id: SELECT, header: '선택', size: 36, minSize: 36, enableSorting: false, enableResizing: false } as Def<T>);
     if (rowNumber) special.push({ id: NUMBER, header: '번호', size: numberWidth, minSize: 40, enableSorting: false, enableResizing: false } as Def<T>);
     if (showStatus) special.push({ id: STATUS, header: '상태', size: 48, minSize: 44, enableSorting: false, enableResizing: false } as Def<T>);
-    return [...special, ...toDefs(columns)];
-  }, [columns, rowSelection, rowNumber, showStatus, numberWidth]);
+    return [...special, ...toDefs(shownColumns)];
+  }, [shownColumns, rowSelection, rowNumber, showStatus, numberWidth]);
 
   const pinning = useMemo(
     () => ({
@@ -250,11 +340,44 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
     getRowId: (r: Row<T>) => r.key,
     columnResizeMode: 'onChange',
     enableSortingRemoval: true,
-    state: { columnPinning },
+    state: { columnPinning, columnSizing },
     onColumnPinningChange: setColumnPinning,
+    onColumnSizingChange: setColumnSizing,
   });
 
-  const rows = table.getRowModel().rows;
+  // ---------- 정렬 → 필터 → 페이지 ----------
+  const sortedRows = table.getRowModel().rows;
+  const [filters, setFiltersState] = useState<GridFilters>({});
+  const [filterSeq, setFilterSeq] = useState(0);
+  const showFilterRow = leaves.some((c) => c.filterable ?? filterable);
+  const activeFilters = useMemo(
+    () => Object.entries(filters).filter(([k, v]) => v !== '' && v != null && leafById.has(k)),
+    [filters, leafById],
+  );
+  const filteredRows = useMemo(
+    () =>
+      activeFilters.length
+        ? sortedRows.filter(
+            // 새로 추가한 행은 필터와 상관없이 보인다(입력하다 사라지지 않게).
+            (r) =>
+              r.original.status === 'I' ||
+              activeFilters.every(([k, v]) => matchFilter(leafById.get(k)!, (r.original.data as Record<string, unknown>)[k], v, dateFormat)),
+          )
+        : sortedRows,
+    [sortedRows, activeFilters, leafById, dateFormat],
+  );
+  const totalCount = serverPaging ? (pg!.total ?? 0) : filteredRows.length;
+  const pageCount = Math.max(1, Math.ceil(totalCount / pageSize));
+  const page = pg ? Math.min(pageCount, Math.max(1, pg.current ?? innerPage)) : 1;
+  /** 화면 첫 행의 전체 순번(0부터). 행 번호 열에 쓴다. */
+  const rowOffset = pg ? (page - 1) * pageSize : 0;
+  /** 화면 첫 행이 filteredRows에서 몇 번째인지(클라이언트 페이지 모드에서만 0이 아니다). */
+  const rowsStart = pg && !serverPaging ? rowOffset : 0;
+  const rows = useMemo(
+    () => (pg && !serverPaging ? filteredRows.slice(rowsStart, rowsStart + pageSize) : filteredRows),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [filteredRows, !!pg, serverPaging, rowsStart, pageSize],
+  );
   const headerGroups = table.getHeaderGroups();
   const leafColumns: Col<T>[] = useMemo(
     () => [...table.getStartLeafColumns(), ...table.getCenterLeafColumns(), ...table.getEndLeafColumns()],
@@ -283,6 +406,12 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
   const padBottom = virtual && items.length ? virtualizer.getTotalSize() - items[items.length - 1]!.end : 0;
 
   const liveRows = useMemo(() => rowStore.rows.filter((r) => r.status !== 'D'), [rowStore.rows]);
+  /** 필터를 적용한 살아 있는 행(합계·건수에 쓴다) */
+  const filteredLive = useMemo(
+    () => (activeFilters.length ? filteredRows.map((r) => r.original).filter((r) => r.status !== 'D') : liveRows),
+    [activeFilters.length, filteredRows, liveRows],
+  );
+  const [message, setMessage] = useState('');
 
   // 알림
   const firstRender = useRef(true);
@@ -311,6 +440,52 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
     onSelectionChange?.([...next], [...next].map((k) => rowsByKey.get(k)!).filter(Boolean));
   };
 
+  const changePage = (next: number, nextSize = pageSize) => {
+    const count = Math.max(1, Math.ceil(totalCount / nextSize));
+    const p = Math.min(count, Math.max(1, next));
+    if (p === page && nextSize === pageSize) return;
+    if (pg?.current === undefined) setInnerPage(p);
+    if (pg?.pageSize === undefined) setInnerPageSize(nextSize);
+    pg?.onChange?.(p, nextSize);
+    setEditing(null);
+    setActive((a) => ({ row: a.row < 0 ? a.row : 0, col: a.col }));
+    scrollRef.current?.scrollTo?.({ top: 0 });
+  };
+
+  const applyFilters = (next: GridFilters) => {
+    setFiltersState(next);
+    onFilterChange?.(next);
+    setEditing(null);
+    setActive((a) => ({ row: a.row < 0 ? a.row : 0, col: a.col }));
+    if (pg && !serverPaging) {
+      if (pg.current === undefined) setInnerPage(1);
+      else if (page !== 1) pg.onChange?.(1, pageSize);
+    }
+  };
+  const clearFilters = () => {
+    if (!Object.keys(filters).length) return;
+    applyFilters({});
+    setFilterSeq((n) => n + 1);
+  };
+
+  // 다른 페이지에 있거나 필터에 걸린 행으로 포커스를 옮길 때: 페이지·필터를 바꾼 뒤 다음 그리기에서 옮긴다.
+  const pendingFocus = useRef<{ key: string; col: string } | null>(null);
+  const focusRow = (key: string, columnKey: string | undefined) => {
+    const c = columnKey !== undefined ? colIndex.get(columnKey) : undefined;
+    const col = c ?? Math.max(0, leafColumns.findIndex((x) => !SPECIAL.has(x.id)));
+    const inPage = rows.findIndex((x) => x.id === key);
+    if (inPage >= 0) {
+      pendingFocus.current = null;
+      moveTo(inPage, col);
+      return;
+    }
+    pendingFocus.current = { key, col: leafColumns[col]?.id ?? '' };
+    const idx = filteredRows.findIndex((x) => x.id === key);
+    if (idx >= 0) {
+      if (pg && !serverPaging) changePage(Math.floor(idx / pageSize) + 1);
+    } else if (sortedRows.some((x) => x.id === key) && activeFilters.length) clearFilters();
+  };
+
   // 포커스 이동
   const moveTo = (row: number, col: number, focus = true) => {
     const r = Math.max(-1, Math.min(rows.length - 1, row));
@@ -333,6 +508,21 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
       } else if (tries++ < 5) requestAnimationFrame(tryFocus);
     };
     tryFocus();
+  });
+
+  // 페이지·필터를 바꾼 뒤 기다리던 행으로 포커스를 옮긴다(위의 포커스 효과보다 뒤에 둔다).
+  useLayoutEffect(() => {
+    const p = pendingFocus.current;
+    if (!p) return;
+    const inPage = rows.findIndex((x) => x.id === p.key);
+    if (inPage >= 0) {
+      pendingFocus.current = null;
+      moveTo(inPage, Math.max(0, colIndex.get(p.col) ?? 0));
+      return;
+    }
+    const idx = filteredRows.findIndex((x) => x.id === p.key);
+    if (idx >= 0 && pg && !serverPaging) changePage(Math.floor(idx / pageSize) + 1);
+    else if (idx < 0 && !rowStore.rows.some((r) => r.key === p.key)) pendingFocus.current = null;
   });
 
   // 헤더 높이만큼 스크롤 여백을 둬서 포커스한 칸이 고정 헤더에 가리지 않게 한다.
@@ -463,6 +653,14 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
       const def = leafById.get(column.id);
       if (r && editableFor(def, r) && def!.type !== 'checkbox') setCellValue(r.key, column.id, def!.type === 'number' || def!.type === 'date' ? null : '');
       else handled = false;
+    } else if (ctrl && !e.altKey && (e.key === 'c' || e.key === 'C')) {
+      // copy 이벤트가 오지 않는 브라우저(선택 글자가 없을 때의 Safari 등)를 위해 Clipboard API로 한 번 더 시도한다.
+      copied.current = false;
+      const text = copyText();
+      setTimeout(() => {
+        if (!copied.current) void navigator.clipboard?.writeText(text).then(() => setMessage('복사했습니다.'), () => undefined);
+      }, 0);
+      handled = false;
     } else if (e.key.length === 1 && !ctrl && !e.altKey) {
       handled = startEdit(row, col, e.key);
     } else handled = false;
@@ -478,14 +676,102 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
     if (!editing && active.row >= 0) startEdit(active.row, active.col, '');
   };
 
+  // ---------- 복사·붙여넣기 ----------
+  /** 복사할 글자: 체크한 행이 있으면 그 행들(머리글 포함), 없으면 현재 칸 */
+  const copyText = (): string => {
+    const dataCols = leafColumns.filter((c) => !SPECIAL.has(c.id));
+    if (rowSelection && selected.size > 0) {
+      const lines: string[][] = [];
+      if (copyHeaders) lines.push(dataCols.map((c) => leafById.get(c.id)!.title));
+      for (const r of filteredRows) {
+        if (!selected.has(r.id)) continue;
+        lines.push(dataCols.map((c) => toClipboardText(leafById.get(c.id)!, (r.original.data as Record<string, unknown>)[c.id])));
+      }
+      return toTSV(lines);
+    }
+    const column = leafColumns[active.col];
+    if (!column) return '';
+    if (active.row === -1) return String(column.columnDef.header ?? '');
+    const row = rows[active.row]?.original;
+    if (!row) return '';
+    if (column.id === NUMBER) return String(rowOffset + active.row + 1);
+    if (column.id === STATUS) return row.status ? STATUS_LABEL[row.status] : '';
+    if (column.id === SELECT) return '';
+    return toTSV([[toClipboardText(leafById.get(column.id)!, (row.data as Record<string, unknown>)[column.id])]]);
+  };
+
+  const copied = useRef(false);
+  const onCopy = (e: ClipboardEvent<HTMLTableElement>) => {
+    if (editing || !(e.target as HTMLElement).matches('[data-col]')) return;
+    e.preventDefault();
+    e.clipboardData.setData('text/plain', copyText());
+    copied.current = true;
+    setMessage(rowSelection && selected.size > 0 ? `${selected.size}행을 복사했습니다.` : '복사했습니다.');
+  };
+
+  const onPaste = (e: ClipboardEvent<HTMLTableElement>) => {
+    if (editing || !(e.target as HTMLElement).matches('[data-col]') || active.row < 0) return;
+    const text = e.clipboardData.getData('text/plain');
+    if (!text) return;
+    e.preventDefault();
+    const lines = parseTSV(text);
+    let startCol = active.col;
+    while (startCol < leafColumns.length && SPECIAL.has(leafColumns[startCol]!.id)) startCol++;
+    const cols = leafColumns.slice(startCol).filter((c) => !SPECIAL.has(c.id));
+    let next = storeRef.current;
+    const changes: CellChange<T>[] = [];
+    const clearedErrors: string[] = [];
+    let skipped = 0;
+    lines.forEach((cells, i) => {
+      const target = filteredRows[rowsStart + active.row + i]?.original;
+      if (!target) {
+        skipped += cells.length;
+        return;
+      }
+      const current = next.rows.find((r) => r.key === target.key)!;
+      const patch: Record<string, unknown> = {};
+      cells.forEach((cellText, j) => {
+        const column = cols[j];
+        const def = column && leafById.get(column.id);
+        if (!def || !editableFor(def, current)) {
+          skipped++;
+          return;
+        }
+        const parsed = fromClipboardText(def, cellText);
+        if (!parsed.ok) {
+          skipped++;
+          return;
+        }
+        const oldValue = (current.data as Record<string, unknown>)[column.id];
+        if (Object.is(oldValue, parsed.value)) return;
+        patch[column.id] = parsed.value;
+        changes.push({ rowKey: target.key, row: current.data, columnKey: column.id, value: parsed.value, oldValue });
+        clearedErrors.push(`${target.key}\u0000${column.id}`);
+      });
+      if (Object.keys(patch).length) next = store.updateRow(next, target.key, patch as Partial<T>);
+    });
+    if (changes.length) {
+      setRowStore(next);
+      if (clearedErrors.some((k) => errors.has(k))) {
+        const map = new Map(errors);
+        clearedErrors.forEach((k) => map.delete(k));
+        setErrors(map);
+      }
+      for (const c of changes) onCellChange?.({ ...c, row: next.rows.find((r) => r.key === c.rowKey)!.data });
+    }
+    setMessage(
+      `${changes.length}칸을 붙여 넣었습니다.` + (skipped ? ` ${skipped}칸은 편집할 수 없거나 형식이 맞지 않아 건너뛰었습니다.` : ''),
+    );
+  };
+
   // ---------- 외부 API ----------
   const validate = (): GridValidationError[] => {
     const list: GridValidationError[] = [];
     const map = new Map<string, string>();
-    for (const r of rows) {
+    for (const r of sortedRows) {
       const row = r.original;
       if (row.status === 'D') continue;
-      for (const col of leaves) {
+      for (const col of allLeaves) {
         const key = col.key as string;
         const value = (row.data as Record<string, unknown>)[key];
         let message: string | undefined;
@@ -504,7 +790,7 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
   };
 
   const exportRows = (selectedOnly: boolean) =>
-    rows.map((r) => r.original).filter((r) => r.status !== 'D' && (!selectedOnly || selected.has(r.key)));
+    filteredRows.map((r) => r.original).filter((r) => r.status !== 'D' && (!selectedOnly || selected.has(r.key)));
 
   const api: DataGridRef<T> = {
     getData: () => storeRef.current.rows.filter((r) => r.status !== 'D').map((r) => r.data),
@@ -518,8 +804,8 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
       setRowStore(next);
       if (options?.focus !== false) {
         table.setSorting([]);
-        const firstEditable = leafColumns.findIndex((c) => !!leafById.get(c.id)?.editable);
-        moveTo(at === 'start' ? 0 : next.rows.length - 1, Math.max(0, firstEditable));
+        const firstEditable = leafColumns.find((c) => !!leafById.get(c.id)?.editable);
+        pendingFocus.current = { key, col: firstEditable?.id ?? leafColumns.find((c) => !SPECIAL.has(c.id))?.id ?? '' };
       }
       return key;
     },
@@ -544,11 +830,14 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
     getSelectedKeys: () => [...selected],
     setSelectedKeys: (keys) => changeSelection(new Set(keys)),
     validate,
-    focusCell: (key, columnKey) => {
-      const r = rows.findIndex((x) => x.id === key);
-      const c = colIndex.get(columnKey);
-      if (r >= 0 && c !== undefined) moveTo(r, c);
+    focusCell: (key, columnKey) => focusRow(key, columnKey),
+    setPage: (p) => changePage(p),
+    setFilters: (next) => {
+      applyFilters({ ...next });
+      setFilterSeq((n) => n + 1);
     },
+    clearFilters,
+    resetColumnState,
     exportExcel: async (options?: ExcelExportOptions) => {
       const dataCols = leafColumns.filter((c) => !SPECIAL.has(c.id));
       const ids = new Set(dataCols.map((c) => c.id));
@@ -599,7 +888,7 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
     importExcel: async (file: Blob, options?: ExcelImportOptions) => {
       const sheet = await readXlsx(await file.arrayBuffer());
       // 열 제목과 같은 칸이 가장 많은 줄을 머리글로 본다.
-      const titles = new Map(leaves.map((c) => [c.title.trim(), c]));
+      const titles = new Map(allLeaves.map((c) => [c.title.trim(), c]));
       let headerIdx = 0;
       let best = -1;
       sheet.slice(0, 5).forEach((line, i) => {
@@ -765,7 +1054,7 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
           type="checkbox"
           className={styles.check}
           tabIndex={-1}
-          aria-label={`${rowIdx + 1}행 선택`}
+          aria-label={`${rowOffset + rowIdx + 1}행 선택`}
           checked={selected.has(row.key)}
           onChange={() => undefined}
           onClick={(e) => {
@@ -776,7 +1065,7 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
         />
       );
     } else if (id === NUMBER) {
-      content = rowIdx + 1;
+      content = rowOffset + rowIdx + 1;
     } else if (id === STATUS) {
       content = row.status ? <span className={styles[`status${row.status}`]}>{STATUS_LABEL[row.status]}</span> : null;
     } else if (isEditing && def) {
@@ -849,7 +1138,7 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
   const specialCount = leafColumns.filter((c) => SPECIAL.has(c.id)).length;
 
   const renderFooter = () => {
-    const live = liveRows.map((r) => r.data);
+    const live = filteredLive.map((r) => r.data);
     const cells: ReactNode[] = [];
     let labelPlaced = false;
     if (specialCount > 0) {
@@ -888,12 +1177,65 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
   };
 
   const totalWidth = table.getTotalSize();
+  const filterRows = showFilterRow ? 1 : 0;
+  const filterTop = `calc(var(--kb-size-grid-header-height) * ${headerRows})`;
+
+  const renderFilterRow = () => {
+    const cells: ReactNode[] = [];
+    if (specialCount > 0) {
+      const first = leafColumns[0]!;
+      cells.push(
+        <td
+          key="clear"
+          colSpan={specialCount}
+          className={[styles.filterTd, styles.special, pinClass(leafColumns[specialCount - 1]!.id, 'start')].join(' ')}
+          style={pinStyle(first, { top: filterTop })}
+        >
+          {activeFilters.length > 0 && (
+            <button type="button" className={styles.filterClear} aria-label="필터 모두 지우기" title="필터 모두 지우기" onClick={clearFilters}>
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+                <path d="M2 2l6 6M8 2 2 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </button>
+          )}
+        </td>,
+      );
+    }
+    leafColumns.slice(specialCount).forEach((column, i) => {
+      const def = leafById.get(column.id)!;
+      const ci = specialCount + i;
+      cells.push(
+        <td key={column.id} className={[styles.filterTd, pinClass(column.id, column.getIsPinned())].join(' ')} style={pinStyle(column, { top: filterTop })}>
+          {(def.filterable ?? filterable) && (
+            <FilterInput
+              key={`${column.id}-${filterSeq}`}
+              column={def}
+              value={filters[column.id] ?? ''}
+              onChange={(v) => applyFilters({ ...filters, [column.id]: v })}
+              onExit={() => moveTo(0, ci)}
+            />
+          )}
+        </td>,
+      );
+    });
+    return cells;
+  };
 
   return (
     <div
       className={[styles.root, className].filter(Boolean).join(' ')}
       style={{ ...style, height }}
     >
+      {columnSettings && (
+        <div className={styles.toolbar}>
+          {activeFilters.length > 0 && (
+            <button type="button" className={styles.toolButton} onClick={clearFilters}>
+              필터 지우기
+            </button>
+          )}
+          <ColumnSettings columns={orderedColumns} hidden={hidden} onToggle={toggleColumn} onMove={moveColumn} onReset={resetColumnState} />
+        </div>
+      )}
       <div
         ref={scrollRef}
         className={styles.scroll}
@@ -911,12 +1253,14 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
           style={{ width: totalWidth }}
           aria-label={props['aria-label']}
           aria-labelledby={props['aria-labelledby']}
-          aria-rowcount={headerRows + rows.length + (summary ? 1 : 0)}
+          aria-rowcount={headerRows + filterRows + rows.length + (summary ? 1 : 0)}
           aria-colcount={leafColumns.length}
           aria-multiselectable={rowSelection || undefined}
           aria-busy={loading || undefined}
           onKeyDown={onKeyDown}
           onCompositionStart={onCompositionStart}
+          onCopy={onCopy}
+          onPaste={onPaste}
         >
           <colgroup>
             {leafColumns.map((c) => (
@@ -929,6 +1273,11 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
                 {g.headers.map((h) => renderHeader(h, gi))}
               </tr>
             ))}
+            {showFilterRow && (
+              <tr aria-rowindex={headerRows + 1} className={styles.filterRow}>
+                {renderFilterRow()}
+              </tr>
+            )}
           </thead>
           <tbody>
             {padTop > 0 && (
@@ -939,7 +1288,7 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
             {rows.length === 0 && !loading && (
               <tr>
                 <td colSpan={leafColumns.length} className={styles.empty}>
-                  {emptyText}
+                  {activeFilters.length && rowStore.rows.length ? '조건에 맞는 행이 없습니다.' : emptyText}
                 </td>
               </tr>
             )}
@@ -951,7 +1300,7 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
                   key={r.id}
                   ref={virtual ? virtualizer.measureElement : undefined}
                   data-index={rowIdx}
-                  aria-rowindex={headerRows + rowIdx + 1}
+                  aria-rowindex={headerRows + filterRows + rowIdx + 1}
                   aria-selected={rowSelection ? selected.has(r.id) : undefined}
                   className={[
                     styles.tr,
@@ -975,7 +1324,7 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
           </tbody>
           {summary && rows.length > 0 && (
             <tfoot>
-              <tr aria-rowindex={headerRows + rows.length + 1} className={styles.footRow}>
+              <tr aria-rowindex={headerRows + filterRows + rows.length + 1} className={styles.footRow}>
                 {renderFooter()}
               </tr>
             </tfoot>
@@ -988,8 +1337,33 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
           조회 중…
         </div>
       )}
+      {pg && (
+        <div className={styles.pager}>
+          <Pagination
+            size="small"
+            current={page}
+            pageSize={pageSize}
+            total={totalCount}
+            onChange={changePage}
+            showTotal={pg.showTotal ?? true}
+            showSizeChanger={pg.showSizeChanger ?? true}
+            pageSizeOptions={pg.pageSizeOptions ?? [20, 50, 100]}
+            {...(pg.showQuickJumper !== undefined ? { showQuickJumper: pg.showQuickJumper } : {})}
+            aria-label={props['aria-label'] ? `${props['aria-label']} 페이지 이동` : '페이지 이동'}
+          />
+        </div>
+      )}
       <div className={styles.srOnly} role="status" aria-live="polite">
-        {rowStore.rows.length ? `${liveRows.length}건` : ''}
+        {rowStore.rows.length
+          ? activeFilters.length
+            ? `${filteredLive.length}건 (전체 ${liveRows.length}건)`
+            : serverPaging
+              ? `${rows.length}건 (전체 ${totalCount}건)`
+              : `${liveRows.length}건`
+          : ''}
+      </div>
+      <div className={styles.srOnly} role="status" aria-live="polite">
+        {message}
       </div>
     </div>
   );

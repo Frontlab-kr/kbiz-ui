@@ -78,3 +78,96 @@
   padding: 0 var(--kb-space-sm);
   font-size: var(--kb-font-size-sm);
 }
+
+/* 닫을 수 있는 탭: 탭 버튼과 닫기 버튼을 한 칸처럼 묶는다. */
+.tabWrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.closableTab {
+  padding-right: calc(var(--kb-space-md) + 16px);
+}
+
+.close {
+  position: absolute;
+  right: var(--kb-space-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kb-radius-sm);
+  background: transparent;
+  color: var(--kb-color-text-secondary);
+  cursor: pointer;
+}
+
+.close:hover:not(:disabled) {
+  background: var(--kb-color-bg-hover);
+  color: var(--kb-color-text);
+}
+
+.close:disabled {
+  color: var(--kb-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.add {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: var(--kb-size-control-height-sm);
+  height: var(--kb-size-control-height-sm);
+  margin-right: auto;
+  padding: 0;
+  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-radius: var(--kb-radius-sm);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-text-secondary);
+  cursor: pointer;
+}
+
+.add:hover {
+  color: var(--kb-color-primary);
+  border-color: var(--kb-color-primary);
+}
+
+.add:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: 1px;
+}
+
+/* 카드형 */
+.card .bar {
+  gap: var(--kb-space-xs);
+}
+
+.card .list {
+  flex: 0 1 auto;
+  gap: 2px;
+}
+
+.card .tab {
+  margin: 0 0 -1px;
+  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-bottom-color: var(--kb-color-border);
+  border-radius: var(--kb-radius-md) var(--kb-radius-md) 0 0;
+  background: var(--kb-color-bg-subtle);
+}
+
+.card .tab[data-state='active'] {
+  border-bottom-color: var(--kb-color-bg);
+  background: var(--kb-color-bg);
+}
+
+.card .closableTab {
+  padding-right: calc(var(--kb-space-md) + 16px);
+}

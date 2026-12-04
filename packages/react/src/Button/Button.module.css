@@ -30,6 +30,14 @@
     border-color var(--kb-duration-fast);
 }
 
+a.root {
+  text-decoration: none;
+}
+
+a.root[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
 .root:hover:not(:disabled, [aria-disabled='true']) {
   background: var(--_bg-hover);
 }

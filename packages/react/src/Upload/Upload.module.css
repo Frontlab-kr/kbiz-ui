@@ -1,0 +1,164 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kb-space-xs);
+  min-width: 0;
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  word-break: keep-all;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kb-space-sm);
+}
+
+.hint {
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+}
+
+.zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kb-space-2xs);
+  padding: var(--kb-space-lg) var(--kb-space-md);
+  border: var(--kb-border-width-default) dashed var(--kb-color-border-strong);
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-bg-subtle);
+  color: var(--kb-color-text);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--kb-duration-fast), background var(--kb-duration-fast);
+}
+
+.zone:hover,
+.dragging {
+  border-color: var(--kb-color-primary);
+  background: var(--kb-color-primary-subtle);
+}
+
+.zone:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: 2px;
+}
+
+.zoneDisabled,
+.zoneDisabled:hover {
+  border-color: var(--kb-color-border);
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text-secondary);
+  cursor: not-allowed;
+}
+
+.zoneIcon {
+  color: var(--kb-color-text-secondary);
+}
+
+.errors:empty {
+  display: none;
+}
+
+.errors {
+  color: var(--kb-status-error-text);
+  font-size: var(--kb-font-size-sm);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--kb-space-xs);
+  min-height: 28px;
+  padding: 0 var(--kb-space-xs);
+  border-radius: var(--kb-radius-sm);
+}
+
+.item:hover {
+  background: var(--kb-color-bg-hover);
+}
+
+.fileIcon {
+  flex: none;
+  color: var(--kb-color-text-secondary);
+}
+
+.name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--kb-color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.name {
+  color: var(--kb-color-text-link);
+  text-decoration: underline;
+}
+
+.size {
+  flex: none;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kb-radius-sm);
+  background: transparent;
+  color: var(--kb-color-text-secondary);
+  cursor: pointer;
+}
+
+.remove:hover {
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-danger);
+}
+
+.remove:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: 1px;
+}
+
+.empty {
+  color: var(--kb-color-text-secondary);
+}
+
+/* 화면에서는 숨기고 화면 낭독기로만 읽는다 */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.zoneHint {
+  display: block;
+  margin-top: var(--kb-space-xs);
+}

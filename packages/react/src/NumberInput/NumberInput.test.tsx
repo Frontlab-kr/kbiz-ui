@@ -123,4 +123,35 @@ describe('NumberInput', () => {
     );
     await expectNoA11yViolations(container);
   });
+
+  describe('controls', () => {
+    it('버튼으로 늘리고 줄이며, 범위 끝에서 막힌다', async () => {
+      const onChange = vi.fn();
+      render(<NumberInput aria-label="수량" controls defaultValue={9} max={10} min={0} onChange={onChange} />);
+      const up = screen.getByRole('button', { name: '늘리기' });
+      const down = screen.getByRole('button', { name: '줄이기' });
+      expect(up).toHaveAttribute('tabindex', '-1');
+      await userEvent.click(up);
+      expect(onChange).toHaveBeenLastCalledWith(10);
+      expect(screen.getByRole('spinbutton')).toHaveValue('10');
+      expect(up).toBeDisabled();
+      await userEvent.click(down);
+      expect(onChange).toHaveBeenLastCalledWith(9);
+    });
+
+    it('읽기 전용이면 버튼도 막힌다', () => {
+      render(<NumberInput aria-label="수량" controls readOnly defaultValue={1} />);
+      expect(screen.getByRole('button', { name: '늘리기' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: '줄이기' })).toBeDisabled();
+    });
+
+    it('접근성 위반이 없다', async () => {
+      const { container } = render(
+        <FormField label="수량">
+          <NumberInput controls suffix="개" />
+        </FormField>,
+      );
+      await expectNoA11yViolations(container);
+    });
+  });
 });

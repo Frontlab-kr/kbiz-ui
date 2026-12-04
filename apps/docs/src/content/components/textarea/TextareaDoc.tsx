@@ -9,6 +9,8 @@ import Count from './examples/Count';
 import countSrc from './examples/Count.tsx?raw';
 import Status from './examples/Status';
 import statusSrc from './examples/Status.tsx?raw';
+import AutoSize from './examples/AutoSize';
+import autoSizeSrc from './examples/AutoSize.tsx?raw';
 
 const heroSrc = `<FormField label="비고" help="거래처에 전달되지 않는 내부 메모입니다.">
   <Textarea showCount maxLength={500} />
@@ -50,6 +52,12 @@ export default function TextareaDoc() {
         <SubSection id="status" title="상태">
           <Demo code={statusSrc} label="상태 예제 코드">
             <Status />
+          </Demo>
+        </SubSection>
+        <SubSection id="auto-size" title="높이 자동 조절">
+          <p><code>autoSize</code>를 주면 내용에 맞춰 높이가 늘어납니다. <code>{"{ minRows, maxRows }"}</code>로 줄 수를 제한하고, 넘치면 스크롤됩니다. 이때 크기 조절 손잡이는 꺼집니다. <code>showCount</code>에 <code>maxLength</code>가 있으면 최대 글자 수를 설명으로 연결합니다.</p>
+          <Demo code={autoSizeSrc} label="높이 자동 조절 예제 코드">
+            <AutoSize />
           </Demo>
         </SubSection>
       </Section>

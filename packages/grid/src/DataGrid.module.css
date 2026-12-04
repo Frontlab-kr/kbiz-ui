@@ -1,6 +1,8 @@
 .root {
   position: relative;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   min-width: 0;
   min-height: 120px;
@@ -14,10 +16,222 @@
 }
 
 .scroll {
+  flex: 1 1 auto;
   width: 100%;
-  height: 100%;
+  min-height: 0;
   overflow: auto;
   border-radius: inherit;
+}
+
+/* 위 도구 줄(열 설정)·아래 페이지 줄 */
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--kb-space-xs);
+  padding: var(--kb-space-xs) var(--kb-space-sm);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+}
+
+.pager {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  padding: var(--kb-space-xs) var(--kb-space-sm);
+  border-top: 1px solid var(--kb-color-border-subtle);
+}
+
+.toolButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kb-space-xs);
+  box-sizing: border-box;
+  height: var(--kb-size-control-height-sm);
+  padding: 0 var(--kb-space-md);
+  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.toolButton:hover {
+  background: var(--kb-color-bg-hover);
+}
+
+.toolButton:focus-visible,
+.moveButton:focus-visible,
+.filterClear:focus-visible,
+.filterControl:focus-visible,
+.settingsCheck input:focus-visible {
+  outline: var(--kb-border-width-focus) solid var(--kb-color-focus);
+  outline-offset: 1px;
+}
+
+/* 열 설정 패널 */
+.settings {
+  position: relative;
+}
+
+.settingsPanel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 6;
+  box-sizing: border-box;
+  width: 240px;
+  max-height: 320px;
+  overflow: auto;
+  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-bg);
+  box-shadow: var(--kb-shadow-md);
+}
+
+.settingsList,
+.settingsChildren {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settingsList {
+  padding: var(--kb-space-xs) 0;
+}
+
+.settingsChildren {
+  padding-left: var(--kb-space-xl);
+}
+
+.settingsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kb-space-xs);
+  padding: 0 var(--kb-space-sm);
+}
+
+.settingsCheck {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--kb-space-sm);
+  min-height: 26px;
+  padding: 0 var(--kb-space-sm) 0 0;
+  cursor: pointer;
+}
+
+.settingsChildren .settingsCheck {
+  padding-left: var(--kb-space-sm);
+}
+
+.settingsCheck input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--kb-color-primary);
+}
+
+.settingsGroup {
+  flex: 1;
+  min-height: 26px;
+  color: var(--kb-color-text-secondary);
+  font-weight: var(--kb-font-weight-semibold);
+  line-height: 26px;
+}
+
+.settingsMove {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+}
+
+.moveButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kb-radius-sm);
+  background: transparent;
+  color: var(--kb-color-text-secondary);
+  cursor: pointer;
+}
+
+.moveButton:hover:not(:disabled) {
+  background: var(--kb-color-bg-hover);
+  color: var(--kb-color-text);
+}
+
+.moveButton:disabled {
+  color: var(--kb-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.settingsFoot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--kb-space-xs);
+  padding: var(--kb-space-sm);
+  border-top: 1px solid var(--kb-color-border-subtle);
+}
+
+/* 필터 줄 */
+.filterTd {
+  position: sticky;
+  z-index: 2;
+  box-sizing: border-box;
+  height: var(--kb-size-grid-row-height);
+  padding: 2px;
+  border-right: 1px solid var(--kb-color-border);
+  border-bottom: 1px solid var(--kb-color-border);
+  background: var(--kb-color-bg-subtle);
+  vertical-align: middle;
+}
+
+.filterTd.pinned {
+  z-index: 3;
+}
+
+.filterControl {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--kb-size-grid-row-height) - 6px);
+  min-width: 0;
+  padding: 0 var(--kb-space-xs);
+  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-radius: var(--kb-radius-sm);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-text);
+  font: inherit;
+}
+
+.filterControl::placeholder {
+  color: var(--kb-color-text-placeholder);
+}
+
+.filterClear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kb-radius-sm);
+  background: transparent;
+  color: var(--kb-color-text-secondary);
+  cursor: pointer;
+}
+
+.filterClear:hover {
+  background: var(--kb-color-bg-hover);
+  color: var(--kb-color-text);
 }
 
 .table {

@@ -39,6 +39,12 @@
   border-bottom: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
 }
 
+.draggable {
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
 .title {
   flex: 1;
   margin: 0;

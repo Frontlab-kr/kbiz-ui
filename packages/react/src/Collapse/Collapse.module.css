@@ -1,0 +1,120 @@
+.root {
+  min-width: 0;
+  color: var(--kb-color-text);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  word-break: keep-all;
+}
+
+.bordered {
+  overflow: hidden;
+  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-radius: var(--kb-radius-md);
+}
+
+.item + .item {
+  border-top: var(--kb-border-width-default) solid var(--kb-color-border);
+}
+
+.ghost .item + .item {
+  border-top-color: var(--kb-color-border-subtle);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--kb-space-sm);
+  margin: 0;
+  padding-right: var(--kb-space-md);
+  font: inherit;
+}
+
+.bordered .header {
+  background: var(--kb-color-bg-subtle);
+}
+
+.trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--kb-space-xs);
+  min-width: 0;
+  min-height: var(--kb-size-control-height);
+  padding: 0 var(--kb-space-md);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--kb-font-weight-semibold);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ghost .trigger {
+  padding-left: 0;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: -2px;
+}
+
+.trigger[data-disabled] {
+  color: var(--kb-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.label {
+  min-width: 0;
+}
+
+.chevron {
+  flex: none;
+  color: var(--kb-color-text-secondary);
+  transition: transform var(--kb-duration-fast);
+}
+
+.trigger[data-state='open'] .chevron {
+  transform: rotate(90deg);
+}
+
+.extra {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--kb-space-xs);
+  font-weight: var(--kb-font-weight-regular);
+}
+
+.content {
+  overflow: hidden;
+}
+
+.body {
+  padding: var(--kb-space-md);
+}
+
+.bordered .content {
+  border-top: var(--kb-border-width-default) solid var(--kb-color-border);
+}
+
+.ghost .body {
+  padding: 0 0 var(--kb-space-md) var(--kb-space-lg);
+}
+
+.small .trigger {
+  min-height: var(--kb-size-control-height-sm);
+  padding: 0 var(--kb-space-sm);
+  font-size: var(--kb-font-size-sm);
+}
+
+.small .body {
+  padding: var(--kb-space-sm);
+  font-size: var(--kb-font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}

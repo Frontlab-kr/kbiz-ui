@@ -141,4 +141,39 @@ describe('CheckboxGroup', () => {
     );
     await expectNoA11yViolations(container);
   });
+
+  it('전체 선택: 일부 선택이면 mixed, 누르면 비활성이 아닌 것을 모두 고르고 다시 누르면 푼다', async () => {
+    const onChange = vi.fn();
+    render(
+      <CheckboxGroup
+        aria-label="거래 유형"
+        checkAll
+        options={['매입', '매출', { label: '위탁', value: '위탁', disabled: true }]}
+        defaultValue={['매입']}
+        onChange={onChange}
+      />,
+    );
+    const all = screen.getByRole('checkbox', { name: '전체' });
+    expect(all).toHaveAttribute('aria-checked', 'mixed');
+    await userEvent.click(all);
+    expect(onChange).toHaveBeenLastCalledWith(['매입', '매출']);
+    // 비활성 '위탁'은 고르지 않았으므로 여전히 일부 선택
+    expect(all).toHaveAttribute('aria-checked', 'mixed');
+    await userEvent.click(all);
+    expect(onChange).toHaveBeenLastCalledWith([]);
+    expect(all).toHaveAttribute('aria-checked', 'false');
+  });
+
+  it('전체 선택: 모두 고르면 체크되고 라벨을 바꿀 수 있다', async () => {
+    const { container } = render(
+      <FormField label="결제 수단">
+        <CheckboxGroup checkAll="모두" options={['현금', '카드']} defaultValue={['현금', '카드']} />
+      </FormField>,
+    );
+    expect(screen.getByRole('checkbox', { name: '모두' })).toHaveAttribute('aria-checked', 'true');
+    await userEvent.click(screen.getByRole('checkbox', { name: '카드' }));
+    expect(screen.getByRole('checkbox', { name: '모두' })).toHaveAttribute('aria-checked', 'mixed');
+    await expectNoA11yViolations(container);
+  });
 });
+

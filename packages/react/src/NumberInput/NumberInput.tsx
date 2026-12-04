@@ -24,6 +24,11 @@ export interface NumberInputProps
   useGrouping?: boolean;
   /** 글자 정렬. 금액·수량은 오른쪽 정렬이 관례다. @default 'right' */
   align?: 'left' | 'right';
+  /**
+   * 오른쪽에 늘리기·줄이기 버튼을 둔다. 키보드는 ↑↓로 같은 일을 하므로 버튼은 Tab 순서에서 빠진다.
+   * @default false
+   */
+  controls?: boolean;
 }
 
 /**
@@ -42,7 +47,10 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     precision = 0,
     useGrouping = true,
     align = 'right',
+    controls = false,
     name,
+    suffix,
+    disabled,
     className,
     onBlur,
     onKeyDown,
@@ -90,21 +98,69 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     onBlur?.(e);
   };
 
+  const stepBy = (delta: number) => commit(clamp(roundTo((current ?? 0) + delta, precision), min, max));
+
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (!readOnly && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
       e.preventDefault();
-      const delta = (e.key === 'ArrowUp' ? step : -step) * (e.shiftKey ? 10 : 1);
-      commit(clamp(roundTo((current ?? 0) + delta, precision), min, max));
+      stepBy((e.key === 'ArrowUp' ? step : -step) * (e.shiftKey ? 10 : 1));
     }
     onKeyDown?.(e);
   };
+
+  const inactive = readOnly || disabled;
+  const spin = controls ? (
+    <span className={styles.controls}>
+      <button
+        type="button"
+        tabIndex={-1}
+        className={styles.spin}
+        aria-label="늘리기"
+        disabled={inactive || (max !== undefined && current !== null && current >= max)}
+        onMouseDown={(e) => {
+          e.preventDefault();
+          inputRef.current?.focus();
+        }}
+        onClick={() => stepBy(step)}
+      >
+        <svg width="8" height="5" viewBox="0 0 8 5" aria-hidden="true" focusable="false">
+          <path d="M1 4 4 1l3 3" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        tabIndex={-1}
+        className={styles.spin}
+        aria-label="줄이기"
+        disabled={inactive || (min !== undefined && current !== null && current <= min)}
+        onMouseDown={(e) => {
+          e.preventDefault();
+          inputRef.current?.focus();
+        }}
+        onClick={() => stepBy(-step)}
+      >
+        <svg width="8" height="5" viewBox="0 0 8 5" aria-hidden="true" focusable="false">
+          <path d="m1 1 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+    </span>
+  ) : null;
 
   return (
     <>
       <Input
         {...rest}
         ref={inputRef}
-        className={cx(styles.root, align === 'left' && styles.left, className)}
+        className={cx(styles.root, align === 'left' && styles.left, controls && styles.withControls, className)}
+        disabled={disabled}
+        suffix={
+          suffix != null || spin ? (
+            <>
+              {suffix}
+              {spin}
+            </>
+          ) : undefined
+        }
         type="text"
         inputMode={precision > 0 ? 'decimal' : 'numeric'}
         autoComplete="off"

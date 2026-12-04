@@ -1,5 +1,5 @@
 import { Tooltip as RadixTooltip } from 'radix-ui';
-import type { ReactElement, ReactNode } from 'react';
+import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { cx } from '../utils/cx';
 import styles from './Tooltip.module.css';
 
@@ -21,6 +21,10 @@ export interface TooltipProps {
   onOpenChange?: (open: boolean) => void;
   /** 마우스를 올린 뒤 뜨기까지의 시간(ms). @default 300 */
   mouseEnterDelay?: number;
+  /** 말풍선 꼬리. @default true */
+  arrow?: boolean;
+  /** 말풍선을 띄우지 않는다(조건에 따라 끌 때). */
+  disabled?: boolean;
   className?: string;
 }
 
@@ -30,16 +34,29 @@ export interface TooltipProps {
  * 마우스를 올리거나 키보드로 포커스하면 뜨고, Esc로 닫는다. 말풍선 내용은 트리거의 설명(`aria-describedby`)으로 연결된다.
  * 중요한 정보는 말풍선에만 두지 않는다(터치 기기에서는 보이지 않는다).
  */
-export function Tooltip({ title, placement = 'top', children, open, onOpenChange, mouseEnterDelay = 300, className }: TooltipProps) {
-  if (title === null || title === undefined || title === '' || title === false) return children;
+export function Tooltip({
+  title,
+  placement = 'top',
+  children,
+  open,
+  onOpenChange,
+  mouseEnterDelay = 300,
+  arrow = true,
+  disabled = false,
+  className,
+}: TooltipProps) {
+  if (disabled || title === null || title === undefined || title === '' || title === false) return children;
+  // 비활성 버튼은 마우스 이벤트를 받지 않아 말풍선이 뜨지 않는다. 바깥 span이 대신 받는다.
+  const childDisabled = isValidElement<{ disabled?: boolean }>(children) && children.props.disabled === true;
+  const trigger = childDisabled ? <span className={styles.disabledWrap}>{children}</span> : children;
   return (
     <RadixTooltip.Provider delayDuration={mouseEnterDelay} skipDelayDuration={300}>
       <RadixTooltip.Root open={open} onOpenChange={onOpenChange}>
-        <RadixTooltip.Trigger asChild>{children}</RadixTooltip.Trigger>
+        <RadixTooltip.Trigger asChild>{trigger}</RadixTooltip.Trigger>
         <RadixTooltip.Portal>
           <RadixTooltip.Content side={placement} sideOffset={6} collisionPadding={8} className={cx(styles.content, className)}>
             {title}
-            <RadixTooltip.Arrow className={styles.arrow} width={10} height={5} />
+            {arrow && <RadixTooltip.Arrow className={styles.arrow} width={10} height={5} />}
           </RadixTooltip.Content>
         </RadixTooltip.Portal>
       </RadixTooltip.Root>

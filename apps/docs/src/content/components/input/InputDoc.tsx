@@ -1,4 +1,4 @@
-import { FormField, Input } from '@kbiz-ui/react';
+import { FormField, Input, PasswordInput, SearchInput } from '@kbiz-ui/react';
 import { Link } from 'react-router';
 import { CodeBlock } from '../../../doc/CodeBlock';
 import { Demo } from '../../../doc/Demo';
@@ -14,6 +14,12 @@ import Sizes from './examples/Sizes';
 import sizesSrc from './examples/Sizes.tsx?raw';
 import Status from './examples/Status';
 import statusSrc from './examples/Status.tsx?raw';
+import Count from './examples/Count';
+import countSrc from './examples/Count.tsx?raw';
+import Password from './examples/Password';
+import passwordSrc from './examples/Password.tsx?raw';
+import Search from './examples/Search';
+import searchSrc from './examples/Search.tsx?raw';
 
 const heroSrc = `<FormField label="거래처명" required>
   <Input placeholder="거래처명을 입력하세요" allowClear />
@@ -77,12 +83,31 @@ export default function InputDoc() {
             <Status />
           </Demo>
         </SubSection>
+        <SubSection id="count" title="글자 수">
+          <p><code>showCount</code>로 글자 수를 보여 줍니다. <code>maxLength</code>가 있으면 "최대 20자"를 입력의 설명으로 연결해 화면 낭독기도 알 수 있습니다.</p>
+          <Demo code={countSrc} label="글자 수 예제 코드">
+            <Count />
+          </Demo>
+        </SubSection>
+        <SubSection id="search" title="검색 입력">
+          <p><code>SearchInput</code>은 Enter나 돋보기 버튼으로 <code>onSearch</code>를 부릅니다. 한글을 조합하는 중의 Enter(글자 확정)는 검색으로 보지 않습니다. <code>enterButton</code>을 주면 오른쪽에 조회 버튼이 붙습니다. 조건이 여럿이면 <Link to="/docs/search-panel">SearchPanel</Link>을 씁니다.</p>
+          <Demo code={searchSrc} label="검색 입력 예제 코드">
+            <Search />
+          </Demo>
+        </SubSection>
+        <SubSection id="password" title="비밀번호">
+          <p><code>PasswordInput</code>의 보기 버튼은 <code>aria-pressed</code>로 상태를 알립니다. 자동 완성은 <code>autoComplete</code>로 정합니다.</p>
+          <Demo code={passwordSrc} label="비밀번호 예제 코드">
+            <Password />
+          </Demo>
+        </SubSection>
       </Section>
 
       <Section id="accessibility" title="접근성">
         <KeyTable
           rows={[
-            ['Tab', '입력으로 포커스를 옮깁니다. 지우기 버튼은 Tab 순서에서 빠집니다.'],
+            ['Tab', '입력으로 포커스를 옮깁니다. 지우기 버튼은 Tab 순서에서 빠집니다. 검색·비밀번호 보기 버튼은 Tab으로 갑니다.'],
+            ['Enter', 'SearchInput에서 검색합니다(한글 조합 중에는 글자만 확정).'],
             ['Esc', '브라우저 기본 동작을 따릅니다.'],
           ]}
         />
@@ -97,7 +122,15 @@ export default function InputDoc() {
       </Section>
 
       <Section id="api" title="API">
-        <PropsTable component={Input} element="input" />
+        <SubSection id="api-input" title="Input">
+          <PropsTable component={Input} element="input" />
+        </SubSection>
+        <SubSection id="api-search-input" title="SearchInput">
+          <PropsTable component={SearchInput} element="input" />
+        </SubSection>
+        <SubSection id="api-password-input" title="PasswordInput">
+          <PropsTable component={PasswordInput} element="input" />
+        </SubSection>
       </Section>
     </>
   );

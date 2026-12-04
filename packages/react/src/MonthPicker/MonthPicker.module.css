@@ -1,0 +1,62 @@
+/* 입력 상자는 Input.module.css, 팝업 틀은 DatePicker.module.css를 함께 쓴다. */
+
+.input {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  width: 216px;
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.grid td {
+  padding: 2px;
+  text-align: center;
+}
+
+.month {
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kb-radius-sm);
+  background: transparent;
+  color: var(--kb-color-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.month:hover {
+  background: var(--kb-color-bg-hover);
+}
+
+.month:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: -2px;
+}
+
+.current {
+  box-shadow: inset 0 0 0 1px var(--kb-color-primary);
+  font-weight: var(--kb-font-weight-semibold);
+}
+
+.month.selected,
+.month.selected:hover {
+  background: var(--kb-color-primary);
+  color: var(--kb-color-on-primary);
+  font-weight: var(--kb-font-weight-semibold);
+}
+
+.disabled,
+.disabled:hover {
+  background: transparent;
+  color: var(--kb-color-text-disabled);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}

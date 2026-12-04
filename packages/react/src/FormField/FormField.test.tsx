@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { expectNoA11yViolations } from '../../test/axe';
 import { Input } from '../Input';
@@ -78,6 +79,45 @@ describe('FormField', () => {
           <Textarea />
         </FormField>
       </>,
+    );
+    await expectNoA11yViolations(container);
+  });
+
+  it('colon·labelAlign은 클래스로 표시된다', () => {
+    const { container } = render(
+      <FormField label="거래처명" layout="horizontal" labelAlign="right" colon>
+        <Input />
+      </FormField>,
+    );
+    expect(container.firstElementChild?.className).toMatch(/labelRight/);
+    expect(screen.getByText('거래처명').className).toMatch(/colon/);
+    expect(screen.getByRole('textbox', { name: '거래처명' })).toBeInTheDocument();
+  });
+
+  it('tooltip은 라벨 옆 도움말 버튼에 말풍선으로 붙는다', async () => {
+    globalThis.ResizeObserver ??= class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+    render(
+      <FormField label="여신 한도" tooltip="거래처에 외상으로 줄 수 있는 최대 금액">
+        <Input />
+      </FormField>,
+    );
+    const user = userEvent.setup();
+    await user.tab();
+    expect(screen.getByRole('button', { name: '여신 한도 도움말' })).toHaveFocus();
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('거래처에 외상으로');
+    // 라벨 연결은 그대로다.
+    expect(screen.getByRole('textbox', { name: '여신 한도' })).toBeInTheDocument();
+  });
+
+  it('tooltip이 있어도 접근성 위반이 없다', async () => {
+    const { container } = render(
+      <FormField label="여신 한도" layout="horizontal" labelAlign="right" colon required tooltip="최대 금액">
+        <Input />
+      </FormField>,
     );
     await expectNoA11yViolations(container);
   });

@@ -1,4 +1,4 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { cx } from '../utils/cx';
 import styles from './Button.module.css';
 
@@ -23,6 +23,13 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   icon?: ReactNode;
   /** 부모 너비를 꽉 채운다. */
   block?: boolean;
+  /**
+   * 주면 `<a>`로 그린다(화면 이동). 이때 ref는 `<a>` 요소를 가리킨다.
+   * 비활성이면 링크를 없애고 `aria-disabled`를 붙인다.
+   */
+  href?: string;
+  /** `href`가 있을 때 링크를 여는 곳. 예: `_blank` */
+  target?: AnchorHTMLAttributes<HTMLAnchorElement>['target'];
 }
 
 function Spinner() {
@@ -48,6 +55,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     loading = false,
     icon,
     block = false,
+    href,
+    target,
     disabled,
     className,
     children,
@@ -59,19 +68,56 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   const hasChildren = children !== undefined && children !== null && children !== false;
   const leading = loading ? <Spinner /> : icon;
 
+  const classes = cx(
+    styles.root,
+    type !== 'default' && styles[type],
+    danger && styles.danger,
+    size !== 'middle' && styles[size],
+    block && styles.block,
+    !hasChildren && leading != null && styles.iconOnly,
+    className,
+  );
+  const content = (
+    <>
+      {leading != null && <span className={styles.icon}>{leading}</span>}
+      {hasChildren && <span>{children}</span>}
+    </>
+  );
+
+  if (href !== undefined) {
+    const inactive = disabled || loading;
+    const anchorRest = rest as unknown as AnchorHTMLAttributes<HTMLAnchorElement>;
+    return (
+      <a
+        {...anchorRest}
+        ref={ref as unknown as Ref<HTMLAnchorElement>}
+        className={classes}
+        href={inactive ? undefined : href}
+        target={inactive ? undefined : target}
+        rel={target === '_blank' ? (anchorRest.rel ?? 'noopener noreferrer') : anchorRest.rel}
+        // href가 없는 a는 링크 역할을 잃으므로 비활성일 때도 link 역할과 포커스를 유지한다.
+        role={inactive ? 'link' : undefined}
+        tabIndex={inactive ? 0 : anchorRest.tabIndex}
+        aria-disabled={inactive || undefined}
+        aria-busy={loading || undefined}
+        onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+          if (inactive) {
+            event.preventDefault();
+            return;
+          }
+          (onClick as unknown as ((e: MouseEvent<HTMLAnchorElement>) => void) | undefined)?.(event);
+        }}
+      >
+        {content}
+      </a>
+    );
+  }
+
   return (
     <button
       ref={ref}
       type={htmlType}
-      className={cx(
-        styles.root,
-        type !== 'default' && styles[type],
-        danger && styles.danger,
-        size !== 'middle' && styles[size],
-        block && styles.block,
-        !hasChildren && leading != null && styles.iconOnly,
-        className,
-      )}
+      className={classes}
       disabled={disabled}
       // 처리 중에는 포커스를 잃지 않도록 disabled 대신 aria-disabled를 쓴다.
       aria-disabled={loading && !disabled ? true : undefined}
@@ -85,8 +131,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       }}
       {...rest}
     >
-      {leading != null && <span className={styles.icon}>{leading}</span>}
-      {hasChildren && <span>{children}</span>}
+      {content}
     </button>
   );
 });

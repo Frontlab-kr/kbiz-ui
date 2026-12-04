@@ -7,6 +7,8 @@ import Types from './examples/Types';
 import typesSrc from './examples/Types.tsx?raw';
 import Update from './examples/Update';
 import updateSrc from './examples/Update.tsx?raw';
+import Action from './examples/Action';
+import actionSrc from './examples/Action.tsx?raw';
 
 const setupSrc = `import { ToastProvider, useToast } from '@kbiz-ui/react';
 
@@ -54,6 +56,12 @@ export default function ToastDoc() {
             <Update />
           </Demo>
         </SubSection>
+        <SubSection id="action" title="실행 버튼·계속 표시">
+          <p><code>action</code>으로 "실행 취소" 같은 버튼을 넣습니다. 누르면 알림이 닫힙니다. <code>duration: 0</code>이면 닫을 때까지 남고, <code>toast.dismiss(key)</code>로 코드에서 닫습니다. 알림은 사라질 수 있으므로 같은 동작을 화면 다른 곳에서도 할 수 있게 하고, 그 방법을 <code>altText</code>로 알려 줍니다.</p>
+          <Demo code={actionSrc} label="실행 버튼 예제 코드">
+            <Action />
+          </Demo>
+        </SubSection>
       </Section>
 
       <Section id="accessibility" title="접근성">
@@ -63,7 +71,7 @@ export default function ToastDoc() {
         <KeyTable
           rows={[
             ['F8', '알림 영역으로 포커스를 옮깁니다.'],
-            ['Tab', '알림 안의 닫기 버튼으로 이동합니다.'],
+            ['Tab', '알림 안의 실행 버튼·닫기 버튼으로 이동합니다.'],
             ['Esc', '포커스한 알림을 닫습니다.'],
           ]}
         />
@@ -121,7 +129,7 @@ export default function ToastDoc() {
                 <td>
                   <code>3000</code> (오류 <code>6000</code>)
                 </td>
-                <td>자동으로 닫히기까지의 시간(ms)</td>
+                <td>자동으로 닫히기까지의 시간(ms). <code>0</code>이면 닫을 때까지 남습니다.</td>
               </tr>
               <tr>
                 <th scope="row">
@@ -131,7 +139,27 @@ export default function ToastDoc() {
                   <code className="type">string</code>
                 </td>
                 <td>-</td>
-                <td>같은 key로 다시 띄우면 내용을 바꿉니다.</td>
+                <td>같은 key로 다시 띄우면 내용을 바꿉니다. <code>toast.dismiss(key)</code>로 닫습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>action</code>
+                </th>
+                <td>
+                  <code className="type">{'{ label, onClick, altText? }'}</code>
+                </td>
+                <td>-</td>
+                <td>알림 안의 실행 버튼. 누르면 알림이 닫힙니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>onClose</code>
+                </th>
+                <td>
+                  <code className="type">{'() => void'}</code>
+                </td>
+                <td>-</td>
+                <td>알림이 닫힐 때</td>
               </tr>
             </tbody>
           </table>

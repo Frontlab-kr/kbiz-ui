@@ -5,6 +5,8 @@ import { KeyTable, Section, SubSection } from '../../../doc/DocPage';
 import { PropsTable } from '../../../doc/PropsTable';
 import Confirm from './examples/Confirm';
 import confirmSrc from './examples/Confirm.tsx?raw';
+import Draggable from './examples/Draggable';
+import draggableSrc from './examples/Draggable.tsx?raw';
 import Footer from './examples/Footer';
 import footerSrc from './examples/Footer.tsx?raw';
 import Form from './examples/Form';
@@ -51,6 +53,15 @@ export default function DialogDoc() {
             <Footer />
           </Demo>
         </SubSection>
+        <SubSection id="draggable" title="끌어 옮기기">
+          <p>
+            <code>draggable</code>이면 제목 영역을 끌어 대화상자를 옮길 수 있습니다. 뒤쪽 목록을 보면서 입력할 때 씁니다. 화면 밖으로는 나가지 않고, 다시 열면
+            가운데로 돌아옵니다.
+          </p>
+          <Demo code={draggableSrc} label="끌어 옮기기 예제 코드">
+            <Draggable />
+          </Demo>
+        </SubSection>
       </Section>
 
       <Section id="accessibility" title="접근성">
@@ -67,6 +78,7 @@ export default function DialogDoc() {
           <li>열리면 대화상자 안 첫 요소로 포커스가 이동하고, 닫히면 연 버튼으로 돌아갑니다.</li>
           <li>열려 있는 동안 뒤쪽 화면은 스크롤되지 않고 화면 읽기 프로그램에서도 숨겨집니다.</li>
           <li>닫기(X) 버튼의 이름은 "닫기"입니다.</li>
+          <li>끌어 옮기기는 마우스·터치 전용 보조 기능입니다. 옮기지 않아도 모든 내용을 쓸 수 있습니다.</li>
         </ul>
       </Section>
 

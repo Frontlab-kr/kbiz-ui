@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -79,5 +79,41 @@ describe('Dialog', () => {
       </Dialog>,
     );
     await expectNoA11yViolations(document.body);
+  });
+
+  it('draggable이면 제목 영역을 끌어 옮기고, 다시 열면 가운데로 돌아온다', async () => {
+    const user = userEvent.setup();
+    render(<Demo draggable />);
+    await user.click(screen.getByRole('button', { name: '삭제' }));
+    const dialog = screen.getByRole('dialog');
+    const header = dialog.querySelector('.kb-Dialog-header') as HTMLElement;
+    expect(header.className).toContain('kb-Dialog-draggable');
+
+    fireEvent.pointerDown(header, { button: 0, pointerId: 1, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(header, { pointerId: 1, clientX: 150, clientY: 130 });
+    fireEvent.pointerUp(header, { pointerId: 1, clientX: 150, clientY: 130 });
+    expect(dialog.style.left).toBe('50px');
+    expect(dialog.style.top).toBe('30px');
+    expect(dialog.style.right).toBe('-50px');
+    expect(dialog.style.transform).toBe('');
+
+    // 버튼 위에서 누르면 끌지 않는다
+    fireEvent.pointerDown(screen.getByRole('button', { name: '닫기' }), { button: 0, pointerId: 2, clientX: 0, clientY: 0 });
+    fireEvent.pointerMove(header, { pointerId: 2, clientX: 300, clientY: 300 });
+    expect(dialog.style.left).toBe('50px');
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: '삭제' }));
+    expect(screen.getByRole('dialog').style.left).toBe('');
+  });
+
+  it('draggable이 아니면 끌어도 움직이지 않는다', () => {
+    render(<Dialog open title="상세">내용</Dialog>);
+    const dialog = screen.getByRole('dialog');
+    const header = dialog.querySelector('.kb-Dialog-header') as HTMLElement;
+    fireEvent.pointerDown(header, { button: 0, pointerId: 1, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(header, { pointerId: 1, clientX: 150, clientY: 130 });
+    expect(dialog.style.left).toBe('');
   });
 });

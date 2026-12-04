@@ -1,0 +1,97 @@
+/* 입력 상자는 Input.module.css, 팝업 틀은 DatePicker.module.css를 함께 쓴다. */
+
+.input {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns {
+  display: flex;
+  gap: 2px;
+}
+
+.column {
+  width: 52px;
+  height: 224px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border-radius: var(--kb-radius-sm);
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.column:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: -2px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: var(--kb-radius-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: var(--kb-color-bg-hover);
+}
+
+.option.optionSelected,
+.option.optionSelected:hover {
+  background: var(--kb-color-primary);
+  color: var(--kb-color-on-primary);
+  font-weight: var(--kb-font-weight-semibold);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--kb-space-xs);
+  padding-top: var(--kb-space-xs);
+  border-top: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+}
+
+.footerButton {
+  height: 26px;
+  padding: 0 var(--kb-space-sm);
+  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-radius: var(--kb-radius-sm);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.footerButton:hover:not(:disabled) {
+  background: var(--kb-color-bg-hover);
+}
+
+.footerButton:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: 1px;
+}
+
+.ok {
+  border-color: var(--kb-color-primary);
+  background: var(--kb-color-primary);
+  color: var(--kb-color-on-primary);
+}
+
+.ok:hover:not(:disabled) {
+  background: var(--kb-color-primary-hover);
+}
+
+.footerButton:disabled {
+  border-color: var(--kb-color-border);
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text-disabled);
+  cursor: not-allowed;
+}

@@ -17,6 +17,11 @@
   resize: none;
 }
 
+.autoSize {
+  min-height: 0;
+  overflow-y: hidden;
+}
+
 .count {
   align-self: flex-end;
   margin-top: 2px;

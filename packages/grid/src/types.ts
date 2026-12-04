@@ -48,6 +48,32 @@ export interface GridColumn<T> {
   render?: (value: unknown, row: T) => ReactNode;
   /** 합계 행에 보일 값 */
   summary?: SummaryType | ((rows: T[]) => ReactNode);
+  /** 헤더 아래 필터 칸. 기본은 그리드의 `filterable`을 따른다. 글자·숫자·날짜는 포함 검색, 선택·체크는 목록에서 고른다. */
+  filterable?: boolean;
+}
+
+/** 그리드 페이지 나누기 설정 */
+export interface GridPagination {
+  /** 현재 페이지(제어). 1부터 센다. */
+  current?: number;
+  /** 처음 페이지(비제어). @default 1 */
+  defaultCurrent?: number;
+  /** 페이지당 행 수(제어) */
+  pageSize?: number;
+  /** 처음 페이지당 행 수(비제어). @default 20 */
+  defaultPageSize?: number;
+  /** 전체 건수. 주면 서버 페이지 모드가 된다: `data`는 현재 페이지 행만 넣고, `onChange`에서 다시 조회한다. */
+  total?: number;
+  /** 페이지나 페이지당 행 수가 바뀔 때 */
+  onChange?: (page: number, pageSize: number) => void;
+  /** 페이지당 행 수 선택지. @default [20, 50, 100] */
+  pageSizeOptions?: number[];
+  /** 페이지당 행 수 선택 상자. @default true */
+  showSizeChanger?: boolean;
+  /** 전체 건수 표시. @default true */
+  showTotal?: boolean;
+  /** 페이지 번호 입력 칸. @default false */
+  showQuickJumper?: boolean;
 }
 
 export interface GridRow<T> {
@@ -119,6 +145,14 @@ export interface DataGridRef<T> {
   validate(): GridValidationError[];
   focusCell(rowKey: string, columnKey: string): void;
   exportExcel(options?: ExcelExportOptions): Promise<void>;
+  /** 페이지로 이동한다(페이지 나누기를 쓸 때). */
+  setPage(page: number): void;
+  /** 열 필터를 바꾼다. 키는 열 키, 값은 검색어(선택·체크 열은 값). */
+  setFilters(filters: Record<string, string>): void;
+  /** 열 필터를 모두 지운다. */
+  clearFilters(): void;
+  /** 열 순서·숨김·너비를 처음대로 되돌린다(`stateKey` 저장값도 지운다). */
+  resetColumnState(): void;
   /** 엑셀 파일을 읽어 행으로 넣는다. 첫 행의 머리글을 열 제목과 맞춘다. 넣은 행 수를 돌려준다. */
   importExcel(file: Blob, options?: ExcelImportOptions): Promise<number>;
 }

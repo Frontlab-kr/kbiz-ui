@@ -10,16 +10,37 @@ export interface ToastOptions {
   type?: ToastType;
   /** 제목 아래 보조 설명 */
   description?: ReactNode;
-  /** 자동으로 닫히기까지의 시간(ms). 마우스를 올리거나 포커스가 있으면 멈춘다. 오류는 기본 6초. @default 3000 */
+  /**
+   * 자동으로 닫히기까지의 시간(ms). 마우스를 올리거나 포커스가 있으면 멈춘다. 오류는 기본 6초.
+   * `0`이면 사용자가 닫을 때까지 남는다(실행 취소처럼 꼭 봐야 하는 알림).
+   * @default 3000
+   */
   duration?: number;
-  /** 같은 key로 다시 띄우면 새로 쌓지 않고 내용을 바꾼다. */
+  /** 같은 key로 다시 띄우면 새로 쌓지 않고 내용을 바꾼다. `toast.dismiss(key)`로 닫을 수 있다. */
   key?: string;
+  /**
+   * 알림 안의 실행 버튼. 예: `{ label: '실행 취소', onClick: undo }`. 누르면 알림이 닫힌다.
+   * 알림은 잠시 뒤 사라지므로 같은 일을 화면의 다른 곳에서도 할 수 있어야 한다. `altText`는 그 방법을 알려 준다.
+   */
+  action?: ToastAction;
+  /** 알림이 닫힐 때(시간이 지나거나, 닫기·실행 버튼을 누르거나, `dismiss`) */
+  onClose?: () => void;
+}
+
+export interface ToastAction {
+  /** 버튼 글자 */
+  label: string;
+  onClick: () => void;
+  /** 화면 낭독기에 알릴 대체 방법. 예: '화면의 되돌리기 버튼으로도 할 수 있습니다' @default label */
+  altText?: string;
 }
 
 interface ToastItem extends Required<Pick<ToastOptions, 'type' | 'duration'>> {
   id: string;
   message: ReactNode;
   description?: ReactNode;
+  action?: ToastAction;
+  onClose?: () => void;
   open: boolean;
 }
 
@@ -77,6 +98,8 @@ export function ToastProvider(props: ToastProviderProps) {
 
 function ToastRoot({ children, maxCount = 5, label = '알림' }: ToastProviderProps) {
   const [items, setItems] = useState<ToastItem[]>([]);
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
   const maxRef = useRef(maxCount);
   maxRef.current = maxCount;
 
@@ -87,8 +110,10 @@ function ToastRoot({ children, maxCount = 5, label = '알림' }: ToastProviderPr
       id,
       message,
       description: options.description,
+      action: options.action,
+      onClose: options.onClose,
       type,
-      duration: options.duration ?? (type === 'error' ? 6000 : 3000),
+      duration: options.duration === 0 ? Infinity : (options.duration ?? (type === 'error' ? 6000 : 3000)),
       open: true,
     };
     setItems((prev) => {
@@ -105,6 +130,7 @@ function ToastRoot({ children, maxCount = 5, label = '알림' }: ToastProviderPr
   // 닫힘 애니메이션이 끝난 뒤 목록에서 지운다.
   const dismiss = useCallback((id?: string) => {
     const match = (t: ToastItem) => id === undefined || t.id === id;
+    for (const t of itemsRef.current) if (t.open && match(t)) t.onClose?.();
     setItems((prev) => prev.map((t) => (match(t) ? { ...t, open: false } : t)));
     setTimeout(() => setItems((prev) => prev.filter((t) => t.open || !match(t))), 400);
   }, []);
@@ -142,6 +168,11 @@ function ToastRoot({ children, maxCount = 5, label = '알림' }: ToastProviderPr
               </RadixToast.Title>
               {t.description != null && <RadixToast.Description className={styles.description}>{t.description}</RadixToast.Description>}
             </div>
+            {t.action && (
+              <RadixToast.Action className={styles.action} altText={t.action.altText ?? t.action.label} onClick={t.action.onClick}>
+                {t.action.label}
+              </RadixToast.Action>
+            )}
             <RadixToast.Close className={styles.close} aria-label="알림 닫기">
               <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
                 <path d="m1.5 1.5 7 7m0-7-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

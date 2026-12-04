@@ -1,10 +1,12 @@
-import { forwardRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { forwardRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react';
 import { Select as RadixSelect } from 'radix-ui';
 import { useFieldProps } from '../FormField/context';
 import inputStyles from '../Input/Input.module.css';
 import type { InputSize, InputStatus } from '../Input/Input';
 import { cx } from '../utils/cx';
+import { usePortalContainer } from '../utils/usePortalContainer';
 import { CheckIcon, ChevronIcon, ClearIcon } from './icons';
+import { SearchSelect } from './SearchSelect';
 import styles from './Select.module.css';
 
 export interface SelectOption {
@@ -16,15 +18,9 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-export interface SelectProps {
+interface SelectBaseProps {
   /** 고를 항목 */
   options: SelectOption[];
-  /** 고른 값(제어). 아무것도 고르지 않았으면 `null`. */
-  value?: string | null;
-  /** 처음 값(비제어) */
-  defaultValue?: string | null;
-  /** 값이 바뀔 때. 지우면 `null`. */
-  onChange?: (value: string | null) => void;
   /** 아무것도 고르지 않았을 때 보이는 글자. @default '선택' */
   placeholder?: string;
   /** 값이 있을 때 지우기 버튼을 보여 준다. */
@@ -35,10 +31,21 @@ export interface SelectProps {
   status?: InputStatus;
   /** 크기. 기본 크기는 화면 밀도를 따른다. @default 'middle' */
   size?: InputSize;
-  /** 폼 제출 시 쓸 이름. 고른 값이 전송된다. */
+  /** 폼 제출 시 쓸 이름. 고른 값이 전송된다(여러 개면 값마다 같은 이름으로). */
   name?: string;
   /** 목록이 열리고 닫힐 때 */
   onOpenChange?: (open: boolean) => void;
+  /** 글자를 쳐서 목록을 거른다. 한글 조합 중에는 Enter·방향키를 가로채지 않는다. */
+  showSearch?: boolean;
+  /**
+   * 검색 방식(`showSearch`일 때). `false`면 거르지 않는다(서버 검색 결과를 그대로 보여 줄 때).
+   * 기본은 이름에 검색어가 들어 있는지(대소문자·공백 무시) 본다. 이름이 글자가 아니면 값으로 찾는다.
+   */
+  filterOption?: boolean | ((input: string, option: SelectOption) => boolean);
+  /** 검색어가 바뀔 때(`showSearch`일 때). 서버에서 목록을 불러올 때 쓴다. */
+  onSearch?: (text: string) => void;
+  /** 검색 결과가 없을 때 보이는 내용. @default '검색 결과가 없습니다.' */
+  notFoundContent?: ReactNode;
   /** 입력 요소 id. FormField 안에서는 자동으로 정해진다. */
   id?: string;
   /** 화면에 라벨이 없을 때 쓰는 이름 */
@@ -51,12 +58,47 @@ export interface SelectProps {
   style?: CSSProperties;
 }
 
+/** 하나 고르기(기본) */
+export interface SelectSingleProps extends SelectBaseProps {
+  /** 선택 방식. `'multiple'`이면 여러 개를 고르고 값이 배열이 된다. */
+  mode?: undefined;
+  /** 고른 값(제어). 아무것도 고르지 않았으면 `null`. */
+  value?: string | null;
+  /** 처음 값(비제어) */
+  defaultValue?: string | null;
+  /** 값이 바뀔 때. 지우면 `null`. */
+  onChange?: (value: string | null) => void;
+}
+
+/** 여러 개 고르기 */
+export interface SelectMultipleProps extends SelectBaseProps {
+  /** 선택 방식. `'multiple'`이면 여러 개를 고르고 값이 배열이 된다. */
+  mode: 'multiple';
+  /** 고른 값들(제어). 선택지 순서대로 정렬된다. */
+  value?: string[];
+  /** 처음 값들(비제어) */
+  defaultValue?: string[];
+  /** 값이 바뀔 때. 선택지 순서대로 정렬된 배열을 받는다. */
+  onChange?: (value: string[]) => void;
+  /** 상자에 보여 줄 태그 수. 넘치면 `+N`으로 줄인다. 없으면 모두 보여 주고 줄을 바꾼다. */
+  maxTagCount?: number;
+}
+
+export type SelectProps = SelectSingleProps | SelectMultipleProps;
+
 /**
- * 목록에서 하나 고르기. 항목이 많아 검색이 필요하면 Combobox를 쓴다.
+ * 목록에서 고르기. 기본은 하나를 고르고, `mode="multiple"`이면 여러 개, `showSearch`면 글자를 쳐서 거른다.
+ * 거래처·사원처럼 항목이 아주 많거나 서버에서 찾아야 하면 Combobox를 쓴다.
  *
- * `ref`는 목록을 여는 버튼을 가리킨다.
+ * `ref`는 기본 모드에서는 목록을 여는 버튼, `mode="multiple"`·`showSearch`에서는 입력 요소를 가리킨다.
  */
-export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select(
+export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props, ref) {
+  if (props.mode === 'multiple' || props.showSearch) return <SearchSelect {...props} ref={ref as Ref<HTMLInputElement>} />;
+  return <RadixSingleSelect {...props} ref={ref as Ref<HTMLButtonElement>} />;
+});
+
+/** 기본(하나 고르기, 검색 없음): Radix Select */
+const RadixSingleSelect = forwardRef<HTMLButtonElement, SelectSingleProps>(function RadixSingleSelect(
   {
     options,
     value,
@@ -71,6 +113,12 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     onOpenChange,
     className,
     style,
+    // 검색 관련 옵션은 이 모드에서 쓰지 않는다.
+    mode: _mode,
+    showSearch: _showSearch,
+    filterOption: _filterOption,
+    onSearch: _onSearch,
+    notFoundContent: _notFoundContent,
     ...aria
   },
   ref,
@@ -78,6 +126,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   const field = useFieldProps({ ...aria, disabled, invalid: status === 'error' });
   const isDisabled = field.disabled ?? false;
   const resolvedStatus: InputStatus | undefined = field.invalid ? 'error' : status;
+  const [triggerRef, container] = usePortalContainer<HTMLButtonElement>(ref);
 
   const [inner, setInner] = useState<string | null>(defaultValue ?? null);
   const current = value !== undefined ? value : inner;
@@ -112,7 +161,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         onOpenChange={onOpenChange}
       >
         <RadixSelect.Trigger
-          ref={ref}
+          ref={triggerRef}
           className={styles.trigger}
           id={field.id}
           aria-label={aria['aria-label']}
@@ -128,7 +177,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             <ChevronIcon />
           </RadixSelect.Icon>
         </RadixSelect.Trigger>
-        <RadixSelect.Portal>
+        <RadixSelect.Portal container={container}>
           <RadixSelect.Content className={cx(styles.panel, styles.radixPanel)} position="popper" sideOffset={4}>
             <RadixSelect.Viewport className={styles.viewport}>
               {options.map((o) => (

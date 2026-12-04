@@ -9,6 +9,8 @@ import Help from './examples/Help';
 import helpSrc from './examples/Help.tsx?raw';
 import Placement from './examples/Placement';
 import placementSrc from './examples/Placement.tsx?raw';
+import Disabled from './examples/Disabled';
+import disabledSrc from './examples/Disabled.tsx?raw';
 
 export default function TooltipDoc() {
   return (
@@ -44,6 +46,12 @@ export default function TooltipDoc() {
           <p>라벨 옆 도움말 버튼에 씁니다. 버튼에는 무엇을 설명하는지 이름을 줍니다.</p>
           <Demo code={helpSrc} label="입력 항목 설명 예제 코드">
             <Help />
+          </Demo>
+        </SubSection>
+        <SubSection id="disabled" title="비활성 버튼">
+          <p>비활성 버튼은 마우스 이벤트를 받지 않으므로 바깥에 <code>span</code>을 둘러 말풍선을 띄웁니다. 비활성 버튼은 키보드로 포커스할 수 없으니 막힌 이유는 화면에도 글로 남깁니다. <code>arrow={"{false}"}</code>로 꼬리를 끄고, <code>disabled</code>로 말풍선을 끕니다.</p>
+          <Demo code={disabledSrc} label="비활성 버튼 예제 코드">
+            <Disabled />
           </Demo>
         </SubSection>
       </Section>
