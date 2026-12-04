@@ -16,6 +16,7 @@ function build<T extends Record<string, string>>(group: string, values: T): Vars
 export const vars = {
   color: build('color', tokens.color),
   status: build('status', tokens.status),
+  chart: build('chart', tokens.chart),
   space: build('space', tokens.space),
   font: build('font', tokens.font),
   fontSize: build('fontSize', tokens.fontSize),

@@ -1,0 +1,252 @@
+.root {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-font-size-sm);
+  color: var(--kb-color-text);
+}
+
+.body {
+  min-width: 0;
+}
+.legendRight .body {
+  display: flex;
+  align-items: center;
+  gap: var(--kb-space-xl);
+}
+.legendRight .plot {
+  flex: 1;
+}
+
+.plot {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--kb-radius-md);
+  outline: none;
+}
+.plot:focus-visible {
+  box-shadow: 0 0 0 2px var(--kb-color-focus);
+}
+.plot svg {
+  display: block;
+  overflow: visible;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--kb-space-md);
+  margin: 0 0 var(--kb-space-sm);
+  padding: 0;
+  list-style: none;
+}
+/* 버튼(inline-flex)이 글줄 기준선에 붙으면 범례 모양(네모·선)에 따라 높이가 어긋난다. */
+.legend > li {
+  display: flex;
+}
+.legendRight .legend {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  margin: 0;
+}
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--kb-radius-sm);
+  background: none;
+  color: var(--kb-color-text);
+  font: inherit;
+  white-space: nowrap;
+}
+button.legendItem {
+  cursor: pointer;
+}
+button.legendItem:hover {
+  background: var(--kb-color-bg-hover);
+}
+button.legendItem:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: 0;
+}
+button.legendItem[aria-pressed='false'] {
+  color: var(--kb-color-text-secondary);
+  text-decoration: line-through;
+}
+button.legendItem[aria-pressed='false'] .swatch,
+button.legendItem[aria-pressed='false'] .swatchLine {
+  opacity: 0.35;
+}
+button.legendItem:disabled {
+  cursor: default;
+}
+
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.swatchLine {
+  flex: none;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  min-width: 140px;
+  padding: 8px 10px;
+  border: 1px solid var(--kb-color-border);
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-bg);
+  box-shadow: var(--kb-shadow-md);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.tooltipTitle {
+  margin-bottom: 4px;
+  font-weight: var(--kb-font-weight-semibold);
+}
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 20px;
+}
+.tooltipName {
+  color: var(--kb-color-text-secondary);
+}
+.tooltipValue {
+  margin-left: auto;
+  padding-left: 12px;
+  font-weight: var(--kb-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  color: var(--kb-color-text-secondary);
+}
+
+.description {
+  margin-top: var(--kb-space-xs);
+  color: var(--kb-color-text-secondary);
+}
+
+.tableToggle {
+  margin-top: var(--kb-space-sm);
+}
+.tableToggle > summary {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: var(--kb-radius-sm);
+  color: var(--kb-color-text-link, var(--kb-color-primary));
+  cursor: pointer;
+}
+.tableToggle > summary:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+}
+.tableWrap {
+  max-height: 260px;
+  margin-top: var(--kb-space-xs);
+  overflow: auto;
+  border: 1px solid var(--kb-color-border);
+  border-radius: var(--kb-radius-md);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+  white-space: nowrap;
+}
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--kb-color-bg-subtle);
+  color: var(--kb-color-text-secondary);
+  font-weight: var(--kb-font-weight-semibold);
+  text-align: right;
+}
+.table thead th:first-child,
+.table tbody th {
+  text-align: left;
+}
+.table tbody th {
+  font-weight: var(--kb-font-weight-regular);
+}
+.table td {
+  text-align: right;
+}
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* SVG 부분 */
+.gridLine {
+  stroke: var(--kb-chart-grid);
+  shape-rendering: crispEdges;
+}
+.axisLine {
+  stroke: var(--kb-chart-axis);
+  shape-rendering: crispEdges;
+}
+.tickLabel {
+  fill: var(--kb-chart-label);
+  font-size: 11px;
+}
+.valueLabel {
+  fill: var(--kb-color-text);
+  font-size: 11px;
+  font-weight: var(--kb-font-weight-medium);
+}
+.hoverBand {
+  fill: var(--kb-color-bg-muted);
+  opacity: 0.6;
+}
+.bar {
+  transition: opacity var(--kb-duration-fast, 0.12s);
+}
+.dim .bar,
+.dim .line,
+.dim .area {
+  opacity: 0.45;
+}
+.dim .bar.on {
+  opacity: 1;
+}
+.clickable {
+  cursor: pointer;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

@@ -96,6 +96,24 @@ export const status = {
   warningBg: p.orange50,
 } as const;
 
+/**
+ * 차트 계열 색. 흰 바탕 위 3:1 이상(WCAG 1.4.11 그래픽 대비)이고 순서대로 쓰면 이웃 색끼리 구분이 쉽다.
+ * 색만으로 구분하지 않도록 차트는 범례·툴팁·표로 보기에 이름을 함께 보여 준다.
+ */
+export const chart = {
+  series1: '#2459e0',
+  series2: '#0e9384',
+  series3: '#dc6803',
+  series4: '#7a5af8',
+  series5: '#e31b54',
+  series6: '#0086c9',
+  series7: '#a15c07',
+  series8: '#c11574',
+  grid: p.gray150,
+  axis: p.gray300,
+  label: p.gray600,
+} as const;
+
 export const space = {
   '0': '0',
   '2xs': '2px',
@@ -204,6 +222,7 @@ export type Density = keyof typeof density;
 export const tokens = {
   color,
   status,
+  chart,
   space,
   font,
   fontSize,

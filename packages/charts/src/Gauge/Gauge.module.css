@@ -1,0 +1,33 @@
+/* 반원 게이지 */
+.root {
+  display: inline-block;
+  max-width: 100%;
+  font-family: var(--kb-font-sans);
+  line-height: 0;
+}
+.svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  fill: none;
+  stroke: var(--kb-color-bg-muted);
+}
+.bar {
+  fill: none;
+}
+.target {
+  stroke: var(--kb-color-text);
+  stroke-width: 2px;
+  stroke-linecap: round;
+}
+.value {
+  fill: var(--kb-color-text);
+  font-weight: var(--kb-font-weight-semibold);
+}
+.label {
+  fill: var(--kb-color-text-secondary);
+}

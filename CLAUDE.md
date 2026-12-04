@@ -35,6 +35,7 @@ packages/
   react/       # 기본 컴포넌트
   grid/        # 업무용 그리드 (TanStack Table 래퍼)
   patterns/    # 조회조건 영역, 목록-상세 등 화면 패턴
+  charts/      # 차트 (SVG 직접 구현, 외부 의존성 없음)
 apps/
   docs/        # 문서 사이트 (GitHub Pages)
   playground/  # 예제 업무 화면 (실제 SI 화면처럼)
@@ -120,6 +121,7 @@ apps/
 | 컴포넌트 기반 | `radix-ui` 통합 패키지(MIT). Combobox는 WAI-ARIA 패턴 직접 구현 | 채택 |
 | 의존성 설치 | pnpm 최소 공개 기간 정책을 지킨다(예외 목록을 추가하지 않는다) | 확정 |
 | 쌓임 순서(z-index) | sticky 1050 < modal 1100 < dropdown 1150 < toast 1200 < tooltip 1300. 대화상자 안 팝업이 가려지지 않게 dropdown을 modal 위에 둔다 | 확정 |
+| 차트 | `@kbiz-ui/charts` 무료 공개, SVG 직접 구현(의존성 0, 망분리). 키보드 탐색·aria-live 안내·표로 보기 기본 제공. 계열 색 토큰 `--kb-chart-series1~8`(흰 바탕 3:1 이상) (2026-12-04) | 확정 |
 | 접근성 검사 | axe 전체 규칙, **색대비 포함**. jsdom은 색대비를 못 보므로 토큰 테스트(색 조합 4.5:1)와 문서 사이트를 실제 브라우저에서 axe로 검사 | 확정 |
 
 ## 개발 명령
@@ -127,5 +129,5 @@ apps/
 - pnpm은 corepack으로 쓴다: `corepack enable` 후 `pnpm …` (또는 `corepack pnpm …`)
 - `pnpm build` 패키지 빌드 · `pnpm test` 테스트 · `pnpm typecheck` 타입 검사
 - `pnpm docs` 문서 사이트(5175) · `pnpm playground` 예제 화면
-- 문서 배포: `pnpm build-docs` 후 `apps/docs/dist`를 `gh-pages` 브랜치에 올린다 → https://frontlab-kr.github.io/kbiz-ui/
+- 문서 배포: `pnpm build-docs` 후 `apps/docs/dist`를 `gh-pages` 브랜치에 올린다 → https://frontlab-kr.github.io/kbiz-ui/ (예제 화면은 `/pages/`)
 - 토큰은 `packages/tokens/src/tokens.ts`에서 고치고 빌드하면 `dist/tokens.css`가 생성된다

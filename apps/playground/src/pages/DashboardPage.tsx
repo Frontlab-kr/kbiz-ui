@@ -1,3 +1,4 @@
+import { ComboChart } from '@kbiz-ui/charts';
 import { PageHeader } from '@kbiz-ui/patterns';
 import { Badge, Card, Progress, Segmented, Skeleton, Tag } from '@kbiz-ui/react';
 import { useEffect, useState } from 'react';
@@ -15,8 +16,6 @@ const compareText: Record<Period, string> = { today: '전일 대비', week: '지
 
 const won = (n: number) => n.toLocaleString('ko-KR');
 const mmdd = (date: string) => `${date.slice(5, 7)}.${date.slice(8, 10)}`;
-/** 차트 축용 짧은 금액(만 원 단위) */
-const man = (n: number) => `${Math.round(n / 10_000).toLocaleString('ko-KR')}만`;
 
 function StatTile({ stat, period }: { stat: Stat; period: Period }) {
   const up = stat.delta >= 0;
@@ -38,73 +37,24 @@ function StatTile({ stat, period }: { stat: Stat; period: Period }) {
 }
 
 function SalesChart({ data }: { data: DailySales[] }) {
-  const W = 640;
-  const H = 220;
-  const pad = { top: 12, right: 8, bottom: 28, left: 48 };
-  const max = Math.ceil(Math.max(...data.map((d) => d.amount)) / 5_000_000) * 5_000_000;
-  const innerW = W - pad.left - pad.right;
-  const innerH = H - pad.top - pad.bottom;
-  const slot = innerW / data.length;
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((r) => r * max);
-  const total = data.reduce((a, d) => a + d.amount, 0);
-  const top = data.reduce((a, d) => (d.amount > a.amount ? d : a));
-  const summary = `최근 14일(${mmdd(data[0]!.date)}~${mmdd(data.at(-1)!.date)}) 일별 매출. 합계 ${won(total)}원, 하루 평균 ${won(Math.round(total / data.length))}원, 가장 높은 날은 ${mmdd(top.date)} ${won(top.amount)}원.`;
-
+  // 막대(일 매출) + 선(최근 7일 평균). 차트 패키지가 키보드 탐색·툴팁·표로 보기를 함께 준다.
+  const rows = data.map((d, i) => {
+    const week = data.slice(Math.max(0, i - 6), i + 1);
+    return { day: mmdd(d.date), amount: d.amount, avg: Math.round(week.reduce((a, w) => a + w.amount, 0) / week.length) };
+  });
   return (
-    <>
-      <svg className="dash-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary}>
-        {ticks.map((t) => {
-          const y = pad.top + innerH - (t / max) * innerH;
-          return (
-            <g key={t}>
-              <line x1={pad.left} x2={W - pad.right} y1={y} y2={y} className="dash-chart-grid" />
-              <text x={pad.left - 6} y={y + 4} textAnchor="end" className="dash-chart-axis">
-                {man(t)}
-              </text>
-            </g>
-          );
-        })}
-        {data.map((d, i) => {
-          const h = (d.amount / max) * innerH;
-          const x = pad.left + i * slot + slot * 0.2;
-          return (
-            <g key={d.date}>
-              <rect x={x} y={pad.top + innerH - h} width={slot * 0.6} height={h} rx={3} className="dash-chart-bar">
-                <title>{`${mmdd(d.date)} ${won(d.amount)}원`}</title>
-              </rect>
-              {i % 2 === 1 && (
-                <text x={x + slot * 0.3} y={H - 8} textAnchor="middle" className="dash-chart-axis">
-                  {mmdd(d.date)}
-                </text>
-              )}
-            </g>
-          );
-        })}
-      </svg>
-      {/* 차트를 볼 수 없는 사용자를 위해 같은 값을 표로도 제공한다. */}
-      <details className="dash-chart-table">
-        <summary>표로 보기</summary>
-        <table className="dash-table">
-          <caption className="sr-only">최근 14일 일별 매출</caption>
-          <thead>
-            <tr>
-              <th scope="col">날짜</th>
-              <th scope="col" className="dash-num">
-                매출(원)
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((d) => (
-              <tr key={d.date}>
-                <td>{d.date.replaceAll('-', '.')}</td>
-                <td className="dash-num">{won(d.amount)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
-    </>
+    <ComboChart
+      aria-label="최근 14일 일별 매출"
+      data={rows}
+      xKey="day"
+      unit="원"
+      categoryLabel="날짜"
+      height={240}
+      series={[
+        { key: 'amount', name: '일 매출' },
+        { key: 'avg', name: '7일 평균', type: 'line', color: 'var(--kb-chart-series3)' },
+      ]}
+    />
   );
 }
 

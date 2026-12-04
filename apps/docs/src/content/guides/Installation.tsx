@@ -9,8 +9,8 @@ export default function Installation() {
       </div>
       <Section id="install" title="설치">
         <CodeBlock language="bash" label="설치 명령" code={`pnpm add @kbiz-ui/tokens @kbiz-ui/react`} />
-        <p>그리드와 화면 패턴이 필요하면 함께 설치합니다.</p>
-        <CodeBlock language="bash" label="그리드·화면 패턴 설치 명령" code={`pnpm add @kbiz-ui/grid @kbiz-ui/patterns`} />
+        <p>그리드·화면 패턴·차트가 필요하면 함께 설치합니다.</p>
+        <CodeBlock language="bash" label="그리드·화면 패턴·차트 설치 명령" code={`pnpm add @kbiz-ui/grid @kbiz-ui/patterns @kbiz-ui/charts`} />
         <p>React 18 이상이 필요합니다.</p>
       </Section>
       <Section id="styles" title="스타일 불러오기">
@@ -21,7 +21,8 @@ export default function Installation() {
 import '@kbiz-ui/tokens/tokens.css';  // 디자인 토큰 (CSS 변수)
 import '@kbiz-ui/react/styles.css';   // 컴포넌트 스타일
 import '@kbiz-ui/grid/styles.css';    // 그리드 (쓸 때만)
-import '@kbiz-ui/patterns/styles.css'; // 화면 패턴 (쓸 때만)`}
+import '@kbiz-ui/patterns/styles.css'; // 화면 패턴 (쓸 때만)
+import '@kbiz-ui/charts/styles.css';   // 차트 (쓸 때만)`}
         />
         <p>
           폰트를 이미 회사 공통으로 쓰고 있다면 <code>fonts.css</code>는 빼도 됩니다. 토큰의 글꼴 목록에 시스템 폰트(맑은 고딕, Apple SD 고딕 Neo)가

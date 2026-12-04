@@ -32,7 +32,7 @@ const planned = (slug: string, title: string, group: string, description: string
   keywords,
 });
 
-export const groups = ['시작하기', '기초', '버튼·입력', '선택', '날짜·시간', '데이터 표시', '피드백', '탐색', '오버레이', '그리드', '화면 패턴'] as const;
+export const groups = ['시작하기', '기초', '버튼·입력', '선택', '날짜·시간', '데이터 표시', '피드백', '탐색', '오버레이', '그리드', '차트', '화면 패턴'] as const;
 
 export const docs: DocEntry[] = [
   ready('introduction', '소개', '시작하기', '한국 업무 화면을 위한 디자인 시스템의 목표와 원칙', () => import('./guides/Introduction')),
@@ -87,6 +87,15 @@ export const docs: DocEntry[] = [
   // @register — 새 컴포넌트 문서는 이 줄 위에 추가된다(scripts/kb-register).
 
   ready('data-grid', 'DataGrid', '그리드', '다단 헤더·고정 컬럼·행 상태(I/U/D)·합계·가상 스크롤·엑셀', () => import('./components/data-grid/DataGridDoc'), '그리드 테이블 table'),
+
+  ready('bar-chart', 'BarChart', '차트', '막대 차트 — 여러 계열·쌓기·가로 막대', () => import('./components/bar-chart/BarChartDoc'), '차트 막대 chart bar'),
+  ready('line-chart', 'LineChart', '차트', '선 차트 — 추이·여러 계열·곡선·빈 값 끊김', () => import('./components/line-chart/LineChartDoc'), '차트 선 꺾은선 추이 chart line'),
+  ready('area-chart', 'AreaChart', '차트', '영역 차트 — 누적·쌓은 영역', () => import('./components/area-chart/AreaChartDoc'), '차트 영역 누적 chart area'),
+  ready('combo-chart', 'ComboChart', '차트', '혼합 차트 — 막대+선·오른쪽 축', () => import('./components/combo-chart/ComboChartDoc'), '차트 혼합 복합 이중축 chart combo'),
+  ready('pie-chart', 'PieChart', '차트', '원·도넛 차트 — 항목별 비율, 가운데 합계', () => import('./components/pie-chart/PieChartDoc'), '차트 원 도넛 파이 비율 chart pie donut'),
+  ready('sparkline', 'Sparkline', '차트', '스파크라인 — 요약 카드 안 작은 추세선', () => import('./components/sparkline/SparklineDoc'), '차트 추세 스파크라인 요약 카드 chart sparkline trend'),
+  ready('gauge', 'Gauge', '차트', '반원 게이지 — 목표 달성률', () => import('./components/gauge/GaugeDoc'), '차트 게이지 달성률 목표 미터 chart gauge meter'),
+  // @register-chart — 차트 문서는 이 줄 위에 추가한다.
 
   ready('page-header', 'PageHeader', '화면 패턴', '화면 제목·브레드크럼·화면 버튼 영역', () => import('./components/page-header/PageHeaderDoc'), '페이지 헤더'),
   ready('search-panel', 'SearchPanel', '화면 패턴', '조회조건 영역 (Enter로 조회, 접기·펼치기)', () => import('./components/search-panel/SearchPanelDoc'), '조회조건 검색'),

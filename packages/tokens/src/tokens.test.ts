@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { color, status, toCss, varName, vars } from './index';
+import { chart, color, status, toCss, varName, vars } from './index';
 
 /** WCAG 상대 휘도 기반 대비율 */
 function contrast(a: string, b: string): number {
@@ -53,5 +53,14 @@ describe('토큰', () => {
   ];
   it.each(pairs)('명도 대비 4.5:1 이상 — %s', (_, fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(Object.entries(chart).filter(([k]) => k.startsWith('series')))('차트 계열 색은 흰 바탕·옅은 바탕 위 3:1 이상 — %s', (_, c) => {
+    expect(contrast(c, color.bg)).toBeGreaterThanOrEqual(3);
+    expect(contrast(c, color.bgSubtle)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('차트 글자색은 흰 바탕 위 4.5:1 이상', () => {
+    expect(contrast(chart.label, color.bg)).toBeGreaterThanOrEqual(4.5);
   });
 });

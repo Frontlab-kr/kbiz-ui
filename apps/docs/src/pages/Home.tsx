@@ -2,7 +2,7 @@ import { Button } from '@kbiz-ui/react';
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { componentCount, readyCount } from '../content/registry';
-import { Header } from '../site/Header';
+import { Header, pagesUrl } from '../site/Header';
 import type { ThemeState } from '../site/theme';
 
 /** 설계 원칙 카드의 아이콘(16px 선 아이콘). */
@@ -64,8 +64,8 @@ export function Home({ theme, onThemeChange }: { theme: ThemeState; onThemeChang
             <Link to="/docs/button" className="cta">
               컴포넌트 보기
             </Link>
-            {/* 예제 화면은 배포할 때 같은 사이트의 /playground/에 함께 올린다. */}
-            <a href={`${import.meta.env.BASE_URL}playground/`} className="cta">
+            {/* 예제 화면은 배포할 때 같은 사이트의 /pages/에 함께 올린다. */}
+            <a href={pagesUrl} className="cta">
               예제 어드민 화면
             </a>
           </div>
@@ -151,7 +151,7 @@ export function Home({ theme, onThemeChange }: { theme: ThemeState; onThemeChang
           </div>
           <p className="showcase-note">
             버튼은 실제 컴포넌트이고, 조회조건과 표는 디자인 토큰으로 그린 모형입니다. 실제 그리드·조회조건으로 만든 화면은{' '}
-            <a href={`${import.meta.env.BASE_URL}playground/`}>예제 화면</a>에서 볼 수 있습니다. 머리글의 <strong>테마</strong>에서 브랜드 색과 밀도를
+            <a href={pagesUrl}>예제 화면(Pages)</a>에서 볼 수 있습니다. 머리글의 <strong>테마</strong>에서 브랜드 색과 밀도를
             바꿔 보세요.
           </p>
         </section>

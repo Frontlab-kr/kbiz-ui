@@ -68,40 +68,6 @@
   white-space: nowrap;
 }
 
-/* 막대 차트 */
-.dash-chart {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.dash-chart-grid {
-  stroke: var(--kb-color-border-subtle);
-}
-.dash-chart-axis {
-  fill: var(--kb-color-text-secondary);
-  font-size: 11px;
-}
-.dash-chart-bar {
-  fill: var(--kb-color-primary);
-}
-.dash-chart-bar:hover {
-  fill: var(--kb-color-primary-hover);
-}
-
-.dash-chart-table {
-  margin-top: var(--kb-space-sm);
-  font-size: var(--kb-font-size-sm);
-}
-.dash-chart-table summary {
-  width: fit-content;
-  color: var(--kb-color-primary);
-  cursor: pointer;
-}
-.dash-chart-table .dash-table {
-  max-width: 320px;
-  margin-top: var(--kb-space-sm);
-}
-
 /* 링크 목록(처리 대기·공지) */
 .dash-list {
   margin: 0;

@@ -13,6 +13,7 @@ export default defineConfig({
       '@kbiz-ui/react': src('react'),
       '@kbiz-ui/grid': src('grid'),
       '@kbiz-ui/patterns': src('patterns'),
+      '@kbiz-ui/charts': src('charts'),
     },
   },
 });

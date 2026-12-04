@@ -9,6 +9,7 @@ import { cssModules } from '../../packages/react/css-modules.ts';
 const reactSrc = fileURLToPath(new URL('../../packages/react/src', import.meta.url));
 const gridSrc = fileURLToPath(new URL('../../packages/grid/src', import.meta.url));
 const patternsSrc = fileURLToPath(new URL('../../packages/patterns/src', import.meta.url));
+const chartsSrc = fileURLToPath(new URL('../../packages/charts/src', import.meta.url));
 
 /**
  * GitHub Pages는 서버 라우팅이 없다. 문서 주소(/docs/<slug>)마다 index.html을 복사해
@@ -41,7 +42,7 @@ export default defineConfig({
     // 컴포넌트 props 표(API)를 TypeScript 타입과 JSDoc에서 만든다.
     reactDocgenTypescript({
       tsconfigPath: fileURLToPath(new URL('./tsconfig.json', import.meta.url)),
-      include: [`${reactSrc}/**/*.tsx`, `${gridSrc}/**/*.tsx`, `${patternsSrc}/**/*.tsx`],
+      include: [`${reactSrc}/**/*.tsx`, `${gridSrc}/**/*.tsx`, `${patternsSrc}/**/*.tsx`, `${chartsSrc}/**/*.tsx`],
       exclude: ["**/*.test.tsx"],
       shouldExtractLiteralValuesFromEnum: true,
       shouldRemoveUndefinedFromOptional: true,
@@ -56,6 +57,7 @@ export default defineConfig({
       '@kbiz-ui/react': join(reactSrc, 'index.ts'),
       '@kbiz-ui/grid': join(gridSrc, 'index.ts'),
       '@kbiz-ui/patterns': join(patternsSrc, 'index.ts'),
+      '@kbiz-ui/charts': join(chartsSrc, 'index.ts'),
     },
   },
 });

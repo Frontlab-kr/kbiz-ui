@@ -1,0 +1,24 @@
+/* 스파크라인 */
+.root {
+  display: inline-block;
+  min-width: 0;
+  vertical-align: middle;
+  line-height: 0;
+}
+.fluid {
+  display: block;
+  width: 100%;
+}
+.svg {
+  display: block;
+  overflow: visible;
+}
+.line {
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.last {
+  stroke: var(--kb-color-bg);
+  stroke-width: 1px;
+}

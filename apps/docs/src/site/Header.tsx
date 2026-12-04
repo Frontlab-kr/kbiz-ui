@@ -1,4 +1,7 @@
 import { Link, NavLink } from 'react-router';
+
+/** 예제 어드민 화면(Pages) 주소. 배포하면 같은 사이트의 /pages/, 개발 중에는 playground 개발 서버. */
+export const pagesUrl = import.meta.env.DEV ? 'http://localhost:5174/' : `${import.meta.env.BASE_URL}pages/`;
 import { Configurator } from './Configurator';
 import { SearchDialog } from './SearchDialog';
 import type { ThemeState } from './theme';
@@ -48,6 +51,8 @@ export function Header({
         <nav aria-label="주 메뉴" className="main-nav">
           <NavLink to="/docs/introduction">가이드</NavLink>
           <NavLink to="/docs/button">컴포넌트</NavLink>
+          {/* 예제 어드민 화면은 별도 앱이라 새로 고침되는 일반 링크로 연다. */}
+          <a href={pagesUrl}>Pages</a>
         </nav>
         <div className="header-actions">
           <SearchDialog />
