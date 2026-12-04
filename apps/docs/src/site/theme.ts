@@ -14,7 +14,7 @@ export interface BrandPreset {
 }
 
 export const brandPresets: BrandPreset[] = [
-  { id: 'blue', name: '파랑 (기본)', primary: '#2459e0', hover: '#1c47b8', active: '#173a94', subtle: '#eff4ff' },
+  { id: 'blue', name: '파랑 (기본)', primary: '#1b64da', hover: '#1957c2', active: '#164aa6', subtle: '#e8f3ff' },
   { id: 'navy', name: '남색', primary: '#2b3a67', hover: '#223055', active: '#1a2543', subtle: '#eceef5' },
   { id: 'green', name: '초록', primary: '#0b7a4b', hover: '#09663f', active: '#075233', subtle: '#e7f5ee' },
   { id: 'teal', name: '청록', primary: '#0b7285', hover: '#095f6e', active: '#074c58', subtle: '#e6f4f6' },

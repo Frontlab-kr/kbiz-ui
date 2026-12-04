@@ -3,11 +3,10 @@
   align-items: flex-start;
   gap: var(--kb-space-xl);
   box-sizing: border-box;
-  padding: var(--kb-space-lg) var(--kb-space-xl);
-  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
-  border-radius: var(--kb-radius-lg);
+  padding: var(--kb-space-2xl) var(--kb-space-3xl);
+  border-radius: var(--kb-radius-xl);
   background: var(--kb-color-bg);
-  box-shadow: var(--kb-shadow-xs);
+  box-shadow: inset 0 0 0 1px var(--kb-color-border-subtle);
   font-family: var(--kb-font-sans);
 }
 

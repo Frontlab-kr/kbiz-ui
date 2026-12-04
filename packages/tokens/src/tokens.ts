@@ -9,24 +9,24 @@
 /** 원시 색상표. 컴포넌트에서 직접 쓰지 않는다. */
 export const palette = {
   white: '#ffffff',
-  gray25: '#fcfcfd',
+  gray25: '#fbfcfd',
   gray50: '#f9fafb',
-  gray100: '#f2f4f7',
-  gray150: '#eceef2',
-  gray200: '#e4e7ec',
-  gray300: '#d0d5dd',
-  gray400: '#98a2b3',
-  gray500: '#667085',
-  gray600: '#475467',
-  gray700: '#344054',
-  gray800: '#1d2939',
-  gray900: '#101828',
-  blue25: '#f5f8ff',
-  blue50: '#eff4ff',
-  blue100: '#d1e0ff',
-  blue600: '#2459e0',
-  blue700: '#1c47b8',
-  blue800: '#173a94',
+  gray100: '#f2f4f6',
+  gray150: '#eaedf0',
+  gray200: '#e5e8eb',
+  gray300: '#d1d6db',
+  gray400: '#b0b8c1',
+  gray500: '#6b7684',
+  gray600: '#4e5968',
+  gray700: '#333d4b',
+  gray800: '#252e3a',
+  gray900: '#191f28',
+  blue25: '#f4f9ff',
+  blue50: '#e8f3ff',
+  blue100: '#c9e2ff',
+  blue600: '#1b64da',
+  blue700: '#1957c2',
+  blue800: '#164aa6',
   red50: '#fef3f2',
   red100: '#fee4e2',
   red600: '#d12c1f',
@@ -101,7 +101,7 @@ export const status = {
  * 색만으로 구분하지 않도록 차트는 범례·툴팁·표로 보기에 이름을 함께 보여 준다.
  */
 export const chart = {
-  series1: '#2459e0',
+  series1: '#1b64da',
   series2: '#0e9384',
   series3: '#dc6803',
   series4: '#7a5af8',
@@ -133,14 +133,14 @@ export const font = {
 } as const;
 
 export const fontSize = {
-  xs: '11px',
-  sm: '12px',
-  md: '13px',
-  lg: '14px',
-  xl: '16px',
-  '2xl': '18px',
-  '3xl': '20px',
-  '4xl': '24px',
+  xs: '12px',
+  sm: '13px',
+  md: '14px',
+  lg: '15px',
+  xl: '17px',
+  '2xl': '20px',
+  '3xl': '22px',
+  '4xl': '26px',
 } as const;
 
 export const fontWeight = {
@@ -156,10 +156,10 @@ export const lineHeight = {
 } as const;
 
 export const radius = {
-  sm: '4px',
-  md: '6px',
-  lg: '8px',
-  xl: '12px',
+  sm: '6px',
+  md: '8px',
+  lg: '12px',
+  xl: '16px',
   full: '9999px',
 } as const;
 
@@ -168,14 +168,17 @@ export const borderWidth = {
   focus: '2px',
 } as const;
 
-/** 그림자는 여러 겹으로 옅게 준다. xs는 버튼·입력, sm은 카드, md는 펼친 목록·메뉴, lg는 대화상자. */
+/**
+ * 그림자. 바탕 위 구역(버튼·입력·카드)은 그림자 없이 면 색으로 나누고(xs·sm = none),
+ * 떠 있는 것(md: 펼친 목록·메뉴, lg: 대화상자)에만 넓고 옅게 준다.
+ */
 export const shadow = {
-  xs: '0 1px 2px rgb(16 24 40 / 0.05)',
-  sm: '0 1px 3px rgb(16 24 40 / 0.07), 0 1px 2px rgb(16 24 40 / 0.04)',
-  md: '0 8px 16px -4px rgb(16 24 40 / 0.10), 0 3px 6px -2px rgb(16 24 40 / 0.05)',
-  lg: '0 20px 32px -8px rgb(16 24 40 / 0.16), 0 6px 12px -4px rgb(16 24 40 / 0.06)',
+  xs: 'none',
+  sm: 'none',
+  md: '0 8px 24px rgb(0 27 55 / 0.10), 0 2px 6px rgb(0 27 55 / 0.05)',
+  lg: '0 24px 48px rgb(0 27 55 / 0.18), 0 4px 12px rgb(0 27 55 / 0.06)',
   /** 포커스 링 바깥의 옅은 번짐(포커스 표시는 2px 테두리가 맡고 이것은 보조) */
-  focusRing: '0 0 0 3px rgb(36 89 224 / 0.16)',
+  focusRing: '0 0 0 3px rgb(27 100 218 / 0.18)',
 } as const;
 
 /** 쌓임 순서. 드롭다운·달력은 대화상자 안에서도 열리므로 modal보다 위에 둔다. */
@@ -199,9 +202,9 @@ export const density = {
     controlHeightSm: '24px',
     controlHeightLg: '36px',
     controlPaddingX: '10px',
-    controlFontSize: '13px',
-    gridRowHeight: '32px',
-    gridHeaderHeight: '34px',
+    controlFontSize: '14px',
+    gridRowHeight: '36px',
+    gridHeaderHeight: '38px',
     gap: '8px',
   },
   compact: {
@@ -209,9 +212,9 @@ export const density = {
     controlHeightSm: '22px',
     controlHeightLg: '32px',
     controlPaddingX: '8px',
-    controlFontSize: '12px',
-    gridRowHeight: '26px',
-    gridHeaderHeight: '28px',
+    controlFontSize: '13px',
+    gridRowHeight: '28px',
+    gridHeaderHeight: '30px',
     gap: '6px',
   },
 } as const;

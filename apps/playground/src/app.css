@@ -9,7 +9,7 @@ body {
 
 .page {
   display: grid;
-  gap: var(--kb-space-lg);
+  gap: var(--kb-space-xl);
   min-width: 0;
 }
 /* 넓은 표·그리드가 화면 전체를 밀어내지 않고 자기 안에서 가로 스크롤되게 한다. */

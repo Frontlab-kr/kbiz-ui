@@ -9,11 +9,10 @@
 }
 
 .dash-stat {
-  padding: var(--kb-space-lg);
-  border: 1px solid var(--kb-color-border);
-  border-radius: var(--kb-radius-lg);
+  padding: var(--kb-space-2xl) var(--kb-space-3xl);
+  border-radius: var(--kb-radius-xl);
   background: var(--kb-color-bg);
-  box-shadow: var(--kb-shadow-xs);
+  box-shadow: inset 0 0 0 1px var(--kb-color-border-subtle);
 }
 .dash-stat p {
   margin: 0;

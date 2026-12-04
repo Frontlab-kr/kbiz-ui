@@ -13,10 +13,9 @@
   max-width: 640px;
   box-sizing: border-box;
   padding: var(--kb-space-2xl) var(--kb-space-xl);
-  border: 1px solid var(--kb-color-border);
-  border-radius: var(--kb-radius-lg);
+  border-radius: var(--kb-radius-xl);
   background: var(--kb-color-bg);
-  box-shadow: var(--kb-shadow-sm);
+  box-shadow: inset 0 0 0 1px var(--kb-color-border-subtle);
 }
 
 .signup-brand {

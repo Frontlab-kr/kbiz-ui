@@ -45,10 +45,10 @@ function StatusTags({ row }: { row: Inquiry }) {
 
 const columns: GridColumn<Inquiry>[] = [
   { key: 'id', title: '접수번호', width: 90 },
-  { key: 'type', title: '유형', width: 76 },
+  { key: 'type', title: '유형', width: 96 },
   { key: 'title', title: '제목', width: 180 },
   { key: 'member', title: '회원', width: 70 },
-  { key: 'createdAt', title: '접수일시', width: 120 },
+  { key: 'createdAt', title: '접수일시', width: 140 },
   { key: 'status', title: '상태', width: 130, render: (_v, row) => <StatusTags row={row} /> },
 ];
 

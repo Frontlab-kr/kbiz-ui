@@ -124,6 +124,7 @@ apps/
 | 쌓임 순서(z-index) | sticky 1050 < modal 1100 < dropdown 1150 < toast 1200 < tooltip 1300. 대화상자 안 팝업이 가려지지 않게 dropdown을 modal 위에 둔다 | 확정 |
 | 차트 | `@kbiz-ui/charts` 무료 공개, SVG 직접 구현(의존성 0, 망분리). 키보드 탐색·aria-live 안내·표로 보기 기본 제공. 계열 색 토큰 `--kb-chart-series1~8`(흰 바탕 3:1 이상) (2026-12-04) | 확정 |
 | 아이콘 | `@kbiz-ui/icons`: Google Material Symbols(Outlined, 굵기 400, Apache-2.0)를 `@material-symbols/svg-400`에서 생성한 SVG 컴포넌트(트리 셰이킹, 폰트·CDN 없음). `src/generated/`는 커밋하지 않고 build·test·dev 때 생성. 채운 모양은 `…Fill` (2026-12-04) | 확정 |
+| 디자인 방향 | 토스(TDS) 계열 느낌으로 변경 (2026-12-04): 본문 14px, 그림자 없이 면 색으로 구역 구분(회색 바탕 #f2f4f6 + 흰 면, 모서리 12~16px), 제목 굵게(700~800), 기본 버튼은 테두리 없는 회색 면, 주 색 #1b64da(흰 글자 5.4:1). 원본 브랜드·자산은 따라 하지 않는다 | 확정 |
 | 접근성 검사 | axe 전체 규칙, **색대비 포함**. jsdom은 색대비를 못 보므로 토큰 테스트(색 조합 4.5:1)와 문서 사이트를 실제 브라우저에서 axe로 검사 | 확정 |
 
 ## 개발 명령

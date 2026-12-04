@@ -68,10 +68,10 @@
   padding: 0;
   border: 0;
   color: var(--kb-color-text);
-  font-size: var(--kb-font-size-3xl);
-  font-weight: var(--kb-font-weight-semibold);
+  font-size: var(--kb-font-size-4xl);
+  font-weight: var(--kb-font-weight-bold);
+  letter-spacing: -0.02em;
   line-height: var(--kb-line-height-tight);
-  letter-spacing: -0.01em;
 }
 
 .heading .description {

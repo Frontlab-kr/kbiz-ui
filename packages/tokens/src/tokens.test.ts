@@ -25,7 +25,7 @@ describe('토큰', () => {
 
   it('tokens.css에 기본·compact 밀도가 모두 들어간다', () => {
     const css = toCss();
-    expect(css).toContain('--kb-color-primary: #2459e0;');
+    expect(css).toContain('--kb-color-primary: #1b64da;');
     expect(css).toContain('--kb-size-control-height: 32px;');
     expect(css).toMatch(/\[data-density="compact"\] \{\n {2}--kb-size-control-height: 28px;/);
   });

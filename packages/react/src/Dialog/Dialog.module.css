@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--kb-z-index-modal);
-  background: rgb(16 24 40 / 40%);
+  background: rgb(0 12 30 / 45%);
 }
 
 /* 열릴 때 옅게 나타난다. transform은 쓰지 않는다(안쪽 fixed 팝업 기준이 어긋난다). */

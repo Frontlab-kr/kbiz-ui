@@ -162,7 +162,7 @@ export function Home({ theme, onThemeChange }: { theme: ThemeState; onThemeChang
             {features.map((f) => (
               <li key={f.title}>
                 <span className="feature-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" focusable="false">
+                  <svg width="28" height="28" viewBox="0 0 16 16" focusable="false">
                     <path d={icons[f.icon]} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
