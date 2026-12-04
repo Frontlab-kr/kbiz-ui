@@ -19,6 +19,9 @@ export function useRoute() {
   return path;
 }
 
+/** 문서 사이트 홈. 배포하면 같은 사이트의 상위 주소(/kbiz-ui/), 개발 중에는 문서 개발 서버. */
+export const docsUrl = import.meta.env.DEV ? 'http://localhost:5175/' : import.meta.env.BASE_URL.replace(/pages\/$/, '');
+
 export function navigate(path: string) {
   window.location.hash = path;
 }

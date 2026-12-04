@@ -1,6 +1,6 @@
 import { Badge, Dropdown } from '@kbiz-ui/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link, navigate } from '../router';
+import { docsUrl, Link, navigate } from '../router';
 import { icons } from './icons';
 import { isActive, menu } from './menu';
 import './layout.css';
@@ -80,6 +80,9 @@ export function AdminLayout({ path, children }: { path: string; children: ReactN
             {icons.menu}
             <span className="sr-only">메뉴</span>
           </button>
+          <a className="admin-docs-link" href={docsUrl}>
+            <span aria-hidden="true">←</span> kbiz-ui 문서 홈
+          </a>
           <div className="admin-top-right">
             <span className="admin-env">개발</span>
             <Dropdown

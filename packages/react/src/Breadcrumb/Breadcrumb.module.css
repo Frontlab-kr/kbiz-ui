@@ -17,6 +17,7 @@
 }
 
 .item {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: var(--kb-space-xs);

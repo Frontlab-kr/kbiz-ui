@@ -162,6 +162,27 @@
   color: var(--kb-color-text);
   cursor: pointer;
 }
+.admin-docs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--kb-radius-md);
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+  font-weight: var(--kb-font-weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.admin-docs-link:hover {
+  background: var(--kb-color-bg-hover);
+  color: var(--kb-color-text);
+}
+.admin-docs-link:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: 0;
+}
 .admin-top-right {
   display: flex;
   align-items: center;

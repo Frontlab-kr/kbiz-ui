@@ -12,6 +12,7 @@
   font-size: var(--kb-size-control-font-size);
   line-height: var(--kb-line-height-tight);
   word-break: keep-all;
+  white-space: nowrap;
   cursor: pointer;
   user-select: none;
 }

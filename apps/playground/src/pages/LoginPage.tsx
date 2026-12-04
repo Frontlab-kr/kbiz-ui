@@ -1,6 +1,6 @@
 import { Alert, Button, Checkbox, FormField, Input, PasswordInput, useToast } from '@kbiz-ui/react';
 import { useState, type FormEvent } from 'react';
-import { Link, navigate } from '../router';
+import { docsUrl, Link, navigate } from '../router';
 import type { PageProps } from '../routes';
 import './login.css';
 
@@ -114,7 +114,9 @@ export function LoginPage(_props: PageProps) {
           </li>
         </ul>
       </main>
-      <footer className="login-footer">© 2026 kbiz-ui. 예제용 화면입니다.</footer>
+      <footer className="login-footer">
+        © 2026 kbiz-ui. 예제용 화면입니다. <a href={docsUrl}>문서 홈으로</a>
+      </footer>
     </div>
   );
 }

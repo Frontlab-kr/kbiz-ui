@@ -28,6 +28,7 @@
 .header {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--kb-space-md);
   min-height: 44px;
@@ -41,9 +42,10 @@
 }
 
 .title {
-  flex: 1;
-  min-width: 0;
+  /* 좁은 화면에서 제목이 줄바꿈되지 않게 하고, 공간이 모자라면 오른쪽 버튼 영역이 아래 줄로 내려간다. */
+  flex: 1 0 auto;
   margin: 0;
+  white-space: nowrap;
   font-size: var(--kb-font-size-lg);
   font-weight: var(--kb-font-weight-semibold);
   line-height: var(--kb-line-height-tight);
@@ -56,9 +58,12 @@
 
 .extra {
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: var(--kb-space-xs);
+  min-width: 0;
   margin-left: auto;
 }
 

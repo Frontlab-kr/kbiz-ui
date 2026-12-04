@@ -29,6 +29,7 @@
   font-size: var(--kb-font-size-lg);
   font-weight: var(--kb-font-weight-semibold);
   line-height: var(--kb-line-height-tight);
+  white-space: nowrap;
 }
 
 .count {

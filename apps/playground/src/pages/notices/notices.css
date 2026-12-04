@@ -26,6 +26,8 @@
 }
 
 .notice-table-wrap {
+  /* 표 안의 화면 낭독기용 숨김 글자(position:absolute)가 바깥 기준으로 잡혀 화면을 넓히지 않게 한다. */
+  position: relative;
   overflow-x: auto;
 }
 .notice-table {
