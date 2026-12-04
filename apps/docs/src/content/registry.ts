@@ -32,7 +32,7 @@ const planned = (slug: string, title: string, group: string, description: string
   keywords,
 });
 
-export const groups = ['시작하기', '기초', '기본 컴포넌트', '그리드', '화면 패턴'] as const;
+export const groups = ['시작하기', '기초', '버튼·입력', '선택', '날짜·시간', '데이터 표시', '피드백', '탐색', '오버레이', '그리드', '화면 패턴'] as const;
 
 export const docs: DocEntry[] = [
   ready('introduction', '소개', '시작하기', '한국 업무 화면을 위한 디자인 시스템의 목표와 원칙', () => import('./guides/Introduction')),
@@ -43,23 +43,25 @@ export const docs: DocEntry[] = [
   ready('theming', '테마·브랜드 색', '기초', 'CSS 변수만 바꿔 회사 브랜드 색 적용', () => import('./guides/Theming'), 'theme brand color'),
   ready('accessibility', '접근성', '기초', 'KWCAG 기준과 검사 방법', () => import('./guides/Accessibility'), 'a11y kwcag wcag'),
 
-  ready('button', 'Button', '기본 컴포넌트', '조회·저장·삭제 같은 화면 동작을 실행하는 버튼', () => import('./components/button/ButtonDoc'), '버튼'),
-  ready('icon-button', 'IconButton', '기본 컴포넌트', '아이콘만 있는 버튼', () => import('./components/icon-button/IconButtonDoc'), '아이콘 버튼'),
-  ready('input', 'Input', '기본 컴포넌트', '한 줄 텍스트 입력', () => import('./components/input/InputDoc'), '입력 텍스트'),
-  ready('number-input', 'NumberInput', '기본 컴포넌트', '콤마가 들어가는 숫자·금액 입력', () => import('./components/number-input/NumberInputDoc'), '숫자 금액 콤마'),
-  ready('textarea', 'Textarea', '기본 컴포넌트', '여러 줄 텍스트 입력', () => import('./components/textarea/TextareaDoc'), '여러 줄 비고'),
-  ready('form-field', 'FormField', '기본 컴포넌트', '라벨·필수 표시·오류 메시지', () => import('./components/form-field/FormFieldDoc'), '폼 라벨 필수 오류'),
-  ready('select', 'Select', '기본 컴포넌트', '목록에서 하나 고르기', () => import('./components/select/SelectDoc'), '셀렉트 선택'),
-  ready('combobox', 'Combobox', '기본 컴포넌트', '검색해서 고르는 선택 상자', () => import('./components/combobox/ComboboxDoc'), '콤보 검색'),
-  ready('checkbox', 'Checkbox', '기본 컴포넌트', '여러 개 선택', () => import('./components/checkbox/CheckboxDoc'), '체크박스'),
-  ready('radio', 'Radio', '기본 컴포넌트', '하나만 선택', () => import('./components/radio/RadioDoc'), '라디오'),
-  ready('switch', 'Switch', '기본 컴포넌트', '켜기·끄기', () => import('./components/switch/SwitchDoc'), '스위치 토글'),
-  ready('date-picker', 'DatePicker', '기본 컴포넌트', '한국어 날짜 선택 (YYYY.MM.DD)', () => import('./components/date-picker/DatePickerDoc'), '날짜 달력'),
-  ready('date-range-picker', 'DateRangePicker', '기본 컴포넌트', '기간 선택과 빠른 선택(오늘·1주·1개월·3개월)', () => import('./components/date-range-picker/DateRangePickerDoc'), '기간 날짜'),
-  ready('tabs', 'Tabs', '기본 컴포넌트', '탭', () => import('./components/tabs/TabsDoc'), '탭'),
-  ready('dialog', 'Dialog', '기본 컴포넌트', '모달 대화상자', () => import('./components/dialog/DialogDoc'), '모달 팝업'),
-  ready('toast', 'Toast', '기본 컴포넌트', '처리 결과 알림', () => import('./components/toast/ToastDoc'), '알림 토스트'),
-  ready('tooltip', 'Tooltip', '기본 컴포넌트', '도움말 말풍선', () => import('./components/tooltip/TooltipDoc'), '툴팁'),
+  ready('button', 'Button', '버튼·입력', '조회·저장·삭제 같은 화면 동작을 실행하는 버튼', () => import('./components/button/ButtonDoc'), '버튼'),
+  ready('icon-button', 'IconButton', '버튼·입력', '아이콘만 있는 버튼', () => import('./components/icon-button/IconButtonDoc'), '아이콘 버튼'),
+  ready('input', 'Input', '버튼·입력', '한 줄 텍스트 입력', () => import('./components/input/InputDoc'), '입력 텍스트'),
+  ready('number-input', 'NumberInput', '버튼·입력', '콤마가 들어가는 숫자·금액 입력', () => import('./components/number-input/NumberInputDoc'), '숫자 금액 콤마'),
+  ready('textarea', 'Textarea', '버튼·입력', '여러 줄 텍스트 입력', () => import('./components/textarea/TextareaDoc'), '여러 줄 비고'),
+  ready('form-field', 'FormField', '버튼·입력', '라벨·필수 표시·오류 메시지', () => import('./components/form-field/FormFieldDoc'), '폼 라벨 필수 오류'),
+  ready('select', 'Select', '선택', '목록에서 하나 고르기', () => import('./components/select/SelectDoc'), '셀렉트 선택'),
+  ready('combobox', 'Combobox', '선택', '검색해서 고르는 선택 상자', () => import('./components/combobox/ComboboxDoc'), '콤보 검색'),
+  ready('checkbox', 'Checkbox', '선택', '여러 개 선택', () => import('./components/checkbox/CheckboxDoc'), '체크박스'),
+  ready('radio', 'Radio', '선택', '하나만 선택', () => import('./components/radio/RadioDoc'), '라디오'),
+  ready('switch', 'Switch', '선택', '켜기·끄기', () => import('./components/switch/SwitchDoc'), '스위치 토글'),
+  ready('date-picker', 'DatePicker', '날짜·시간', '한국어 날짜 선택 (YYYY.MM.DD)', () => import('./components/date-picker/DatePickerDoc'), '날짜 달력'),
+  ready('date-range-picker', 'DateRangePicker', '날짜·시간', '기간 선택과 빠른 선택(오늘·1주·1개월·3개월)', () => import('./components/date-range-picker/DateRangePickerDoc'), '기간 날짜'),
+  ready('tabs', 'Tabs', '탐색', '탭', () => import('./components/tabs/TabsDoc'), '탭'),
+  ready('dialog', 'Dialog', '오버레이', '모달 대화상자', () => import('./components/dialog/DialogDoc'), '모달 팝업'),
+  ready('toast', 'Toast', '피드백', '처리 결과 알림', () => import('./components/toast/ToastDoc'), '알림 토스트'),
+  ready('tooltip', 'Tooltip', '오버레이', '도움말 말풍선', () => import('./components/tooltip/TooltipDoc'), '툴팁'),
+
+  // @register — 새 컴포넌트 문서는 이 줄 위에 추가된다(scripts/kb-register).
 
   ready('data-grid', 'DataGrid', '그리드', '다단 헤더·고정 컬럼·행 상태(I/U/D)·합계·가상 스크롤·엑셀', () => import('./components/data-grid/DataGridDoc'), '그리드 테이블 table'),
 

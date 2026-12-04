@@ -14,4 +14,5 @@ export * from './Tabs';
 export * from './Dialog';
 export * from './Toast';
 export * from './Tooltip';
+// @register
 export { cx } from './utils/cx';
