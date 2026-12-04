@@ -191,6 +191,22 @@ describe('DataGrid', () => {
     expect(rows[2]).toEqual(['C-001', '한빛상사', '매입', 12500000, 46359, true]);
   });
 
+  it('엑셀 다운로드: exportValue로 내보낼 값을 바꾸고 exportable=false 열은 뺀다', async () => {
+    const cols: GridColumn<Customer>[] = [
+      { key: 'code', title: '코드', exportable: false },
+      { key: 'name', title: '거래처명', render: (v) => `**${String(v)}**`, exportValue: (v) => `${String(v).slice(0, 1)}**` },
+    ];
+    const ref = createRef<DataGridRef<Customer>>();
+    render(<DataGrid ref={ref} aria-label="내보내기" columns={cols} data={data} rowKey="code" />);
+    let blob: Blob | undefined;
+    Object.assign(URL, { createObjectURL: vi.fn((b: Blob) => ((blob = b), 'blob:x')), revokeObjectURL: vi.fn() });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    await act(() => ref.current!.exportExcel());
+    const rows = await readXlsx(new Uint8Array(await blob!.arrayBuffer()));
+    expect(rows[0]).toEqual(['거래처명']);
+    expect(rows[1]).toEqual(['한**']);
+  });
+
   it('많은 행은 보이는 부분만 그린다', () => {
     const many = Array.from({ length: 5000 }, (_, i) => ({ ...data[0]!, code: `C-${i}` }));
     const { grid } = setup({ data: many });

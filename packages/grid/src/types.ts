@@ -44,8 +44,12 @@ export interface GridColumn<T> {
   options?: GridOption[];
   /** `number` 종류의 소수 자릿수. @default 0 */
   precision?: number;
-  /** 표시 형식을 직접 정한다. 편집 값에는 영향이 없다. */
+  /** 표시 형식을 직접 정한다. 편집 값에는 영향이 없다. 엑셀 내보내기에는 쓰이지 않으므로(원본 값이 나간다) 화면에서 가린 개인정보는 `exportValue`도 함께 준다. */
   render?: (value: unknown, row: T) => ReactNode;
+  /** 엑셀로 내보내거나 복사(Ctrl+C)할 값. 주면 원본 대신 이 값을 쓴다. 예: 휴대전화 가운데 자리 가림. */
+  exportValue?: (value: unknown, row: T) => string | number | boolean | null;
+  /** 엑셀 내보내기·복사에 넣을지. 화면에만 필요한 열(버튼·링크)이나 내보내면 안 되는 열은 `false`. @default true */
+  exportable?: boolean;
   /** 합계 행에 보일 값 */
   summary?: SummaryType | ((rows: T[]) => ReactNode);
   /** 헤더 아래 필터 칸. 기본은 그리드의 `filterable`을 따른다. 글자·숫자·날짜는 포함 검색, 선택·체크는 목록에서 고른다. */

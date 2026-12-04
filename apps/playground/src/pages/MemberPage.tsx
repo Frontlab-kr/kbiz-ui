@@ -43,7 +43,7 @@ import type { PageProps } from '../routes';
 import './member.css';
 
 /** 그리드에는 가린 값만 넣는다. 엑셀 내려받기도 이 값으로 나가므로 원본이 새지 않는다. */
-type MemberRow = Member & { phoneMasked: string; emailMasked: string };
+type MemberRow = Member;
 
 const emptyQuery: MemberQuery = { field: 'name', keyword: '', grade: null, statuses: [], joined: [null, null], marketing: 'all' };
 
@@ -81,7 +81,7 @@ export function MemberPage(_props: PageProps) {
     setLoading(true);
     try {
       const result = await searchMembers(query);
-      setRows(result.map((m) => ({ ...m, phoneMasked: maskPhone(m.phone), emailMasked: maskEmail(m.email) })));
+      setRows(result);
       setSelected([]);
       toast.info(`${result.length.toLocaleString()}명을 조회했습니다.`, { key: 'search' });
     } finally {
@@ -118,8 +118,9 @@ export function MemberPage(_props: PageProps) {
     },
     { key: 'grade', title: '등급', width: 70, type: 'select', options: gradeOptions, render: (v) => <Tag color={gradeColor[String(v)]}>{gradeLabel[v as Member['grade']]}</Tag> },
     { key: 'status', title: '상태', width: 70, type: 'select', options: statusOptions, render: (v) => <Tag color={statusColor[v as MemberStatus]}>{statusLabel[v as MemberStatus]}</Tag> },
-    { key: 'phoneMasked', title: '휴대전화', width: 120 },
-    { key: 'emailMasked', title: '이메일', width: 170 },
+    // 화면과 엑셀 모두 가린 값으로 낸다(render만 주면 엑셀에는 원본이 나간다).
+    { key: 'phone', title: '휴대전화', width: 120, render: (v) => maskPhone(String(v)), exportValue: (v) => maskPhone(String(v)) },
+    { key: 'email', title: '이메일', width: 170, render: (v) => maskEmail(String(v)), exportValue: (v) => maskEmail(String(v)) },
     { key: 'joinedAt', title: '가입일', width: 100, type: 'date' },
     { key: 'lastLoginAt', title: '최근 접속', width: 100, type: 'date' },
     { key: 'totalOrder', title: '누적 주문금액(원)', width: 140, type: 'number', summary: 'sum' },
@@ -306,8 +307,8 @@ export function MemberPage(_props: PageProps) {
                     items={[
                       { label: '아이디', children: d.userId },
                       { label: '이름', children: revealed?.name ?? maskName(d.name) },
-                      { label: '휴대전화', children: revealed?.phone ?? d.phoneMasked },
-                      { label: '이메일', children: revealed?.email ?? d.emailMasked },
+                      { label: '휴대전화', children: revealed?.phone ?? maskPhone(d.phone) },
+                      { label: '이메일', children: revealed?.email ?? maskEmail(d.email) },
                       { label: '등급', children: <Tag color={gradeColor[d.grade]}>{gradeLabel[d.grade]}</Tag> },
                       { label: '상태', children: <Tag color={statusColor[d.status]}>{statusLabel[d.status]}</Tag> },
                       { label: '마케팅 수신', children: d.marketing ? '동의' : '거부' },

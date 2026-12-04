@@ -159,6 +159,10 @@ export default function DataGridDoc() {
             외부 라이브러리 없이 브라우저 기능만으로 xlsx를 만들고 읽습니다(망분리 환경에서도 동작). 다운로드는 다단 헤더를 병합하고 숫자는 천 단위 형식,
             날짜는 엑셀 날짜로 저장합니다. 업로드는 첫 줄의 머리글을 열 제목과 맞춰 신규 행으로 넣습니다. 다운로드한 파일을 다시 올려 보세요.
           </p>
+          <p>
+            열의 <code>render</code>는 화면 표시에만 쓰이고 엑셀에는 원본 값이 나갑니다. 화면에서 가린 개인정보처럼 엑셀에도 바꾼 값을 내보내려면{' '}
+            <code>exportValue</code>를 함께 주고, 내보내면 안 되는 열은 <code>exportable: false</code>로 뺍니다. 두 설정은 복사(Ctrl+C)에도 똑같이 적용됩니다.
+          </p>
           <Demo code={excelSrc} align="start" label="엑셀 예제 코드">
             <Excel />
           </Demo>

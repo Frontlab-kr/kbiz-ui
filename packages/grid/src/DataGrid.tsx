@@ -717,14 +717,22 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
 
   // ---------- 복사·붙여넣기 ----------
   /** 복사할 글자: 체크한 행이 있으면 그 행들(머리글 포함), 없으면 현재 칸 */
+  /** 칸 하나를 복사할 글자. 엑셀 내보내기와 같은 규칙(exportValue·exportable)을 따른다. */
+  const copyCell = (def: GridColumn<T>, data: T): string => {
+    if (def.exportable === false) return '';
+    const raw = (data as Record<string, unknown>)[def.key as string];
+    if (!def.exportValue) return toClipboardText(def, raw);
+    const v = def.exportValue(raw, data);
+    return v == null ? '' : typeof v === 'boolean' ? (v ? 'Y' : 'N') : String(v);
+  };
   const copyText = (): string => {
-    const dataCols = leafColumns.filter((c) => !SPECIAL.has(c.id));
+    const dataCols = leafColumns.filter((c) => !SPECIAL.has(c.id) && leafById.get(c.id)?.exportable !== false);
     if (rowSelection && selected.size > 0) {
       const lines: string[][] = [];
       if (copyHeaders) lines.push(dataCols.map((c) => leafById.get(c.id)!.title));
       for (const r of filteredRows) {
         if (!selected.has(r.id)) continue;
-        lines.push(dataCols.map((c) => toClipboardText(leafById.get(c.id)!, (r.original.data as Record<string, unknown>)[c.id])));
+        lines.push(dataCols.map((c) => copyCell(leafById.get(c.id)!, r.original.data)));
       }
       return toTSV(lines);
     }
@@ -736,7 +744,7 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
     if (column.id === NUMBER) return String(rowOffset + active.row + 1);
     if (column.id === STATUS) return row.status ? STATUS_LABEL[row.status] : '';
     if (column.id === SELECT) return '';
-    return toTSV([[toClipboardText(leafById.get(column.id)!, (row.data as Record<string, unknown>)[column.id])]]);
+    return toTSV([[copyCell(leafById.get(column.id)!, row.data)]]);
   };
 
   const copied = useRef(false);
@@ -878,7 +886,7 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
     clearFilters,
     resetColumnState,
     exportExcel: async (options?: ExcelExportOptions) => {
-      const dataCols = leafColumns.filter((c) => !SPECIAL.has(c.id));
+      const dataCols = leafColumns.filter((c) => !SPECIAL.has(c.id) && leafById.get(c.id)?.exportable !== false);
       const ids = new Set(dataCols.map((c) => c.id));
       // 다단 헤더: 헤더 줄마다 열 제목을 채우고 병합 범위를 만든다.
       const header: string[][] = [];
@@ -900,8 +908,10 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
       const body: XlsxValue[][] = exportRows(options?.selectedOnly ?? false).map((r) =>
         dataCols.map((c) => {
           const def = leafById.get(c.id)!;
-          const v = (r.data as Record<string, unknown>)[c.id];
+          const raw = (r.data as Record<string, unknown>)[c.id];
+          const v = def.exportValue ? def.exportValue(raw, r.data) : raw;
           if (v == null) return null;
+          if (def.exportValue) return typeof v === 'string' ? v : (v as XlsxValue);
           if (def.type === 'number') return typeof v === 'number' ? v : Number(v);
           if (def.type === 'date') return parseDate(String(v)) ? { date: parseDate(String(v))! } : String(v);
           if (def.type === 'checkbox') return !!v;
