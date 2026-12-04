@@ -1,5 +1,5 @@
 .root {
-  --_h: 8px;
+  --_h: 6px;
   --_fill: var(--kb-color-primary);
   --_text: var(--kb-color-text-secondary);
 

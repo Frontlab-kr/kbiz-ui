@@ -23,11 +23,13 @@
 
 .right {
   right: 0;
+  border-left: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
   animation-name: kb-drawer-in-right;
 }
 
 .left {
   left: 0;
+  border-right: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
   animation-name: kb-drawer-in-left;
 }
 

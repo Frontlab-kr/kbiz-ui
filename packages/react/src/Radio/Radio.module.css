@@ -42,12 +42,16 @@
   border: var(--kb-border-width-default) solid var(--kb-palette-gray500);
   border-radius: var(--kb-radius-full);
   background: var(--kb-color-bg);
+  box-shadow: var(--kb-shadow-xs);
   cursor: pointer;
-  transition: border-color var(--kb-duration-fast);
+  transition:
+    border-color var(--kb-duration-fast),
+    box-shadow var(--kb-duration-fast);
 }
 
 .root:hover .circle:not(:disabled) {
   border-color: var(--kb-color-primary);
+  box-shadow: var(--kb-shadow-focus-ring);
 }
 
 .circle:focus-visible {
@@ -55,16 +59,18 @@
   outline-offset: 2px;
 }
 
+/* 고르면 주 색으로 채우고 가운데 흰 점 */
 .circle[data-state='checked'] {
   border-color: var(--kb-color-primary);
+  background: var(--kb-color-primary);
 }
 
 .dot {
   display: block;
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: var(--kb-radius-full);
-  background: var(--kb-color-primary);
+  background: var(--kb-color-on-primary);
 }
 
 .group[aria-invalid='true'] .circle {
@@ -85,6 +91,7 @@
 .circle:disabled {
   border-color: var(--kb-color-border);
   background: var(--kb-color-bg-disabled);
+  box-shadow: none;
 }
 
 .circle:disabled .dot {

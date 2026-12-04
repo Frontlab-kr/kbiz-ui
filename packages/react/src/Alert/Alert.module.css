@@ -3,9 +3,9 @@
   align-items: flex-start;
   gap: var(--kb-space-md);
   box-sizing: border-box;
-  padding: var(--kb-space-md) var(--kb-space-lg);
+  padding: var(--kb-space-lg) var(--kb-space-xl);
   border: var(--kb-border-width-default) solid transparent;
-  border-radius: var(--kb-radius-md);
+  border-radius: var(--kb-radius-lg);
   color: var(--kb-color-text);
   font-family: var(--kb-font-sans);
   font-size: var(--kb-size-control-font-size);
@@ -39,7 +39,7 @@
 }
 
 .root {
-  border-color: color-mix(in srgb, var(--_tone) 30%, transparent);
+  border-color: color-mix(in srgb, var(--_tone) 22%, transparent);
 }
 
 .icon {
@@ -65,6 +65,7 @@
 
 .withDescription .description {
   margin-top: var(--kb-space-2xs);
+  color: var(--kb-color-text-secondary);
 }
 
 .action {

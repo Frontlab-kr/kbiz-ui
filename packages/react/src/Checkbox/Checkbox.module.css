@@ -26,15 +26,18 @@
   border: var(--kb-border-width-default) solid var(--kb-palette-gray500);
   border-radius: var(--kb-radius-sm);
   background: var(--kb-color-bg);
+  box-shadow: var(--kb-shadow-xs);
   color: var(--kb-color-on-primary);
   cursor: inherit;
   transition:
     background-color var(--kb-duration-fast),
-    border-color var(--kb-duration-fast);
+    border-color var(--kb-duration-fast),
+    box-shadow var(--kb-duration-fast);
 }
 
 .root:hover .box:not(:disabled) {
   border-color: var(--kb-color-primary);
+  box-shadow: var(--kb-shadow-focus-ring);
 }
 
 .box:focus-visible {
@@ -71,6 +74,7 @@
 .disabled .box {
   border-color: var(--kb-color-border);
   background: var(--kb-color-bg-disabled);
+  box-shadow: none;
 }
 
 .disabled .box[data-state='checked'],
@@ -97,7 +101,7 @@
 /* 전체 선택: 선택지와 구분선으로 나눈다 */
 .checkAll {
   padding-right: var(--kb-space-lg);
-  border-right: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-right: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
 }
 
 .vertical .checkAll {
@@ -105,5 +109,5 @@
   padding-right: 0;
   padding-bottom: var(--kb-space-xs);
   border-right: 0;
-  border-bottom: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-bottom: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
 }

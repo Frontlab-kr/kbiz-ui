@@ -9,29 +9,33 @@
 /** 원시 색상표. 컴포넌트에서 직접 쓰지 않는다. */
 export const palette = {
   white: '#ffffff',
-  gray50: '#f7f8fa',
-  gray100: '#f0f2f5',
-  gray200: '#e3e6eb',
-  gray300: '#cdd2da',
-  gray400: '#9aa1ad',
-  gray500: '#6b7280',
-  gray600: '#4b5563',
-  gray700: '#374151',
-  gray800: '#1f2937',
-  gray900: '#111827',
-  blue50: '#eef4ff',
-  blue100: '#dbe7fe',
-  blue600: '#1d5bd6',
-  blue700: '#1749b0',
-  blue800: '#133b8e',
-  red50: '#fdecea',
-  red600: '#c42b1c',
-  red700: '#a32317',
-  red800: '#821b12',
-  green50: '#e8f5ec',
-  green700: '#1b7a3a',
-  orange50: '#fff4e5',
-  orange700: '#9a5200',
+  gray25: '#fcfcfd',
+  gray50: '#f9fafb',
+  gray100: '#f2f4f7',
+  gray150: '#eceef2',
+  gray200: '#e4e7ec',
+  gray300: '#d0d5dd',
+  gray400: '#98a2b3',
+  gray500: '#667085',
+  gray600: '#475467',
+  gray700: '#344054',
+  gray800: '#1d2939',
+  gray900: '#101828',
+  blue25: '#f5f8ff',
+  blue50: '#eff4ff',
+  blue100: '#d1e0ff',
+  blue600: '#2459e0',
+  blue700: '#1c47b8',
+  blue800: '#173a94',
+  red50: '#fef3f2',
+  red100: '#fee4e2',
+  red600: '#d12c1f',
+  red700: '#b42318',
+  red800: '#912018',
+  green50: '#ecfdf3',
+  green700: '#067647',
+  orange50: '#fffaeb',
+  orange700: '#b54708',
 } as const;
 
 const p = palette;
@@ -57,9 +61,11 @@ export const color = {
   textLink: p.blue600,
 
   bg: p.white,
+  /** 화면 바탕. 흰 카드(bg)를 올려 구역을 나눈다. */
+  bgPage: p.gray100,
   bgSubtle: p.gray50,
-  bgMuted: p.gray100,
-  bgHover: p.gray100,
+  bgMuted: p.gray150,
+  bgHover: p.gray50,
   bgDisabled: p.gray100,
 
   border: p.gray300,
@@ -132,9 +138,10 @@ export const lineHeight = {
 } as const;
 
 export const radius = {
-  sm: '2px',
-  md: '4px',
-  lg: '6px',
+  sm: '4px',
+  md: '6px',
+  lg: '8px',
+  xl: '12px',
   full: '9999px',
 } as const;
 
@@ -143,10 +150,14 @@ export const borderWidth = {
   focus: '2px',
 } as const;
 
+/** 그림자는 여러 겹으로 옅게 준다. xs는 버튼·입력, sm은 카드, md는 펼친 목록·메뉴, lg는 대화상자. */
 export const shadow = {
-  sm: '0 1px 2px rgb(17 24 39 / 0.08)',
-  md: '0 4px 12px rgb(17 24 39 / 0.12)',
-  lg: '0 12px 32px rgb(17 24 39 / 0.18)',
+  xs: '0 1px 2px rgb(16 24 40 / 0.05)',
+  sm: '0 1px 3px rgb(16 24 40 / 0.07), 0 1px 2px rgb(16 24 40 / 0.04)',
+  md: '0 8px 16px -4px rgb(16 24 40 / 0.10), 0 3px 6px -2px rgb(16 24 40 / 0.05)',
+  lg: '0 20px 32px -8px rgb(16 24 40 / 0.16), 0 6px 12px -4px rgb(16 24 40 / 0.06)',
+  /** 포커스 링 바깥의 옅은 번짐(포커스 표시는 2px 테두리가 맡고 이것은 보조) */
+  focusRing: '0 0 0 3px rgb(36 89 224 / 0.16)',
 } as const;
 
 /** 쌓임 순서. 드롭다운·달력은 대화상자 안에서도 열리므로 modal보다 위에 둔다. */

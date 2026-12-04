@@ -10,7 +10,7 @@
   display: flex;
   align-items: flex-end;
   gap: var(--kb-space-md);
-  border-bottom: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-bottom: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
 }
 
 .list {
@@ -18,6 +18,8 @@
   flex: 1;
   min-width: 0;
   overflow-x: auto;
+  /* 밑줄(2px)이 1px 넘쳐도 세로 스크롤 막대가 생기지 않게 한다 */
+  overflow-y: hidden;
   scrollbar-width: thin;
 }
 
@@ -34,23 +36,29 @@
   flex: none;
   height: var(--kb-size-control-height);
   margin: 0 0 -1px;
-  padding: 0 var(--kb-space-md);
+  padding: 0 var(--kb-space-lg);
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--kb-color-text-secondary);
   font: inherit;
+  font-weight: var(--kb-font-weight-medium);
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    color var(--kb-duration-fast),
+    border-color var(--kb-duration-fast);
 }
 
 .tab:hover:not([data-disabled]) {
+  border-bottom-color: var(--kb-color-border);
   color: var(--kb-color-text);
 }
 
-.tab[data-state='active'] {
+.tab[data-state='active'],
+.tab[data-state='active']:hover {
   border-bottom-color: var(--kb-color-primary);
-  color: var(--kb-color-primary);
+  color: var(--kb-color-text);
   font-weight: var(--kb-font-weight-semibold);
 }
 
@@ -65,7 +73,7 @@
 }
 
 .panel {
-  padding-top: var(--kb-space-md);
+  padding-top: var(--kb-space-lg);
 }
 
 .panel:focus-visible {
@@ -75,7 +83,7 @@
 
 .small .tab {
   height: var(--kb-size-control-height-sm);
-  padding: 0 var(--kb-space-sm);
+  padding: 0 var(--kb-space-md);
   font-size: var(--kb-font-size-sm);
 }
 
@@ -88,7 +96,7 @@
 }
 
 .closableTab {
-  padding-right: calc(var(--kb-space-md) + 16px);
+  padding-right: calc(var(--kb-space-lg) + 14px);
 }
 
 .close {
@@ -108,7 +116,7 @@
 }
 
 .close:hover:not(:disabled) {
-  background: var(--kb-color-bg-hover);
+  background: var(--kb-color-bg-muted);
   color: var(--kb-color-text);
 }
 
@@ -127,16 +135,16 @@
   height: var(--kb-size-control-height-sm);
   margin-right: auto;
   padding: 0;
-  border: var(--kb-border-width-default) solid var(--kb-color-border);
-  border-radius: var(--kb-radius-sm);
-  background: var(--kb-color-bg);
+  border: 0;
+  border-radius: var(--kb-radius-md);
+  background: transparent;
   color: var(--kb-color-text-secondary);
   cursor: pointer;
 }
 
 .add:hover {
-  color: var(--kb-color-primary);
-  border-color: var(--kb-color-primary);
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text);
 }
 
 .add:focus-visible,
@@ -157,17 +165,23 @@
 
 .card .tab {
   margin: 0 0 -1px;
-  border: var(--kb-border-width-default) solid var(--kb-color-border);
-  border-bottom-color: var(--kb-color-border);
-  border-radius: var(--kb-radius-md) var(--kb-radius-md) 0 0;
+  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  border-radius: var(--kb-radius-lg) var(--kb-radius-lg) 0 0;
   background: var(--kb-color-bg-subtle);
 }
 
-.card .tab[data-state='active'] {
-  border-bottom-color: var(--kb-color-bg);
+.card .tab:hover:not([data-disabled]) {
+  border-bottom-color: var(--kb-color-border-subtle);
   background: var(--kb-color-bg);
 }
 
+.card .tab[data-state='active'],
+.card .tab[data-state='active']:hover {
+  border-bottom-color: var(--kb-color-bg);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-primary);
+}
+
 .card .closableTab {
-  padding-right: calc(var(--kb-space-md) + 16px);
+  padding-right: calc(var(--kb-space-lg) + 14px);
 }

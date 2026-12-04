@@ -1,9 +1,11 @@
 .root {
   --_bg: var(--kb-color-bg);
-  --_bg-hover: var(--kb-color-bg-hover);
+  --_bg-hover: var(--kb-color-bg-subtle);
   --_bg-active: var(--kb-color-bg-muted);
   --_fg: var(--kb-color-text);
   --_border: var(--kb-color-border);
+  --_border-hover: var(--kb-color-border-strong);
+  --_shadow: var(--kb-shadow-xs);
 
   display: inline-flex;
   align-items: center;
@@ -16,6 +18,7 @@
   border: var(--kb-border-width-default) solid var(--_border);
   border-radius: var(--kb-radius-md);
   background: var(--_bg);
+  box-shadow: var(--_shadow);
   color: var(--_fg);
   font-family: var(--kb-font-sans);
   font-size: var(--kb-size-control-font-size);
@@ -27,7 +30,8 @@
   user-select: none;
   transition:
     background-color var(--kb-duration-fast),
-    border-color var(--kb-duration-fast);
+    border-color var(--kb-duration-fast),
+    box-shadow var(--kb-duration-fast);
 }
 
 a.root {
@@ -39,6 +43,7 @@ a.root[aria-disabled='true'] {
 }
 
 .root:hover:not(:disabled, [aria-disabled='true']) {
+  border-color: var(--_border-hover);
   background: var(--_bg-hover);
 }
 
@@ -48,7 +53,7 @@ a.root[aria-disabled='true'] {
 
 .root:focus-visible {
   outline: var(--kb-border-width-focus) solid var(--kb-color-focus);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 /* 처리 중(aria-busy)은 누를 수 없지만 원래 색을 유지한다. */
@@ -62,6 +67,8 @@ a.root[aria-disabled='true'] {
   --_bg-hover: var(--kb-color-bg-disabled);
   --_fg: var(--kb-color-text-disabled);
   --_border: var(--kb-color-border-subtle);
+  --_border-hover: var(--kb-color-border-subtle);
+  --_shadow: none;
   cursor: not-allowed;
 }
 
@@ -72,12 +79,17 @@ a.root[aria-disabled='true'] {
   --_bg-active: var(--kb-color-primary-active);
   --_fg: var(--kb-color-on-primary);
   --_border: var(--kb-color-primary);
+  --_border-hover: var(--kb-color-primary-hover);
+
+  font-weight: var(--kb-font-weight-semibold);
 }
 
 .text,
 .link {
   --_bg: transparent;
   --_border: transparent;
+  --_border-hover: transparent;
+  --_shadow: none;
 }
 
 .link {
@@ -94,7 +106,8 @@ a.root[aria-disabled='true'] {
 /* 위험 */
 .danger {
   --_fg: var(--kb-color-danger);
-  --_border: var(--kb-color-danger);
+  --_border: var(--kb-color-border);
+  --_border-hover: var(--kb-color-danger);
   --_bg-hover: var(--kb-color-danger-subtle);
 }
 
@@ -103,11 +116,14 @@ a.root[aria-disabled='true'] {
   --_bg-hover: var(--kb-color-danger-hover);
   --_bg-active: var(--kb-color-danger-active);
   --_fg: var(--kb-color-on-danger);
+  --_border: var(--kb-color-danger);
+  --_border-hover: var(--kb-color-danger-hover);
 }
 
 .danger.text,
 .danger.link {
   --_border: transparent;
+  --_border-hover: transparent;
 }
 
 /* 크기 */

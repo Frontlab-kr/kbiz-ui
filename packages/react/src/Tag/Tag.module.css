@@ -7,7 +7,7 @@
   height: calc(var(--kb-size-control-height-sm) - 2px);
   padding: 0 var(--kb-space-sm);
   border: var(--kb-border-width-default) solid transparent;
-  border-radius: var(--kb-radius-sm);
+  border-radius: var(--kb-radius-md);
   font-family: var(--kb-font-sans);
   font-size: var(--kb-font-size-sm);
   font-weight: var(--kb-font-weight-medium);
@@ -19,7 +19,7 @@
 
 /* 글자·배경 조합은 토큰 테스트(4.5:1)를 통과한 행 상태 색을 쓴다. */
 .default {
-  border-color: var(--kb-color-border);
+  border-color: var(--kb-color-border-subtle);
   background: var(--kb-color-bg-subtle);
   color: var(--kb-color-text);
 }

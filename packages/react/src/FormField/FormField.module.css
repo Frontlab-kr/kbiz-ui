@@ -62,8 +62,8 @@
 }
 
 .label {
-  color: var(--kb-color-text);
-  font-weight: var(--kb-font-weight-semibold);
+  color: var(--kb-color-text-secondary);
+  font-weight: var(--kb-font-weight-medium);
   line-height: var(--kb-line-height-tight);
 }
 

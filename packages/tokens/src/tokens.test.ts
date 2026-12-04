@@ -25,7 +25,7 @@ describe('토큰', () => {
 
   it('tokens.css에 기본·compact 밀도가 모두 들어간다', () => {
     const css = toCss();
-    expect(css).toContain('--kb-color-primary: #1d5bd6;');
+    expect(css).toContain('--kb-color-primary: #2459e0;');
     expect(css).toContain('--kb-size-control-height: 32px;');
     expect(css).toMatch(/\[data-density="compact"\] \{\n {2}--kb-size-control-height: 28px;/);
   });
@@ -35,6 +35,11 @@ describe('토큰', () => {
     ['본문 / 배경', color.text, color.bg],
     ['보조 글자 / 배경', color.textSecondary, color.bg],
     ['보조 글자 / 조회조건 배경', color.textSecondary, color.bgSubtle],
+    ['본문 / 화면 바탕', color.text, color.bgPage],
+    ['보조 글자 / 화면 바탕', color.textSecondary, color.bgPage],
+    ['보조 글자 / 진한 회색 바탕', color.textSecondary, color.bgMuted],
+    ['주 색 글자 / 옅은 주 색', color.primary, color.primarySubtle],
+    ['위험 글자 / 옅은 위험 색', color.danger, color.dangerSubtle],
     ['placeholder / 배경', color.textPlaceholder, color.bg],
     ['링크 / 배경', color.textLink, color.bg],
     ['주 버튼 글자 / 주 색', color.onPrimary, color.primary],

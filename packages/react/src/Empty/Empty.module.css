@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--kb-space-md);
-  padding: var(--kb-space-xl) var(--kb-space-lg);
+  padding: var(--kb-space-3xl) var(--kb-space-xl);
   color: var(--kb-color-text-secondary);
   font-family: var(--kb-font-sans);
   font-size: var(--kb-size-control-font-size);
@@ -21,7 +21,7 @@
 .footer {
   display: flex;
   gap: var(--kb-space-xs);
-  margin-top: var(--kb-space-xs);
+  margin-top: var(--kb-space-sm);
 }
 
 .small {

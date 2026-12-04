@@ -6,7 +6,7 @@ import type { ThemeState } from './theme';
 export function Logo() {
   return (
     <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect width="32" height="32" rx="7" fill="var(--kb-color-primary)" />
+      <rect width="32" height="32" rx="8" fill="var(--kb-color-primary)" />
       <path d="M9 9h4v14H9zM15 9h8v4h-8zM15 15h8v4h-8zM15 21h8v2h-8z" fill="#fff" />
     </svg>
   );

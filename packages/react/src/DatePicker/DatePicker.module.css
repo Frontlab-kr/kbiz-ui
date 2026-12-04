@@ -80,8 +80,8 @@
   z-index: var(--kb-z-index-dropdown);
   box-sizing: border-box;
   padding: var(--kb-space-sm);
-  border: var(--kb-border-width-default) solid var(--kb-color-border);
-  border-radius: var(--kb-radius-md);
+  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  border-radius: var(--kb-radius-lg);
   background: var(--kb-color-bg);
   box-shadow: var(--kb-shadow-md);
   color: var(--kb-color-text);
@@ -120,7 +120,7 @@
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: var(--kb-radius-sm);
+  border-radius: var(--kb-radius-md);
   background: transparent;
   color: var(--kb-color-text-secondary);
   cursor: pointer;
@@ -160,7 +160,7 @@
   height: 30px;
   padding: 0;
   border: 0;
-  border-radius: var(--kb-radius-sm);
+  border-radius: var(--kb-radius-md);
   background: transparent;
   color: var(--kb-color-text);
   font: inherit;
@@ -169,7 +169,7 @@
 }
 
 .day:hover {
-  background: var(--kb-color-bg-hover);
+  background: var(--kb-color-bg-muted);
 }
 
 /* 일요일 빨강, 토요일 파랑. 브랜드 색과 무관하게 고정하고 대비 4.5:1 이상인 700 단계를 쓴다. */

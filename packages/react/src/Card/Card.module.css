@@ -17,6 +17,7 @@
 
 .bordered {
   border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  box-shadow: var(--kb-shadow-xs);
 }
 
 .small {
@@ -29,13 +30,14 @@
   flex: none;
   align-items: center;
   gap: var(--kb-space-md);
-  min-height: var(--kb-size-control-height);
-  padding: var(--_pad-y) var(--_pad-x);
+  min-height: 44px;
+  padding: var(--kb-space-md) var(--_pad-x);
   border-bottom: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
 }
 
 .small .header {
-  min-height: var(--kb-size-control-height-sm);
+  min-height: 36px;
+  padding-block: var(--kb-space-sm);
 }
 
 .title {
@@ -45,6 +47,7 @@
   font-size: var(--kb-font-size-lg);
   font-weight: var(--kb-font-weight-semibold);
   line-height: var(--kb-line-height-tight);
+  letter-spacing: -0.01em;
 }
 
 .small .title {

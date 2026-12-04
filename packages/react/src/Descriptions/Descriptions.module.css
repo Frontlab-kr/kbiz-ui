@@ -1,6 +1,6 @@
 .root {
   --_pad-x: var(--kb-space-lg);
-  --_pad-y: var(--kb-space-sm);
+  --_pad-y: var(--kb-space-md);
 
   box-sizing: border-box;
   min-width: 0;
@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   gap: var(--kb-space-md);
-  margin-bottom: var(--kb-space-md);
+  margin-bottom: var(--kb-space-lg);
 }
 
 .title {
@@ -76,24 +76,29 @@
 }
 
 .bordered .table {
-  border-top: var(--kb-border-width-default) solid var(--kb-color-border);
+  overflow: hidden;
+  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--kb-radius-lg);
 }
 
 .bordered .label,
 .bordered .content {
-  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  border-right: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  border-bottom: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
 }
 
 .bordered .label {
   background: var(--kb-color-bg-subtle);
 }
 
-.bordered tr:last-child > * {
-  border-bottom-color: var(--kb-color-border);
+.bordered .content {
+  background: var(--kb-color-bg);
 }
 
-.bordered .table tr > :first-child {
-  border-left: 0;
+.bordered tr:last-child > * {
+  border-bottom: 0;
 }
 
 .bordered .table tr > :last-child {

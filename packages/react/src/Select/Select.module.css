@@ -51,6 +51,11 @@
 .chevron {
   flex: none;
   color: var(--kb-color-text-secondary);
+  transition: transform var(--kb-duration-fast);
+}
+
+.trigger[data-state='open'] .chevron {
+  transform: rotate(180deg);
 }
 
 .clearButton {
@@ -68,8 +73,8 @@
   max-height: min(320px, var(--kb-select-available-height, 320px));
   overflow-y: auto;
   padding: 4px;
-  border: var(--kb-border-width-default) solid var(--kb-color-border);
-  border-radius: var(--kb-radius-md);
+  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  border-radius: var(--kb-radius-lg);
   background: var(--kb-color-bg);
   box-shadow: var(--kb-shadow-md);
   color: var(--kb-color-text);
@@ -93,24 +98,33 @@
   align-items: center;
   gap: var(--kb-space-sm);
   min-height: var(--kb-size-control-height);
-  padding: 0 var(--kb-space-sm);
-  border-radius: var(--kb-radius-sm);
+  padding: 0 var(--kb-space-md);
+  border-radius: var(--kb-radius-md);
   outline: 0;
   cursor: pointer;
   user-select: none;
 }
 
+.option + .option {
+  margin-top: 1px;
+}
+
+/* 고른 항목: 옅은 주 색 바탕 + 주 색 글자 */
+.option[aria-selected='true'] {
+  background: var(--kb-color-primary-subtle);
+  color: var(--kb-color-primary);
+  font-weight: var(--kb-font-weight-semibold);
+}
+
+/* 키보드·마우스로 가리킨 항목(고른 항목이어도 회색으로 구분) */
 .option[data-highlighted],
 .option[data-active='true'] {
   background: var(--kb-color-bg-muted);
 }
 
-.option[aria-selected='true'] {
-  font-weight: var(--kb-font-weight-semibold);
-}
-
 .option[data-disabled],
 .option[aria-disabled='true'] {
+  background: transparent;
   color: var(--kb-color-text-disabled);
   cursor: not-allowed;
 }
@@ -209,9 +223,9 @@
   max-width: 100%;
   height: calc(var(--kb-size-control-height) - 10px);
   padding: 0 2px 0 6px;
-  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
   border-radius: var(--kb-radius-sm);
-  background: var(--kb-color-bg-muted);
+  background: var(--kb-color-bg-subtle);
   color: var(--kb-color-text);
   font-size: var(--kb-font-size-sm);
   line-height: 1;
@@ -246,7 +260,7 @@
 }
 
 .tagRemove:hover {
-  background: var(--kb-color-border);
+  background: var(--kb-color-bg-muted);
   color: var(--kb-color-text);
 }
 

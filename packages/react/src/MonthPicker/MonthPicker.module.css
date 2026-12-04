@@ -24,7 +24,7 @@
   height: 36px;
   padding: 0;
   border: 0;
-  border-radius: var(--kb-radius-sm);
+  border-radius: var(--kb-radius-md);
   background: transparent;
   color: var(--kb-color-text);
   font: inherit;
@@ -33,7 +33,7 @@
 }
 
 .month:hover {
-  background: var(--kb-color-bg-hover);
+  background: var(--kb-color-bg-muted);
 }
 
 .month:focus-visible {

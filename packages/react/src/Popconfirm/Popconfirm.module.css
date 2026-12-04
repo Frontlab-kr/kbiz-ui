@@ -1,11 +1,11 @@
 .content {
   max-width: min(320px, calc(100vw - 16px));
-  padding: var(--kb-space-md);
+  padding: var(--kb-space-lg);
 }
 
 .message {
   display: flex;
-  gap: var(--kb-space-sm);
+  gap: var(--kb-space-md);
 }
 
 .icon {
@@ -27,5 +27,5 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--kb-space-sm);
-  margin-top: var(--kb-space-md);
+  margin-top: var(--kb-space-lg);
 }

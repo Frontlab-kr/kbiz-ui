@@ -5,7 +5,7 @@
   height: var(--kb-size-control-height);
   padding: 2px;
   gap: 2px;
-  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
   border-radius: var(--kb-radius-md);
   background: var(--kb-color-bg-muted);
   font-family: var(--kb-font-sans);
@@ -40,10 +40,11 @@
   margin: 0;
   padding: 0 var(--kb-size-control-padding-x);
   border: 0;
-  border-radius: var(--kb-radius-sm);
+  border-radius: calc(var(--kb-radius-md) - 2px);
   background: transparent;
   color: var(--kb-color-text-secondary);
   font: inherit;
+  font-weight: var(--kb-font-weight-medium);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -60,7 +61,6 @@
 }
 
 .item:hover:not(:disabled):not(.selected) {
-  background: var(--kb-color-bg-subtle);
   color: var(--kb-color-text);
 }
 
@@ -71,7 +71,9 @@
 
 .selected {
   background: var(--kb-color-bg);
-  box-shadow: var(--kb-shadow-sm);
+  box-shadow:
+    var(--kb-shadow-sm),
+    0 0 0 1px var(--kb-color-border-subtle);
   color: var(--kb-color-text);
   font-weight: var(--kb-font-weight-semibold);
 }

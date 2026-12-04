@@ -1,6 +1,7 @@
 import { Tooltip as RadixTooltip } from 'radix-ui';
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { cx } from '../utils/cx';
+import { usePortalContainer } from '../utils/usePortalContainer';
 import styles from './Tooltip.module.css';
 
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
@@ -45,6 +46,8 @@ export function Tooltip({
   disabled = false,
   className,
 }: TooltipProps) {
+  // body에 그리면 영역(landmark) 밖에 놓이고, 모달 안에서는 가려질 수 있다.
+  const [triggerRef, container] = usePortalContainer<HTMLElement>();
   if (disabled || title === null || title === undefined || title === '' || title === false) return children;
   // 비활성 버튼은 마우스 이벤트를 받지 않아 말풍선이 뜨지 않는다. 바깥 span이 대신 받는다.
   const childDisabled = isValidElement<{ disabled?: boolean }>(children) && children.props.disabled === true;
@@ -52,8 +55,8 @@ export function Tooltip({
   return (
     <RadixTooltip.Provider delayDuration={mouseEnterDelay} skipDelayDuration={300}>
       <RadixTooltip.Root open={open} onOpenChange={onOpenChange}>
-        <RadixTooltip.Trigger asChild>{trigger}</RadixTooltip.Trigger>
-        <RadixTooltip.Portal>
+        <RadixTooltip.Trigger asChild ref={triggerRef}>{trigger}</RadixTooltip.Trigger>
+        <RadixTooltip.Portal container={container}>
           <RadixTooltip.Content side={placement} sideOffset={6} collisionPadding={8} className={cx(styles.content, className)}>
             {title}
             {arrow && <RadixTooltip.Arrow className={styles.arrow} width={10} height={5} />}

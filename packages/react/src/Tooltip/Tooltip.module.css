@@ -2,13 +2,14 @@
   z-index: var(--kb-z-index-tooltip);
   box-sizing: border-box;
   max-width: 280px;
-  padding: var(--kb-space-xs) var(--kb-space-sm);
-  border-radius: var(--kb-radius-sm);
+  padding: var(--kb-space-sm) var(--kb-space-md);
+  border-radius: var(--kb-radius-md);
   background: var(--kb-color-text);
-  box-shadow: var(--kb-shadow-sm);
+  box-shadow: var(--kb-shadow-md);
   color: var(--kb-color-bg);
   font-family: var(--kb-font-sans);
   font-size: var(--kb-font-size-sm);
+  font-weight: var(--kb-font-weight-medium);
   line-height: var(--kb-line-height-normal);
   word-break: keep-all;
   animation: kb-tooltip-in var(--kb-duration-fast) ease-out;

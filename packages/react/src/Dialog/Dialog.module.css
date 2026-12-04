@@ -2,7 +2,21 @@
   position: fixed;
   inset: 0;
   z-index: var(--kb-z-index-modal);
-  background: rgb(17 24 39 / 45%);
+  background: rgb(16 24 40 / 40%);
+}
+
+/* 열릴 때 옅게 나타난다. transform은 쓰지 않는다(안쪽 fixed 팝업 기준이 어긋난다). */
+@media (prefers-reduced-motion: no-preference) {
+  .overlay[data-state='open'],
+  .content[data-state='open'] {
+    animation: kb-dialog-fade var(--kb-duration-normal) ease-out;
+  }
+}
+
+@keyframes kb-dialog-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 .content {
@@ -17,7 +31,8 @@
   box-sizing: border-box;
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 64px);
-  border-radius: var(--kb-radius-lg);
+  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  border-radius: var(--kb-radius-xl);
   background: var(--kb-color-bg);
   box-shadow: var(--kb-shadow-lg);
   color: var(--kb-color-text);
@@ -35,8 +50,7 @@
   flex: none;
   align-items: center;
   gap: var(--kb-space-sm);
-  padding: var(--kb-space-md) var(--kb-space-lg);
-  border-bottom: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  padding: var(--kb-space-xl) var(--kb-space-2xl) var(--kb-space-xs);
 }
 
 .draggable {
@@ -48,9 +62,10 @@
 .title {
   flex: 1;
   margin: 0;
-  font-size: var(--kb-font-size-lg);
+  font-size: var(--kb-font-size-xl);
   font-weight: var(--kb-font-weight-semibold);
   line-height: var(--kb-line-height-tight);
+  letter-spacing: -0.01em;
 }
 
 .close {
@@ -60,7 +75,7 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  margin-right: -6px;
+  margin-right: -8px;
   padding: 0;
   border: 0;
   border-radius: var(--kb-radius-md);
@@ -82,13 +97,14 @@
 .body {
   flex: 1;
   min-height: 0;
-  padding: var(--kb-space-lg);
+  padding: var(--kb-space-lg) var(--kb-space-2xl) var(--kb-space-2xl);
   overflow: auto;
   line-height: var(--kb-line-height-normal);
 }
 
 .description {
   margin: 0;
+  color: var(--kb-color-text-secondary);
 }
 
 .description + * {
@@ -100,6 +116,8 @@
   flex: none;
   justify-content: flex-end;
   gap: var(--kb-space-sm);
-  padding: var(--kb-space-md) var(--kb-space-lg);
+  padding: var(--kb-space-lg) var(--kb-space-2xl);
   border-top: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  border-radius: 0 0 var(--kb-radius-xl) var(--kb-radius-xl);
+  background: var(--kb-color-bg-subtle);
 }

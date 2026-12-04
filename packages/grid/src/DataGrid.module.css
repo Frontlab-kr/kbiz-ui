@@ -6,8 +6,8 @@
   width: 100%;
   min-width: 0;
   min-height: 120px;
-  border: var(--kb-border-width-default) solid var(--kb-color-border);
-  border-radius: var(--kb-radius-sm);
+  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  border-radius: var(--kb-radius-lg);
   background: var(--kb-color-bg);
   color: var(--kb-color-text);
   font-family: var(--kb-font-sans);
@@ -30,7 +30,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: var(--kb-space-xs);
-  padding: var(--kb-space-xs) var(--kb-space-sm);
+  padding: var(--kb-space-sm);
   border-bottom: 1px solid var(--kb-color-border-subtle);
 }
 
@@ -38,8 +38,10 @@
   display: flex;
   flex: none;
   justify-content: center;
-  padding: var(--kb-space-xs) var(--kb-space-sm);
+  padding: var(--kb-space-sm);
   border-top: 1px solid var(--kb-color-border-subtle);
+  border-radius: 0 0 var(--kb-radius-lg) var(--kb-radius-lg);
+  background: var(--kb-color-bg);
 }
 
 .toolButton {
@@ -52,13 +54,17 @@
   border: var(--kb-border-width-default) solid var(--kb-color-border);
   border-radius: var(--kb-radius-md);
   background: var(--kb-color-bg);
+  box-shadow: var(--kb-shadow-xs);
   color: var(--kb-color-text);
   font: inherit;
+  font-weight: var(--kb-font-weight-medium);
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color var(--kb-duration-fast), border-color var(--kb-duration-fast);
 }
 
 .toolButton:hover {
+  border-color: var(--kb-color-border-strong);
   background: var(--kb-color-bg-hover);
 }
 
@@ -85,8 +91,8 @@
   width: 240px;
   max-height: 320px;
   overflow: auto;
-  border: var(--kb-border-width-default) solid var(--kb-color-border);
-  border-radius: var(--kb-radius-md);
+  border: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
+  border-radius: var(--kb-radius-lg);
   background: var(--kb-color-bg);
   box-shadow: var(--kb-shadow-md);
 }
@@ -187,10 +193,9 @@
   z-index: 2;
   box-sizing: border-box;
   height: var(--kb-size-grid-row-height);
-  padding: 2px;
-  border-right: 1px solid var(--kb-color-border);
-  border-bottom: 1px solid var(--kb-color-border);
-  background: var(--kb-color-bg-subtle);
+  padding: 3px 4px;
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+  background: var(--kb-color-bg);
   vertical-align: middle;
 }
 
@@ -203,12 +208,22 @@
   width: 100%;
   height: calc(var(--kb-size-grid-row-height) - 6px);
   min-width: 0;
-  padding: 0 var(--kb-space-xs);
+  padding: 0 var(--kb-space-sm);
   border: var(--kb-border-width-default) solid var(--kb-color-border);
   border-radius: var(--kb-radius-sm);
   background: var(--kb-color-bg);
   color: var(--kb-color-text);
   font: inherit;
+  font-size: var(--kb-font-size-sm);
+}
+
+.filterControl:hover {
+  border-color: var(--kb-color-border-strong);
+}
+
+.filterControl:focus-visible {
+  border-color: var(--kb-color-focus);
+  box-shadow: var(--kb-shadow-focus-ring);
 }
 
 .filterControl::placeholder {
@@ -248,10 +263,11 @@
   box-sizing: border-box;
   height: var(--kb-size-grid-header-height);
   padding: 0;
-  border-right: 1px solid var(--kb-color-border);
-  border-bottom: 1px solid var(--kb-color-border);
-  background: var(--kb-color-bg-muted);
-  color: var(--kb-color-text);
+  border-right: 1px solid var(--kb-color-border-subtle);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+  background: var(--kb-color-bg-subtle);
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
   font-weight: var(--kb-font-weight-semibold);
   text-align: center;
   vertical-align: middle;
@@ -284,7 +300,8 @@
 }
 
 .sortable:hover {
-  background: var(--kb-color-bg-hover);
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text);
 }
 
 .sortIcon {
@@ -316,6 +333,7 @@
 .resizer:hover,
 .resizing {
   background: var(--kb-color-primary);
+  opacity: 0.6;
 }
 
 /* 본문 */
@@ -324,7 +342,6 @@
   height: var(--kb-size-grid-row-height);
   padding: 0 var(--kb-space-sm);
   overflow: hidden;
-  border-right: 1px solid var(--kb-color-border-subtle);
   border-bottom: 1px solid var(--kb-color-border-subtle);
   background: var(--kb-color-bg);
   white-space: nowrap;
@@ -411,11 +428,11 @@
 
 /* 고정 열 경계선 */
 .pinEdgeStart {
-  border-right: 1px solid var(--kb-color-border-strong);
+  border-right: 1px solid var(--kb-color-border);
 }
 
 .pinEdgeEnd {
-  border-left: 1px solid var(--kb-color-border-strong);
+  border-left: 1px solid var(--kb-color-border);
 }
 
 /* 행 상태 */
@@ -423,11 +440,13 @@
 .statusU,
 .statusD {
   display: inline-block;
-  padding: 0 4px;
-  border-radius: var(--kb-radius-sm);
+  min-width: 18px;
+  padding: 0 6px;
+  border-radius: var(--kb-radius-full);
   font-size: var(--kb-font-size-xs);
   font-weight: var(--kb-font-weight-semibold);
   line-height: 18px;
+  text-align: center;
   text-decoration: none;
 }
 
@@ -484,7 +503,8 @@
   bottom: 0;
   z-index: 2;
   border-top: 1px solid var(--kb-color-border);
-  background: var(--kb-color-bg-muted);
+  border-bottom: 0;
+  background: var(--kb-color-bg-subtle);
   font-weight: var(--kb-font-weight-semibold);
   font-variant-numeric: tabular-nums;
 }

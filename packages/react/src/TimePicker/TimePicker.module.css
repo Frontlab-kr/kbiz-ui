@@ -20,7 +20,7 @@
   margin: 0;
   padding: 0;
   overflow-y: auto;
-  border-radius: var(--kb-radius-sm);
+  border-radius: var(--kb-radius-md);
   list-style: none;
   scrollbar-width: thin;
 }
@@ -35,13 +35,13 @@
   align-items: center;
   justify-content: center;
   height: 28px;
-  border-radius: var(--kb-radius-sm);
+  border-radius: var(--kb-radius-md);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
 
 .option:hover {
-  background: var(--kb-color-bg-hover);
+  background: var(--kb-color-bg-muted);
 }
 
 .option.optionSelected,
@@ -63,7 +63,7 @@
   height: 26px;
   padding: 0 var(--kb-space-sm);
   border: var(--kb-border-width-default) solid var(--kb-color-border);
-  border-radius: var(--kb-radius-sm);
+  border-radius: var(--kb-radius-md);
   background: var(--kb-color-bg);
   color: var(--kb-color-text);
   font: inherit;
@@ -71,7 +71,7 @@
 }
 
 .footerButton:hover:not(:disabled) {
-  background: var(--kb-color-bg-hover);
+  background: var(--kb-color-bg-muted);
 }
 
 .footerButton:focus-visible {

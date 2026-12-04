@@ -11,6 +11,7 @@
   border: var(--kb-border-width-default) solid var(--kb-color-border);
   border-radius: var(--kb-radius-md);
   background: var(--kb-color-bg);
+  box-shadow: var(--kb-shadow-xs);
   color: var(--kb-color-text);
   font-family: var(--kb-font-sans);
   font-size: var(--kb-size-control-font-size);
@@ -25,10 +26,12 @@
   border-color: var(--kb-color-border-strong);
 }
 
-/* 포커스: 테두리 + 1px 그림자 = 2px 강조 */
+/* 포커스: 테두리 + 1px 그림자 = 2px 강조, 바깥에 옅은 번짐 */
 .root:focus-within {
   border-color: var(--kb-color-focus);
-  box-shadow: 0 0 0 1px var(--kb-color-focus);
+  box-shadow:
+    0 0 0 1px var(--kb-color-focus),
+    var(--kb-shadow-focus-ring);
 }
 
 .input {
@@ -95,7 +98,9 @@
 
 .error:focus-within {
   border-color: var(--kb-color-error);
-  box-shadow: 0 0 0 1px var(--kb-color-error);
+  box-shadow:
+    0 0 0 1px var(--kb-color-error),
+    0 0 0 4px var(--kb-color-danger-subtle);
 }
 
 .warning {
@@ -104,16 +109,20 @@
 
 .warning:focus-within {
   border-color: var(--kb-color-warning);
-  box-shadow: 0 0 0 1px var(--kb-color-warning);
+  box-shadow:
+    0 0 0 1px var(--kb-color-warning),
+    0 0 0 4px var(--kb-status-warning-bg);
 }
 
 .readOnly {
   background: var(--kb-color-bg-subtle);
+  box-shadow: none;
 }
 
 .disabled {
   border-color: var(--kb-color-border-subtle);
   background: var(--kb-color-bg-disabled);
+  box-shadow: none;
   color: var(--kb-color-text-disabled);
   cursor: not-allowed;
 }

@@ -9,7 +9,7 @@
   width: 0;
   height: 0.9em;
   margin: 0 var(--kb-space-md);
-  border-left: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-left: var(--kb-border-width-default) solid var(--kb-color-border-subtle);
   vertical-align: middle;
 }
 
@@ -18,10 +18,10 @@
   align-items: center;
   gap: var(--kb-space-md);
   margin: var(--kb-space-lg) 0;
-  color: var(--kb-color-text);
+  color: var(--kb-color-text-secondary);
   font-family: var(--kb-font-sans);
   font-size: var(--kb-size-control-font-size);
-  font-weight: var(--kb-font-weight-semibold);
+  font-weight: var(--kb-font-weight-medium);
   word-break: keep-all;
 }
 
