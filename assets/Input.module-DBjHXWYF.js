@@ -1,1 +1,0 @@
-var e={root:`kb-Input-root`,input:`kb-Input-input`,affix:`kb-Input-affix`,clear:`kb-Input-clear`,error:`kb-Input-error`,warning:`kb-Input-warning`,readOnly:`kb-Input-readOnly`,disabled:`kb-Input-disabled`,small:`kb-Input-small`,large:`kb-Input-large`};export{e as t};

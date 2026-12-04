@@ -1,1 +1,0 @@
-import{D as e,h as t,k as n}from"./index-C48gG4Pg.js";var r=n(e(),1),i=Object.defineProperty,a=(e,t)=>i(e,`name`,{value:t,configurable:!0}),o=r.useId||(()=>void 0),s=0;function c(e){let[n,i]=r.useState(o());return t(()=>{e||i(e=>e??String(s++))},[e]),e||(n?`radix-${n}`:``)}a(c,`useId`);export{c as t};
