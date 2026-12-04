@@ -147,6 +147,12 @@ export function describeDate(iso: string): string {
   return `${p.year}년 ${p.month}월 ${p.day}일 ${WEEKDAYS[dayOfWeek(iso)]}요일`;
 }
 
+/** 달력 날짜 버튼이 읽히는 이름. 화면 글자(일)로 시작한다. 예: `25일 2026년 12월 금요일 성탄절` */
+export function dayLabel(iso: string, holiday?: string): string {
+  const p = parseISO(iso)!;
+  return `${p.day}일 ${p.year}년 ${p.month}월 ${WEEKDAYS[dayOfWeek(iso)]}요일${holiday ? ` ${holiday}` : ''}`;
+}
+
 /** 해당 월 달력 6주(42칸). 앞뒤 달 날짜를 포함한다. */
 export function monthMatrix(year: number, month: number): string[][] {
   const first = toISO(year, month, 1);

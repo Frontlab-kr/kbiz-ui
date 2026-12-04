@@ -5,6 +5,7 @@ import {
   addYears,
   caretAfterDateFormat,
   clampDate,
+  dayLabel,
   describeDate,
   formatDate,
   formatDateTyping,
@@ -95,6 +96,7 @@ describe('날짜 계산', () => {
 
   it('요일을 포함한 문장', () => {
     expect(describeDate('2026-12-04')).toBe('2026년 12월 4일 금요일');
+    expect(dayLabel('2026-12-25', '성탄절')).toBe('25일 2026년 12월 금요일 성탄절');
   });
 
   it('달력은 일요일부터 6주', () => {

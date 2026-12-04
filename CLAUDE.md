@@ -119,6 +119,7 @@ apps/
 | 엑셀 입출력 | SheetJS 대신 자체 xlsx 읽기·쓰기(`packages/grid/src/excel`). npm의 SheetJS는 옛 버전(알려진 취약점)이고 최신판은 npm 밖에서 배포돼 망분리·공급망 관리가 어렵다 | 기본안 변경 |
 | 컴포넌트 기반 | `radix-ui` 통합 패키지(MIT). Combobox는 WAI-ARIA 패턴 직접 구현 | 채택 |
 | 의존성 설치 | pnpm 최소 공개 기간 정책을 지킨다(예외 목록을 추가하지 않는다) | 확정 |
+| 쌓임 순서(z-index) | sticky 1050 < modal 1100 < dropdown 1150 < toast 1200 < tooltip 1300. 대화상자 안 팝업이 가려지지 않게 dropdown을 modal 위에 둔다 | 확정 |
 | 접근성 검사 | axe 전체 규칙, **색대비 포함**. jsdom은 색대비를 못 보므로 토큰 테스트(색 조합 4.5:1)와 문서 사이트를 실제 브라우저에서 axe로 검사 | 확정 |
 
 ## 개발 명령

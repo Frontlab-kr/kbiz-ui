@@ -25,6 +25,8 @@ export interface DatePickerProps
   max?: string;
   /** 고를 수 없는 날짜. `true`를 돌려주면 막는다(예: 주말). */
   disabledDate?: (date: string) => boolean;
+  /** 공휴일. `{ '2026-12-25': '성탄절' }`처럼 날짜와 이름을 넘기면 달력에 일요일 색으로 표시하고 이름을 읽어 준다. 고를 수는 있다. */
+  holidays?: Record<string, string>;
   /** 크기. 기본 크기는 화면 밀도를 따른다. @default 'middle' */
   size?: InputSize;
   /** 검증 상태. FormField에 `error`가 있으면 자동으로 `error`가 된다. */
@@ -46,6 +48,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
     min,
     max,
     disabledDate,
+    holidays,
     size = 'middle',
     status,
     className,
@@ -175,6 +178,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
             min={min}
             max={max}
             disabledDate={disabledDate}
+            holidays={holidays}
             onSelect={(d) => {
               commit(d);
               setOpen(false);

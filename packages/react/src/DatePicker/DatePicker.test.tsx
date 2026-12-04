@@ -72,16 +72,27 @@ describe('DatePicker', () => {
     await userEvent.click(screen.getByRole('button', { name: '달력 열기' }));
     const dialog = await screen.findByRole('dialog', { name: '날짜 선택' });
     expect(within(dialog).getByText('2026년 12월')).toBeInTheDocument();
-    expect(within(dialog).getByRole('button', { name: '2026년 12월 4일 금요일' })).toHaveFocus();
+    expect(within(dialog).getByRole('button', { name: '4일 2026년 12월 금요일' })).toHaveFocus();
 
     await userEvent.keyboard('{ArrowRight}'); // 5일
     await userEvent.keyboard('{ArrowDown}'); // 12일
-    expect(within(dialog).getByRole('button', { name: '2026년 12월 12일 토요일' })).toHaveFocus();
+    expect(within(dialog).getByRole('button', { name: '12일 2026년 12월 토요일' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     expect(onChange).toHaveBeenCalledWith('2026-12-12');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('textbox')).toHaveValue('2026.12.12');
     expect(screen.getByRole('textbox')).toHaveFocus();
+  });
+
+  it('공휴일은 이름을 함께 읽어 주고 고를 수 있다', async () => {
+    const onChange = vi.fn();
+    render(<DatePicker aria-label="등록일" defaultValue="2026-12-04" holidays={{ '2026-12-25': '성탄절' }} onChange={onChange} />);
+    await userEvent.click(screen.getByRole('button', { name: '달력 열기' }));
+    const dialog = await screen.findByRole('dialog');
+    const day = within(dialog).getByRole('button', { name: '25일 2026년 12월 금요일 성탄절' });
+    expect(day).toHaveAttribute('title', '성탄절');
+    await userEvent.click(day);
+    expect(onChange).toHaveBeenCalledWith('2026-12-25');
   });
 
   it('PageUp/PageDown·Shift·Home/End로 이동한다', async () => {
@@ -90,7 +101,7 @@ describe('DatePicker', () => {
     const dialog = await screen.findByRole('dialog');
     await userEvent.keyboard('{PageUp}');
     expect(within(dialog).getByText('2026년 11월')).toBeInTheDocument();
-    expect(within(dialog).getByRole('button', { name: /11월 4일/ })).toHaveFocus();
+    expect(within(dialog).getByRole('button', { name: /^4일 2026년 11월/ })).toHaveFocus();
     await userEvent.keyboard('{Shift>}{PageDown}{/Shift}');
     expect(within(dialog).getByText('2027년 11월')).toBeInTheDocument();
     await userEvent.keyboard('{Home}');
@@ -103,8 +114,8 @@ describe('DatePicker', () => {
     render(<DatePicker aria-label="등록일" />);
     await userEvent.click(screen.getByRole('button', { name: '달력 열기' }));
     await screen.findByRole('dialog');
-    expect(screen.getByRole('button', { name: '2026년 12월 4일 금요일' })).toHaveFocus();
-    expect(screen.getByRole('button', { name: '2026년 12월 4일 금요일' })).toHaveAttribute('aria-current', 'date');
+    expect(screen.getByRole('button', { name: '4일 2026년 12월 금요일' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: '4일 2026년 12월 금요일' })).toHaveAttribute('aria-current', 'date');
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('textbox')).toHaveFocus();
@@ -121,7 +132,7 @@ describe('DatePicker', () => {
     const onChange = vi.fn();
     render(<DatePicker aria-label="등록일" min="2026-12-03" onChange={onChange} />);
     await userEvent.click(screen.getByRole('button', { name: '달력 열기' }));
-    const day = await screen.findByRole('button', { name: '2026년 12월 2일 수요일' });
+    const day = await screen.findByRole('button', { name: '2일 2026년 12월 수요일' });
     expect(day).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(day);
     expect(onChange).not.toHaveBeenCalled();

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { cx } from '../utils/cx';
-import { addDays, addMonths, addYears, clampDate, dayOfWeek, describeDate, monthMatrix, parseISO, todayISO, WEEKDAYS } from './date';
+import { addDays, addMonths, addYears, clampDate, dayLabel, dayOfWeek, monthMatrix, parseISO, todayISO, WEEKDAYS } from './date';
 import styles from './DatePicker.module.css';
 
 export interface CalendarProps {
@@ -14,11 +14,12 @@ export interface CalendarProps {
   min?: string;
   max?: string;
   disabledDate?: (date: string) => boolean;
+  holidays?: Record<string, string>;
   onSelect: (date: string) => void;
 }
 
 /** 달력 표. WAI-ARIA 날짜 선택 대화상자 패턴의 키보드 동작을 따른다. 내부용. */
-export function Calendar({ selected, rangeStart, rangeEnd, initialFocus, min, max, disabledDate, onSelect }: CalendarProps) {
+export function Calendar({ selected, rangeStart, rangeEnd, initialFocus, min, max, disabledDate, holidays, onSelect }: CalendarProps) {
   const [focused, setFocused] = useState(initialFocus);
   const titleId = useId();
   const gridRef = useRef<HTMLTableElement>(null);
@@ -97,19 +98,20 @@ export function Calendar({ selected, rangeStart, rangeEnd, initialFocus, min, ma
                 const isSelected = d === selected || d === rangeStart || d === rangeEnd;
                 const inRange = lo !== null && hi !== null && d > lo && d < hi;
                 const disabled = isDisabled(d);
+                const holiday = holidays?.[d];
                 return (
                   <td key={d} aria-selected={isSelected || undefined} className={cx(inRange && styles.inRange)}>
                     <button
                       type="button"
                       data-date={d}
                       tabIndex={d === focused ? 0 : -1}
-                      aria-label={describeDate(d)}
+                      title={holiday}
                       aria-current={d === today ? 'date' : undefined}
                       aria-disabled={disabled || undefined}
                       className={cx(
                         styles.day,
                         !inMonth && styles.outside,
-                        inMonth && i === 0 && styles.sun,
+                        inMonth && (i === 0 || holiday) && styles.sun,
                         inMonth && i === 6 && styles.sat,
                         d === today && styles.today,
                         isSelected && styles.selected,
@@ -121,7 +123,9 @@ export function Calendar({ selected, rangeStart, rangeEnd, initialFocus, min, ma
                         onSelect(d);
                       }}
                     >
-                      {parseISO(d)!.day}
+                      {/* 화면에는 숫자만, 읽을 때는 "25일 2026년 12월 금요일"처럼 화면 글자로 시작하게 한다(WCAG 2.5.3 라벨과 이름 일치). */}
+                      <span aria-hidden="true">{parseISO(d)!.day}</span>
+                      <span className={styles.visuallyHidden}>{dayLabel(d, holiday)}</span>
                     </button>
                   </td>
                 );

@@ -1,6 +1,6 @@
 import reactDocgenTypescript from '@joshwooding/vite-plugin-react-docgen-typescript';
 import react from '@vitejs/plugin-react';
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
@@ -10,7 +10,10 @@ const reactSrc = fileURLToPath(new URL('../../packages/react/src', import.meta.u
 const gridSrc = fileURLToPath(new URL('../../packages/grid/src', import.meta.url));
 const patternsSrc = fileURLToPath(new URL('../../packages/patterns/src', import.meta.url));
 
-/** GitHub Pages에서 /docs/... 주소로 바로 들어와도 열리도록 index.html을 404.html로 복사한다. */
+/**
+ * GitHub Pages는 서버 라우팅이 없다. 문서 주소(/docs/<slug>)마다 index.html을 복사해
+ * 바로 들어와도 200으로 열리게 하고, 그 밖의 주소는 404.html로 앱을 띄운다.
+ */
 function spaFallback(): Plugin {
   let outDir = 'dist';
   return {
@@ -20,7 +23,14 @@ function spaFallback(): Plugin {
       outDir = config.build.outDir;
     },
     closeBundle() {
-      copyFileSync(join(outDir, 'index.html'), join(outDir, '404.html'));
+      const index = join(outDir, 'index.html');
+      copyFileSync(index, join(outDir, '404.html'));
+      const registry = readFileSync(new URL('./src/content/registry.ts', import.meta.url), 'utf8');
+      const slugs = [...registry.matchAll(/^\s*(?:ready|planned)\('([a-z0-9-]+)'/gm)].map((m) => m[1]);
+      for (const dir of ['docs', ...slugs.map((slug) => `docs/${slug}`)]) {
+        mkdirSync(join(outDir, dir), { recursive: true });
+        copyFileSync(index, join(outDir, dir, 'index.html'));
+      }
     },
   };
 }

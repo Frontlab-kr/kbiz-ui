@@ -49,10 +49,10 @@ describe('DateRangePicker', () => {
     render(<DateRangePicker aria-label="조회기간" onChange={onChange} />);
     await userEvent.click(screen.getByRole('button', { name: '달력 열기' }));
     await screen.findByRole('dialog', { name: '시작일 선택' });
-    await userEvent.click(screen.getByRole('button', { name: '2026년 12월 10일 목요일' }));
+    await userEvent.click(screen.getByRole('button', { name: '10일 2026년 12월 목요일' }));
     expect(onChange).not.toHaveBeenCalled();
     expect(screen.getByRole('dialog', { name: '종료일 선택' })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: '2026년 12월 3일 목요일' }));
+    await userEvent.click(screen.getByRole('button', { name: '3일 2026년 12월 목요일' }));
     expect(onChange).toHaveBeenCalledWith(['2026-12-03', '2026-12-10']);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });

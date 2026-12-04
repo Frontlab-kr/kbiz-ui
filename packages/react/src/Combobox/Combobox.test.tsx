@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { expectNoA11yViolations } from '../../test/axe';
+import { Dialog } from '../Dialog';
 import { FormField } from '../FormField';
 import { Combobox, type ComboboxOption } from './Combobox';
 import { defaultFilter } from './filter';
@@ -145,5 +146,22 @@ describe('Combobox', () => {
     expect(listbox).toHaveAccessibleName('담당 부서');
     await expectNoA11yViolations(container);
     await expectNoA11yViolations(listbox);
+  });
+
+  it('대화상자 안에서는 목록을 대화상자 안에 그리고, 골라도 대화상자가 닫히지 않는다', async () => {
+    const onClose = vi.fn();
+    const onChange = vi.fn();
+    render(
+      <Dialog open title="거래처 등록" onClose={onClose}>
+        <Combobox aria-label="담당 부서" options={depts} onChange={onChange} />
+      </Dialog>,
+    );
+    const dialog = screen.getByRole('dialog');
+    await userEvent.click(screen.getByRole('combobox', { name: '담당 부서' }));
+    const listbox = screen.getByRole('listbox');
+    expect(dialog).toContainElement(listbox);
+    await userEvent.click(screen.getByRole('option', { name: /영업2팀/ }));
+    expect(onChange).toHaveBeenCalledWith('D21');
+    expect(onClose).not.toHaveBeenCalled();
   });
 });

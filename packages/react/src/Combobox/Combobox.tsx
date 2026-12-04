@@ -386,7 +386,9 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
               ))
             )}
           </div>,
-          document.body,
+          // 대화상자 안이면 그 안에 그린다(밖에 그리면 모달이 클릭을 막고 바깥 클릭으로 여겨 닫힌다).
+          // 아니면 main 영역 안에 두어 화면 낭독기의 영역 탐색에서 빠지지 않게 한다.
+          inputRef.current?.closest<HTMLElement>('[role="dialog"], [role="alertdialog"], dialog, main, [role="main"]') ?? document.body,
         )}
     </span>
   );

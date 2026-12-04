@@ -149,10 +149,11 @@ export const shadow = {
   lg: '0 12px 32px rgb(17 24 39 / 0.18)',
 } as const;
 
+/** 쌓임 순서. 드롭다운·달력은 대화상자 안에서도 열리므로 modal보다 위에 둔다. */
 export const zIndex = {
-  dropdown: '1000',
   sticky: '1050',
   modal: '1100',
+  dropdown: '1150',
   toast: '1200',
   tooltip: '1300',
 } as const;

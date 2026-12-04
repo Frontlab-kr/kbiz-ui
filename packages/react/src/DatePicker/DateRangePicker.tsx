@@ -44,6 +44,8 @@ export interface DateRangePickerProps {
   max?: string;
   /** 고를 수 없는 날짜 */
   disabledDate?: (date: string) => boolean;
+  /** 공휴일. `{ '2026-12-25': '성탄절' }`처럼 날짜와 이름을 넘기면 달력에 일요일 색으로 표시하고 이름을 읽어 준다. 고를 수는 있다. */
+  holidays?: Record<string, string>;
   /** 빠른 선택 버튼. `false`면 숨긴다. @default 오늘·1주·1개월·3개월 */
   presets?: DateRangePreset[] | false;
   /** 크기. @default 'middle' */
@@ -95,6 +97,7 @@ export function DateRangePicker({
   min,
   max,
   disabledDate,
+  holidays,
   presets = defaultDateRangePresets,
   size = 'middle',
   status,
@@ -267,6 +270,7 @@ export function DateRangePicker({
               min={min}
               max={max}
               disabledDate={disabledDate}
+              holidays={holidays}
               onSelect={(d) => {
                 if (draft === null) {
                   setDraft(d);

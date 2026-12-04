@@ -8,6 +8,8 @@ import Basic from './examples/Basic';
 import basicSrc from './examples/Basic.tsx?raw';
 import Format from './examples/Format';
 import formatSrc from './examples/Format.tsx?raw';
+import Holidays from './examples/Holidays';
+import holidaysSrc from './examples/Holidays.tsx?raw';
 import Limit from './examples/Limit';
 import limitSrc from './examples/Limit.tsx?raw';
 import Status from './examples/Status';
@@ -66,6 +68,15 @@ export default function DatePickerDoc() {
             <Limit />
           </Demo>
         </SubSection>
+        <SubSection id="holidays" title="공휴일 표시">
+          <p>
+            <code>holidays</code>에 날짜와 이름을 넘기면 달력에 일요일과 같은 색으로 표시하고, 마우스를 올리거나 화면 낭독기로 읽을 때 이름을 알려 줍니다.
+            공휴일 데이터는 들어 있지 않으므로 서버에서 받아 넘깁니다. 고르지 못하게 하려면 <code>disabledDate</code>를 함께 씁니다.
+          </p>
+          <Demo code={holidaysSrc} label="공휴일 표시 예제 코드">
+            <Holidays />
+          </Demo>
+        </SubSection>
         <SubSection id="status" title="크기·상태">
           <Demo code={statusSrc} label="크기·상태 예제 코드">
             <Status />
@@ -91,12 +102,12 @@ export default function DatePickerDoc() {
         />
         <ul>
           <li>
-            날짜 버튼은 "2026년 12월 4일 금요일"처럼 요일까지 읽고, 오늘은 <code>aria-current="date"</code>로 알립니다.
+            날짜 버튼은 화면 글자로 시작해 "4일 2026년 12월 금요일"처럼 요일까지 읽고(음성 명령으로 "4"를 불러도 찾을 수 있게), 오늘은 <code>aria-current="date"</code>로 알립니다.
           </li>
           <li>
             고를 수 없는 날짜는 <code>aria-disabled</code>라 키보드로 지나갈 수 있지만 선택되지 않습니다.
           </li>
-          <li>일요일은 빨강, 토요일은 파랑이며 둘 다 명도 대비 4.5:1 이상입니다. 공휴일은 표시하지 않습니다.</li>
+          <li>일요일은 빨강, 토요일은 파랑이며 둘 다 명도 대비 4.5:1 이상입니다. 공휴일은 <code>holidays</code>로 넘기면 일요일 색으로 표시하고 이름을 함께 읽습니다.</li>
           <li>
             모바일에서는 <code>inputmode="numeric"</code>으로 숫자 키패드가 뜹니다.
           </li>

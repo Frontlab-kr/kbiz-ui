@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoA11yViolations } from '../../test/axe';
@@ -28,11 +28,18 @@ describe('RadioGroup', () => {
     render(<RadioGroup aria-label="사용 여부" options={options} defaultValue="전체" onChange={onChange} />);
     await userEvent.tab();
     expect(screen.getByRole('radio', { name: '전체' })).toHaveFocus();
-    await userEvent.keyboard('{ArrowRight>}');
-    await userEvent.keyboard('{/ArrowRight}');
-    expect(screen.getByRole('radio', { name: '사용' })).toHaveFocus();
+    // 키를 누르자마자 떼도(keyup이 포커스 이동보다 먼저 와도) 선택이 따라온다.
+    await userEvent.keyboard('{ArrowRight}');
+    await waitFor(() => expect(screen.getByRole('radio', { name: '사용' })).toHaveFocus());
     expect(screen.getByRole('radio', { name: '사용' })).toBeChecked();
     expect(onChange).toHaveBeenLastCalledWith('사용');
+    await userEvent.keyboard('{ArrowLeft}');
+    await waitFor(() => expect(screen.getByRole('radio', { name: '전체' })).toBeChecked());
+    // 가로 배치여도 ↑↓가 동작한다.
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() => expect(screen.getByRole('radio', { name: '사용' })).toBeChecked());
+    await userEvent.keyboard('{ArrowUp}');
+    await waitFor(() => expect(screen.getByRole('radio', { name: '전체' })).toBeChecked());
   });
 
   it('Tab은 묶음을 한 번에 지나간다', async () => {

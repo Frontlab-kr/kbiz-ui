@@ -1,5 +1,12 @@
-import { Button, Dialog, FormField, Input, NumberInput } from '@kbiz-ui/react';
+import { Button, Combobox, DatePicker, Dialog, FormField, Input, NumberInput, Select } from '@kbiz-ui/react';
 import { useState } from 'react';
+
+const kinds = [
+  { value: 'B', label: '법인' },
+  { value: 'P', label: '개인' },
+  { value: 'S', label: '간이' },
+];
+const managers = ['김민준', '이서연', '박지호', '최수아', '정도윤'].map((name, i) => ({ value: `E${i + 1}`, label: name }));
 
 export default function Form() {
   const [open, setOpen] = useState(false);
@@ -39,6 +46,15 @@ export default function Form() {
         <div style={{ display: 'grid', gap: 8 }}>
           <FormField label="거래처명" layout="horizontal" required error={error}>
             <Input value={name} onChange={(e) => setName(e.target.value)} />
+          </FormField>
+          <FormField label="구분" layout="horizontal">
+            <Select options={kinds} defaultValue="B" />
+          </FormField>
+          <FormField label="담당자" layout="horizontal">
+            <Combobox options={managers} placeholder="이름 검색" />
+          </FormField>
+          <FormField label="거래 시작일" layout="horizontal">
+            <DatePicker />
           </FormField>
           <FormField label="여신 한도" layout="horizontal">
             <NumberInput min={0} suffix="원" />

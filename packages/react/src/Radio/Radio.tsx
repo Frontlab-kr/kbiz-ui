@@ -1,9 +1,18 @@
-import { forwardRef, useId, type CSSProperties, type ReactNode } from 'react';
+import { createContext, forwardRef, useContext, useId, useRef, type CSSProperties, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
 import { RadioGroup as RadixRadio } from 'radix-ui';
 import { useGroupLabel } from '../Checkbox/useGroupLabel';
 import { useFieldProps } from '../FormField/context';
 import { cx } from '../utils/cx';
 import styles from './Radio.module.css';
+
+const ARROW_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+
+/**
+ * 방향키로 포커스가 옮겨졌는지 알린다.
+ * Radix는 keyup 전에 포커스가 옮겨져야 선택하는데, 포커스 이동이 다음 틱에 일어나므로
+ * 키를 아주 짧게 누르면(자동화 도구·일부 보조기기) 선택이 따라오지 않는다. 그래서 직접 보완한다.
+ */
+const ArrowNavContext = createContext<MutableRefObject<boolean> | null>(null);
 
 export interface RadioProps {
   /** 이 라디오의 값 */
@@ -28,9 +37,17 @@ export const Radio = forwardRef<HTMLButtonElement, RadioProps>(function Radio(
 ) {
   const autoId = useId();
   const itemId = id ?? `kb-radio-${autoId}`;
+  const arrowNav = useContext(ArrowNavContext);
   return (
     <span className={cx(styles.root, disabled && styles.disabled, className)} style={style}>
-      <RadixRadio.Item ref={ref} id={itemId} value={value} disabled={disabled} className={styles.circle} aria-label={rest['aria-label']}>
+      <RadixRadio.Item ref={ref} id={itemId} value={value} disabled={disabled} className={styles.circle}
+        aria-label={rest['aria-label']}
+        onFocus={(e) => {
+          if (!arrowNav?.current) return;
+          arrowNav.current = false;
+          if (e.currentTarget.getAttribute('aria-checked') !== 'true') e.currentTarget.click();
+        }}
+      >
         <RadixRadio.Indicator className={styles.dot} />
       </RadixRadio.Item>
       {children != null && (
@@ -91,6 +108,13 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
   const groupId = field.id ?? `kb-radio-group-${autoId}`;
   const labelledBy = useGroupLabel(rest['aria-label'] ? undefined : field.id, rest['aria-labelledby']);
   const isDisabled = field.disabled ?? false;
+  const arrowNav = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const onKeyDownCapture = (e: KeyboardEvent<HTMLDivElement>) => {
+    arrowNav.current = ARROW_KEYS.includes(e.key);
+    clearTimeout(timer.current);
+    if (arrowNav.current) timer.current = setTimeout(() => (arrowNav.current = false), 100);
+  };
 
   return (
     <RadixRadio.Root
@@ -104,13 +128,15 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
       name={name}
       disabled={isDisabled}
       required={required}
-      orientation={direction}
+      // 배치와 상관없이 네 방향키가 모두 동작해야 한다(네이티브 라디오와 같게). orientation을 주면 Radix가 한 축만 받는다.
       aria-label={rest['aria-label']}
       aria-labelledby={labelledBy}
       aria-describedby={field['aria-describedby']}
       aria-invalid={field['aria-invalid']}
       aria-required={field['aria-required'] || required || undefined}
+      onKeyDownCapture={onKeyDownCapture}
     >
+      <ArrowNavContext.Provider value={arrowNav}>
       {options?.map((o) => {
         const opt = typeof o === 'string' ? { label: o, value: o } : o;
         return (
@@ -120,6 +146,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
         );
       })}
       {children}
+      </ArrowNavContext.Provider>
     </RadixRadio.Root>
   );
 });

@@ -6,11 +6,13 @@
 }
 
 .content {
+  /* transform 없이 가운데 정렬한다. transform이 있으면 안쪽의 position: fixed 팝업(Combobox 목록) 기준이 어긋난다. */
   position: fixed;
-  top: 50%;
-  left: 50%;
+  inset: 0;
   z-index: var(--kb-z-index-modal);
   display: flex;
+  height: fit-content;
+  margin: auto;
   flex-direction: column;
   box-sizing: border-box;
   max-width: calc(100vw - 32px);
@@ -22,7 +24,6 @@
   font-family: var(--kb-font-sans);
   font-size: var(--kb-size-control-font-size);
   word-break: keep-all;
-  transform: translate(-50%, -50%);
 }
 
 .content:focus {
