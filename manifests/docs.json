@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "docs": {
+    "소개--docs": {
+      "id": "소개--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/id-07264de865909cdd.json#/components/소개--docs/docs/소개--docs"
+      },
+      "title": "소개",
+      "summary": "# kbiz-ui (가칭) 국내 SI·대기업 사내 업무 시스템(ERP, 그룹웨어, 어드민)을 React로 만들 때 쓰는 디자인 시스템입니다. ## 설치 ```ts..."
+    }
+  }
+}

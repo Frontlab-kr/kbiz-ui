@@ -1,0 +1,93 @@
+{
+  "components": {
+    "기본-컴포넌트-button": {
+      "id": "기본-컴포넌트-button",
+      "name": "Button",
+      "path": "../../packages/react/src/Button/Button.stories.tsx",
+      "import": "import { Button } from '@kbiz-ui/react';",
+      "stories": {
+        "기본-컴포넌트-button--기본": {
+          "id": "기본-컴포넌트-button--기본",
+          "name": "기본",
+          "snippet": "const 기본 = () => <Button>저장</Button>;",
+          "template": [
+            "const 기본 = () => <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "저장"
+            },
+            "</Button>;"
+          ],
+          "description": "props를 바꿔 보는 기본 예제"
+        },
+        "기본-컴포넌트-button--종류": {
+          "id": "기본-컴포넌트-button--종류",
+          "name": "종류",
+          "snippet": "const 종류 = () => (\n  <div style={{ display: 'flex', gap: 8 }}>\n    <Button type=\"primary\">조회</Button>\n    <Button>초기화</Button>\n    <Button type=\"text\">닫기</Button>\n    <Button type=\"link\">상세 보기</Button>\n  </div>\n);",
+          "template": [
+            "const 종류 = () => (\n  <div style={{ display: 'flex', gap: 8 }}>\n    <Button type=\"primary\">조회</Button>\n    <Button>초기화</Button>\n    <Button type=\"text\">닫기</Button>\n    <Button type=\"link\">상세 보기</Button>\n  </div>\n);"
+          ],
+          "description": "종류별 모양. 화면당 주 버튼(primary)은 하나만 쓰는 것을 권장한다."
+        },
+        "기본-컴포넌트-button--위험": {
+          "id": "기본-컴포넌트-button--위험",
+          "name": "위험",
+          "snippet": "const 위험 = () => (\n  <div style={{ display: 'flex', gap: 8 }}>\n    <Button danger>삭제</Button>\n    <Button type=\"primary\" danger>\n      영구 삭제\n    </Button>\n    <Button type=\"text\" danger>\n      행 삭제\n    </Button>\n  </div>\n);",
+          "template": [
+            "const 위험 = () => (\n  <div style={{ display: 'flex', gap: 8 }}>\n    <Button danger>삭제</Button>\n    <Button type=\"primary\" danger>\n      영구 삭제\n    </Button>\n    <Button type=\"text\" danger>\n      행 삭제\n    </Button>\n  </div>\n);"
+          ],
+          "description": "삭제처럼 되돌리기 어려운 동작"
+        },
+        "기본-컴포넌트-button--크기": {
+          "id": "기본-컴포넌트-button--크기",
+          "name": "크기",
+          "snippet": "const 크기 = () => (\n  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>\n    <Button size=\"small\">작게</Button>\n    <Button>보통</Button>\n    <Button size=\"large\">크게</Button>\n  </div>\n);",
+          "template": [
+            "const 크기 = () => (\n  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>\n    <Button size=\"small\">작게</Button>\n    <Button>보통</Button>\n    <Button size=\"large\">크게</Button>\n  </div>\n);"
+          ],
+          "description": "크기. 기본 높이는 밀도(default 32px / compact 28px)를 따른다. 상단 툴바에서 밀도를 바꿔 보세요."
+        },
+        "기본-컴포넌트-button--아이콘": {
+          "id": "기본-컴포넌트-button--아이콘",
+          "name": "아이콘",
+          "snippet": "const 아이콘 = () => (\n  <div style={{ display: 'flex', gap: 8 }}>\n    <Button icon={<DownloadIcon />}>엑셀 다운로드</Button>\n    <Button icon={<DownloadIcon />} aria-label=\"엑셀 다운로드\" />\n  </div>\n);",
+          "template": [
+            "const 아이콘 = () => (\n  <div style={{ display: 'flex', gap: 8 }}>\n    <Button icon={<DownloadIcon />}>엑셀 다운로드</Button>\n    <Button icon={<DownloadIcon />} aria-label=\"엑셀 다운로드\" />\n  </div>\n);"
+          ],
+          "description": "아이콘. 아이콘만 있는 버튼은 반드시 aria-label을 준다."
+        },
+        "기본-컴포넌트-button--상태": {
+          "id": "기본-컴포넌트-button--상태",
+          "name": "상태",
+          "snippet": "const 상태 = () => (\n  <div style={{ display: 'flex', gap: 8 }}>\n    <Button type=\"primary\" loading>\n      저장 중\n    </Button>\n    <Button disabled>비활성</Button>\n    <Button type=\"primary\" disabled>\n      비활성\n    </Button>\n  </div>\n);",
+          "template": [
+            "const 상태 = () => (\n  <div style={{ display: 'flex', gap: 8 }}>\n    <Button type=\"primary\" loading>\n      저장 중\n    </Button>\n    <Button disabled>비활성</Button>\n    <Button type=\"primary\" disabled>\n      비활성\n    </Button>\n  </div>\n);"
+          ],
+          "description": "처리 중·비활성"
+        },
+        "기본-컴포넌트-button--화면-버튼-영역": {
+          "id": "기본-컴포넌트-button--화면-버튼-영역",
+          "name": "화면 버튼 영역",
+          "snippet": "const 화면_버튼_영역 = () => (\n  <div style={{ display: 'flex', gap: 4, justifyContent: 'flex-end' }}>\n    <Button type=\"primary\">조회</Button>\n    <Button>신규</Button>\n    <Button>저장</Button>\n    <Button danger>삭제</Button>\n    <Button icon={<DownloadIcon />}>엑셀</Button>\n  </div>\n);",
+          "template": [
+            "const 화면_버튼_영역 = () => (\n  <div style={{ display: 'flex', gap: 4, justifyContent: 'flex-end' }}>\n    <Button type=\"primary\">조회</Button>\n    <Button>신규</Button>\n    <Button>저장</Button>\n    <Button danger>삭제</Button>\n    <Button icon={<DownloadIcon />}>엑셀</Button>\n  </div>\n);"
+          ],
+          "description": "화면 상단 버튼 영역 예시"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

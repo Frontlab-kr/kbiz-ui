@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "components": {
+    "기본-컴포넌트-button": {
+      "id": "기본-컴포넌트-button",
+      "name": "Button",
+      "description": "버튼.\n\n화면 상단 버튼 영역(조회·저장·삭제·엑셀)과 폼 안에서 쓴다.",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-2aea7c4b3a8584d6.json#/components/기본-컴포넌트-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-2aea7c4b3a8584d6.json#/components/기본-컴포넌트-button"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

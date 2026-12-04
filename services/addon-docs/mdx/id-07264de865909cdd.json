@@ -1,0 +1,18 @@
+{
+  "components": {
+    "소개--docs": {
+      "id": "소개--docs",
+      "name": "소개--docs",
+      "docs": {
+        "소개--docs": {
+          "id": "소개--docs",
+          "name": "Docs",
+          "path": "./src/소개.mdx",
+          "title": "소개",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"소개\" />\n\n# kbiz-ui (가칭)\n\n국내 SI·대기업 사내 업무 시스템(ERP, 그룹웨어, 어드민)을 React로 만들 때 쓰는 디자인 시스템입니다.\n\n## 설치\n\n```ts\nimport '@kbiz-ui/tokens/fonts.css';   // Pretendard, 패키지에 포함 (망분리 환경 대응)\nimport '@kbiz-ui/tokens/tokens.css';\nimport '@kbiz-ui/react/styles.css';\n```\n\n## 원칙\n\n- **고밀도**: 입력·버튼 높이 기본 32px, `data-density=\"compact\"`에서 28px\n- **키보드 우선**: Tab 순서, Enter로 조회, 그리드 셀 키보드 이동\n- **한글 타이포**: `word-break: keep-all`, 숫자는 tabular-nums, 금액은 우측 정렬\n- **접근성**: KWCAG 기준. 모든 스토리는 axe 검사(색대비 포함)를 통과해야 합니다.\n- **외부 요청 없음**: 폰트·아이콘을 패키지에 포함하고 런타임에 CDN을 쓰지 않습니다.\n\n상단 툴바의 **밀도** 메뉴로 기본/촘촘하게를 바꿔 볼 수 있습니다.\n",
+          "summary": "# kbiz-ui (가칭) 국내 SI·대기업 사내 업무 시스템(ERP, 그룹웨어, 어드민)을 React로 만들 때 쓰는 디자인 시스템입니다. ## 설치 ```ts..."
+        }
+      }
+    }
+  }
+}
