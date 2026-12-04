@@ -15,6 +15,7 @@ import { NoticeFormPage } from './pages/notices/NoticeFormPage';
 import { NoticeListPage } from './pages/notices/NoticeListPage';
 import { OrderPage } from './pages/OrderPage';
 import { ProductPage } from './pages/ProductPage';
+import { SettlementPage } from './pages/SettlementPage';
 import { SignupPage } from './pages/SignupPage';
 import type { Page } from './routes';
 import { match, useRoute } from './router';
@@ -35,6 +36,7 @@ const routes: Route[] = [
   { path: '/orders', title: '주문 관리', page: OrderPage },
   { path: '/customers', title: '거래처 관리', page: CustomerPage },
   { path: '/products', title: '상품 관리', page: ProductPage },
+  { path: '/settlements', title: '정산 관리', page: SettlementPage },
   { path: '/notices', title: '공지사항', page: NoticeListPage },
   { path: '/notices/new', title: '공지사항 등록', page: NoticeFormPage },
   { path: '/notices/:id/edit', title: '공지사항 수정', page: NoticeFormPage },

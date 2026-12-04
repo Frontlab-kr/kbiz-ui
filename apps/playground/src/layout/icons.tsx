@@ -10,6 +10,7 @@ import {
   Inventory2,
   Logout,
   Menu,
+  Payments,
   ShoppingCart,
 } from '@kbiz-ui/icons';
 
@@ -25,6 +26,7 @@ export const icons = {
   shield: <AdminPanelSettings size={18} />,
   history: <History size={18} />,
   product: <Inventory2 size={18} />,
+  settlement: <Payments size={18} />,
   logout: <Logout size={18} />,
   menu: <Menu size={20} />,
 };

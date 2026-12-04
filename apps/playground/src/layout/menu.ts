@@ -24,7 +24,10 @@ export const menu: MenuGroup[] = [
   },
   {
     label: '상품·정산',
-    items: [{ label: '상품 관리', path: '/products', icon: 'product' }],
+    items: [
+      { label: '상품 관리', path: '/products', icon: 'product' },
+      { label: '정산 관리', path: '/settlements', icon: 'settlement' },
+    ],
   },
   {
     label: '고객 지원',
