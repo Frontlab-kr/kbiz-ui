@@ -26,6 +26,18 @@ describe('Dialog', () => {
     expect(dialog).toContainElement(document.activeElement as HTMLElement);
   });
 
+  it('본문에 입력 칸이 있으면 닫기 버튼이 아니라 첫 입력 칸에 포커스가 간다', async () => {
+    render(
+      <Demo>
+        <label>
+          사유 <input />
+        </label>
+      </Demo>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: '삭제' }));
+    expect(screen.getByRole('textbox', { name: '사유' })).toHaveFocus();
+  });
+
   it('Esc로 닫히고 포커스가 연 버튼으로 돌아간다', async () => {
     render(<Demo />);
     const user = userEvent.setup();

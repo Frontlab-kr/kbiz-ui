@@ -125,8 +125,18 @@ export function Dialog({
           }}
           // 설명이 없으면 Radix 경고를 막기 위해 연결을 끊는다.
           {...(description ? {} : { 'aria-describedby': undefined })}
-          onOpenAutoFocus={() => {
+          onOpenAutoFocus={(e) => {
             returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            // 본문에 입력 칸이 있으면 닫기 버튼 대신 첫 입력 칸으로 포커스를 옮긴다.
+            const field = contentRef.current
+              ?.querySelector(`.${styles.body}`)
+              ?.querySelector<HTMLElement>(
+                'input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [role="combobox"]:not([aria-disabled="true"]), [autofocus]',
+              );
+            if (field) {
+              e.preventDefault();
+              field.focus();
+            }
           }}
           onCloseAutoFocus={(e) => {
             const target = returnFocusRef.current;

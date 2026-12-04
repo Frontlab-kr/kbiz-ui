@@ -1,0 +1,235 @@
+/* 공지사항 목록·상세·등록 화면 전용. 클래스는 notice- 접두사. */
+
+/* ── 목록 ─────────────────────────────── */
+.notice-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kb-space-sm);
+  padding: var(--kb-space-md) var(--kb-space-lg);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+}
+.notice-total {
+  margin: 0;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+}
+.notice-total strong {
+  color: var(--kb-color-text);
+  font-variant-numeric: tabular-nums;
+}
+.notice-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kb-space-xs);
+}
+
+.notice-table-wrap {
+  overflow-x: auto;
+}
+.notice-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--kb-font-size-sm);
+}
+.notice-table th,
+.notice-table td {
+  height: 40px;
+  padding: 0 var(--kb-space-sm);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+  text-align: center;
+  vertical-align: middle;
+}
+.notice-table thead th {
+  background: var(--kb-color-bg-subtle);
+  color: var(--kb-color-text-secondary);
+  font-weight: var(--kb-font-weight-medium);
+}
+.notice-table tbody tr:hover {
+  background: var(--kb-color-bg-hover);
+}
+/* 상단 고정 글은 배경으로 한 번 더 구분한다(글자 "공지" 태그가 함께 있다). */
+.notice-table tbody tr.notice-pinned {
+  background: var(--kb-color-primary-subtle);
+}
+.notice-table .notice-title-cell {
+  overflow: hidden;
+  font-weight: var(--kb-font-weight-regular);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.notice-pinned .notice-title-cell {
+  font-weight: var(--kb-font-weight-semibold);
+}
+.notice-title-link {
+  color: var(--kb-color-text);
+  text-decoration: none;
+}
+.notice-title-link:hover {
+  color: var(--kb-color-primary);
+  text-decoration: underline;
+}
+.notice-title-link:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: 2px;
+}
+.notice-clip {
+  display: inline-flex;
+  margin-left: var(--kb-space-xs);
+  color: var(--kb-color-text-secondary);
+  vertical-align: middle;
+}
+.notice-new {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: var(--kb-space-xs);
+  border-radius: var(--kb-radius-sm);
+  background: var(--kb-status-new-bg);
+  color: var(--kb-status-new-text);
+  font-size: 11px;
+  font-weight: var(--kb-font-weight-bold);
+  vertical-align: middle;
+}
+.notice-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.notice-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kb-space-sm);
+  padding: var(--kb-space-md) var(--kb-space-lg);
+}
+
+/* ── 상세 ─────────────────────────────── */
+.notice-article-head {
+  padding-bottom: var(--kb-space-lg);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+}
+.notice-article-tags {
+  display: flex;
+  gap: var(--kb-space-xs);
+}
+.notice-article-title {
+  margin: var(--kb-space-sm) 0;
+  font-size: var(--kb-font-size-xl);
+  font-weight: var(--kb-font-weight-semibold);
+  line-height: 1.4;
+}
+.notice-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kb-space-xs) var(--kb-space-lg);
+  margin: 0;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+}
+.notice-meta div {
+  display: flex;
+  gap: var(--kb-space-xs);
+}
+.notice-meta dd {
+  margin: 0;
+  color: var(--kb-color-text);
+  font-variant-numeric: tabular-nums;
+}
+.notice-body {
+  padding: var(--kb-space-xl) 0;
+  line-height: 1.75;
+}
+.notice-body p {
+  margin: 0 0 var(--kb-space-md);
+}
+.notice-files {
+  padding: var(--kb-space-md);
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-bg-subtle);
+}
+.notice-files h3 {
+  margin: 0 0 var(--kb-space-xs);
+  font-size: var(--kb-font-size-sm);
+  font-weight: var(--kb-font-weight-semibold);
+}
+.notice-files ul {
+  display: grid;
+  gap: var(--kb-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--kb-font-size-sm);
+}
+.notice-files a {
+  color: var(--kb-color-primary);
+}
+.notice-file-size,
+.notice-muted {
+  margin-left: var(--kb-space-xs);
+  color: var(--kb-color-text-secondary);
+}
+.notice-muted {
+  margin-left: 0;
+}
+
+.notice-nav {
+  width: 100%;
+  margin-top: var(--kb-space-xl);
+  border-collapse: collapse;
+  border-top: 1px solid var(--kb-color-border);
+  font-size: var(--kb-font-size-sm);
+}
+.notice-nav th,
+.notice-nav td {
+  height: 40px;
+  padding: 0 var(--kb-space-md);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+  text-align: left;
+}
+.notice-nav th {
+  width: 88px;
+  background: var(--kb-color-bg-subtle);
+  color: var(--kb-color-text-secondary);
+  font-weight: var(--kb-font-weight-medium);
+}
+.notice-nav a {
+  color: var(--kb-color-text);
+}
+
+.notice-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--kb-space-xs);
+  margin-top: var(--kb-space-lg);
+}
+.notice-actions-right {
+  display: flex;
+  gap: var(--kb-space-xs);
+}
+
+/* ── 등록·수정 ─────────────────────────── */
+.notice-form {
+  display: grid;
+  gap: var(--kb-space-lg);
+}
+.notice-form .notice-actions {
+  justify-content: flex-end;
+  margin-top: 0;
+}
+.notice-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--kb-space-md) var(--kb-space-xl);
+  margin-bottom: var(--kb-space-md);
+}
+.notice-form-stack {
+  display: grid;
+  gap: var(--kb-space-md);
+}

@@ -1,0 +1,57 @@
+/* 회원 관리 */
+.member-keyword {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--kb-space-xs);
+}
+
+.member-card {
+  box-shadow: var(--kb-shadow-xs);
+}
+
+.member-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kb-color-primary);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.member-desc {
+  margin-top: var(--kb-space-md);
+}
+
+.member-orders {
+  width: 100%;
+  margin-top: var(--kb-space-md);
+  border-collapse: collapse;
+  font-size: var(--kb-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+.member-orders th,
+.member-orders td {
+  padding: var(--kb-space-xs) var(--kb-space-sm);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+  text-align: left;
+}
+.member-orders th {
+  background: var(--kb-color-bg-subtle);
+  color: var(--kb-color-text-secondary);
+  font-weight: var(--kb-font-weight-medium);
+}
+.member-orders .member-num {
+  text-align: right;
+}
+
+.member-memo {
+  display: grid;
+  gap: var(--kb-space-md);
+  justify-items: start;
+  padding-top: var(--kb-space-md);
+}
+.member-memo > :first-child {
+  justify-self: stretch;
+}

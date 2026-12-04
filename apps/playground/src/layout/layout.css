@@ -1,0 +1,266 @@
+/* 어드민 공통 틀 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 8px 14px;
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-primary);
+  color: var(--kb-color-on-primary, #fff);
+  font-weight: var(--kb-font-weight-semibold);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+.admin {
+  --admin-side: 232px;
+  --admin-top: 56px;
+  min-height: 100vh;
+}
+
+/* 왼쪽 메뉴 */
+.admin-side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1060;
+  display: flex;
+  flex-direction: column;
+  width: var(--admin-side);
+  border-right: 1px solid var(--kb-color-border);
+  background: var(--kb-color-bg);
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--admin-top);
+  padding: 0 18px;
+  border-bottom: 1px solid var(--kb-color-border);
+  color: var(--kb-color-text);
+  font-weight: var(--kb-font-weight-bold);
+  text-decoration: none;
+  flex: none;
+}
+.admin-brand:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: -2px;
+}
+.admin-logo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-primary);
+  color: #fff;
+  font-size: 14px;
+}
+.admin-brand-sub {
+  display: block;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-xs, 11px);
+  font-weight: var(--kb-font-weight-regular, 400);
+}
+
+.admin-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px 24px;
+}
+.admin-nav-group + .admin-nav-group {
+  margin-top: 14px;
+}
+.admin-nav-title {
+  margin: 0 0 4px;
+  padding: 0 10px;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-xs, 11px);
+  font-weight: var(--kb-font-weight-semibold);
+  letter-spacing: 0.02em;
+}
+.admin-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--kb-radius-md);
+  color: var(--kb-color-text-secondary);
+  font-weight: var(--kb-font-weight-medium);
+  text-decoration: none;
+}
+.admin-nav-link svg {
+  flex: none;
+}
+.admin-nav-link:hover {
+  background: var(--kb-color-bg-hover);
+  color: var(--kb-color-text);
+}
+.admin-nav-link:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: -2px;
+}
+.admin-nav-link.is-active {
+  background: var(--kb-color-primary-subtle);
+  color: var(--kb-color-primary);
+  font-weight: var(--kb-font-weight-semibold);
+}
+.admin-nav-badge {
+  margin-left: auto;
+}
+
+/* 본문 */
+.admin-body {
+  margin-left: var(--admin-side);
+  min-width: 0;
+}
+
+.admin-top {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  height: var(--admin-top);
+  padding: 0 24px;
+  border-bottom: 1px solid var(--kb-color-border);
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(8px);
+}
+.admin-menu-button {
+  display: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--kb-color-border);
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-text);
+  cursor: pointer;
+}
+.admin-top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.admin-env {
+  padding: 0 8px;
+  border-radius: var(--kb-radius-full);
+  background: var(--kb-status-warning-bg);
+  color: var(--kb-status-warning-text);
+  font-size: var(--kb-font-size-xs, 11px);
+  font-weight: var(--kb-font-weight-semibold);
+  line-height: 20px;
+}
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px 0 4px;
+  border: 0;
+  border-radius: var(--kb-radius-md);
+  background: none;
+  color: var(--kb-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.admin-user:hover {
+  background: var(--kb-color-bg-hover);
+}
+.admin-user:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: 2px;
+}
+.admin-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--kb-color-primary-subtle);
+  color: var(--kb-color-primary);
+  font-size: 12px;
+  font-weight: var(--kb-font-weight-bold);
+}
+.admin-user-name {
+  font-weight: var(--kb-font-weight-semibold);
+}
+.admin-user-role {
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+}
+
+.admin-main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px 28px 40px;
+}
+.admin-main:focus {
+  outline: none;
+}
+
+.admin-dim {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .admin-side {
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: var(--kb-shadow-lg);
+  }
+  .admin-side.is-open {
+    transform: none;
+  }
+  .admin-dim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    background: rgb(16 24 40 / 0.4);
+  }
+  .admin-body {
+    margin-left: 0;
+  }
+  .admin-menu-button {
+    display: grid;
+  }
+  .admin-user-role {
+    display: none;
+  }
+  .admin-main {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-side {
+    transition: none;
+  }
+}

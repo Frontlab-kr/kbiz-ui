@@ -300,7 +300,14 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
   const [errors, setErrors] = useState<Map<string, string>>(() => new Map());
   const [active, setActive] = useState<Active>({ row: 0, col: 0 });
   const [editing, setEditing] = useState<Editing | null>(null);
+  // 다시 조회해도 보던 행(같은 키)이 있으면 그 행에 머문다.
+  const prevActiveKey = useRef<string | null>(null);
+  const restoreKey = useRef<string | null>(null);
+  const renotify = useRef(false);
+  const skipNotify = useRef(false);
   if (source !== data) {
+    restoreKey.current = prevActiveKey.current;
+    renotify.current = true;
     setSource(data);
     setRowStore(store.createStore(data, getKey));
     setSelected(new Set());
@@ -426,13 +433,45 @@ function DataGridInner<T>(props: DataGridProps<T>, ref: Ref<DataGridRef<T>>) {
 
   const activeRow = active.row >= 0 ? rows[active.row]?.original : undefined;
   const activeKey = activeRow?.key ?? null;
+  prevActiveKey.current = activeKey;
   const lastActive = useRef<string | null | undefined>(undefined);
+  // 다시 조회한 뒤 보던 행을 찾아 그 페이지·행으로 옮긴다(알림 effect보다 먼저 돈다).
   useEffect(() => {
+    const key = restoreKey.current;
+    restoreKey.current = null;
+    if (key == null) return;
+    const idx = filteredRows.findIndex((r) => r.original.key === key);
+    if (idx < 0) return;
+    let row = idx;
+    if (pg && !serverPaging) {
+      const target = Math.floor(idx / pageSize) + 1;
+      if (target !== page) {
+        if (pg.current !== undefined) return;
+        setInnerPage(target);
+      }
+      row = idx - (target - 1) * pageSize;
+    }
+    if (row !== active.row) {
+      skipNotify.current = true;
+      setActive((a) => ({ row, col: a.col }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rowStore]);
+  useEffect(() => {
+    if (skipNotify.current) {
+      skipNotify.current = false;
+      return;
+    }
+    // 다시 조회하면 같은 행이어도 새 값으로 한 번 더 알린다.
+    if (renotify.current) {
+      renotify.current = false;
+      lastActive.current = undefined;
+    }
     if (lastActive.current === activeKey) return;
     lastActive.current = activeKey;
     onActiveRowChange?.(activeRow?.data ?? null, activeKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeKey]);
+  }, [activeKey, rowStore]);
 
   const changeSelection = (next: Set<string>) => {
     setSelected(next);

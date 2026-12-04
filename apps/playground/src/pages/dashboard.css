@@ -1,0 +1,209 @@
+/* 요약 지표 */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--kb-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash-stat {
+  padding: var(--kb-space-lg);
+  border: 1px solid var(--kb-color-border);
+  border-radius: var(--kb-radius-lg);
+  background: var(--kb-color-bg);
+  box-shadow: var(--kb-shadow-xs);
+}
+.dash-stat p {
+  margin: 0;
+}
+
+.dash-stat-label {
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+}
+
+.dash-stat-value {
+  margin-top: var(--kb-space-xs) !important;
+  font-size: var(--kb-font-size-2xl);
+  font-weight: var(--kb-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-stat-unit {
+  margin-left: 2px;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-md);
+  font-weight: var(--kb-font-weight-regular);
+}
+
+.dash-stat-delta {
+  margin-top: var(--kb-space-xs) !important;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+}
+.dash-up {
+  color: var(--kb-color-success);
+}
+.dash-down {
+  color: var(--kb-color-danger);
+}
+
+/* 카드 배치: 넓으면 3열, 중간 2열, 좁으면 1열 */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--kb-space-md);
+  align-items: start;
+}
+
+.dash-wide {
+  grid-column: span 2;
+}
+
+.dash-muted {
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+  white-space: nowrap;
+}
+
+/* 막대 차트 */
+.dash-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dash-chart-grid {
+  stroke: var(--kb-color-border-subtle);
+}
+.dash-chart-axis {
+  fill: var(--kb-color-text-secondary);
+  font-size: 11px;
+}
+.dash-chart-bar {
+  fill: var(--kb-color-primary);
+}
+.dash-chart-bar:hover {
+  fill: var(--kb-color-primary-hover);
+}
+
+.dash-chart-table {
+  margin-top: var(--kb-space-sm);
+  font-size: var(--kb-font-size-sm);
+}
+.dash-chart-table summary {
+  width: fit-content;
+  color: var(--kb-color-primary);
+  cursor: pointer;
+}
+.dash-chart-table .dash-table {
+  max-width: 320px;
+  margin-top: var(--kb-space-sm);
+}
+
+/* 링크 목록(처리 대기·공지) */
+.dash-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dash-list li + li {
+  border-top: 1px solid var(--kb-color-border-subtle);
+}
+
+.dash-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kb-space-sm);
+  padding: var(--kb-space-sm) 0;
+  color: var(--kb-color-text);
+  text-decoration: none;
+}
+.dash-link:hover {
+  color: var(--kb-color-primary);
+}
+.dash-link:hover .dash-ellipsis {
+  text-decoration: underline;
+}
+
+.dash-ellipsis {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-tag {
+  margin-right: var(--kb-space-xs);
+}
+
+/* 주문 상태 */
+.dash-status {
+  display: grid;
+  gap: var(--kb-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dash-status li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 2px;
+  font-size: var(--kb-font-size-sm);
+}
+.dash-status-count {
+  font-variant-numeric: tabular-nums;
+}
+.dash-status-bar {
+  grid-column: 1 / -1;
+}
+
+/* 간단 표 */
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--kb-font-size-sm);
+  table-layout: fixed;
+}
+.dash-table th,
+.dash-table td {
+  padding: var(--kb-space-xs) var(--kb-space-sm);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+  text-align: left;
+}
+.dash-table th {
+  background: var(--kb-color-bg-subtle);
+  color: var(--kb-color-text-secondary);
+  font-weight: var(--kb-font-weight-medium);
+}
+.dash-table .dash-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1200px) {
+  .dash-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dash-wide {
+    grid-column: auto;
+  }
+}
+
+.dash-table .dash-col-name {
+  width: 64px;
+}
+.dash-table .dash-col-sm {
+  width: 56px;
+}

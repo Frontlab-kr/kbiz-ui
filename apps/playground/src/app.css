@@ -10,9 +10,20 @@ body {
 .page {
   display: grid;
   gap: var(--kb-space-lg);
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: var(--kb-space-2xl) var(--kb-space-3xl) var(--kb-space-3xl);
+  min-width: 0;
+}
+
+.not-found {
+  padding: 80px 0;
+  text-align: center;
+}
+.not-found h1 {
+  margin: 0 0 8px;
+  font-size: var(--kb-font-size-2xl);
+}
+.not-found p {
+  margin: 0;
+  color: var(--kb-color-text-secondary);
 }
 
 .detail-form {

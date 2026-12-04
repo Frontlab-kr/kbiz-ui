@@ -66,7 +66,7 @@ export function Home({ theme, onThemeChange }: { theme: ThemeState; onThemeChang
             </Link>
             {/* 예제 화면은 배포할 때 같은 사이트의 /playground/에 함께 올린다. */}
             <a href={`${import.meta.env.BASE_URL}playground/`} className="cta">
-              예제 화면: 거래처 관리
+              예제 어드민 화면
             </a>
           </div>
         </section>

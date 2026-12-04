@@ -1,0 +1,65 @@
+/* 주문 관리 */
+.order-keyword {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--kb-space-xs);
+}
+
+.order-card {
+  box-shadow: var(--kb-shadow-xs);
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kb-space-xs);
+}
+
+.order-tabs {
+  padding: var(--kb-space-sm) var(--kb-space-md);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+  overflow-x: auto;
+}
+
+.order-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kb-color-primary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.order-detail {
+  display: grid;
+  gap: var(--kb-space-xl);
+}
+.order-detail h3 {
+  margin: 0 0 var(--kb-space-sm);
+  font-size: var(--kb-font-size-md);
+  font-weight: var(--kb-font-weight-semibold);
+}
+
+.order-items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--kb-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+.order-items th,
+.order-items td {
+  padding: var(--kb-space-xs) var(--kb-space-sm);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+  text-align: left;
+}
+.order-items th {
+  background: var(--kb-color-bg-subtle);
+  color: var(--kb-color-text-secondary);
+  font-weight: var(--kb-font-weight-medium);
+}
+.order-items .order-num {
+  text-align: right;
+}

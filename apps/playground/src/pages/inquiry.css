@@ -1,0 +1,58 @@
+/* 1:1 문의 관리 화면 전용. 클래스는 inq- 접두사. */
+
+.inq-status-bar {
+  display: flex;
+  align-items: center;
+}
+
+.inq-tags {
+  display: inline-flex;
+  gap: var(--kb-space-2xs);
+}
+
+.inq-detail {
+  display: grid;
+  gap: var(--kb-space-xl);
+  padding-top: var(--kb-space-sm);
+}
+.inq-heading {
+  margin: 0 0 var(--kb-space-sm);
+  font-size: var(--kb-font-size-md);
+  font-weight: var(--kb-font-weight-semibold);
+}
+.inq-content {
+  margin-top: var(--kb-space-sm);
+  padding: var(--kb-space-md);
+  border: 1px solid var(--kb-color-border-subtle);
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-bg-subtle);
+  font-size: var(--kb-font-size-sm);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.inq-content-answer {
+  margin-top: 0;
+  background: var(--kb-color-primary-subtle);
+}
+
+.inq-answer {
+  padding-top: var(--kb-space-lg);
+  border-top: 1px solid var(--kb-color-border-subtle);
+}
+.inq-answer-form {
+  display: grid;
+  gap: var(--kb-space-md);
+}
+.inq-answer-actions,
+.inq-answer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--kb-space-xs);
+}
+.inq-answer-meta {
+  justify-content: space-between;
+  margin-top: var(--kb-space-sm);
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+}

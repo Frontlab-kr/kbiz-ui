@@ -1,0 +1,4 @@
+/* 접속 이력 */
+.log-card {
+  box-shadow: var(--kb-shadow-xs);
+}

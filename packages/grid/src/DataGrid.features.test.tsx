@@ -302,3 +302,34 @@ describe('접근성', () => {
     await expectNoA11yViolations(container);
   });
 });
+
+describe('다시 조회할 때 보던 행 유지', () => {
+  it('data가 바뀌어도 같은 키의 행이 있으면 그 페이지·행에 머물고 새 값으로 다시 알린다', () => {
+    const onActive = vi.fn();
+    const data = make(45);
+    const { grid, rerender } = setup({ pagination: { defaultPageSize: 20 }, onActiveRowChange: onActive }, data);
+    // 2페이지 4번째 행(R024)을 누른다.
+    fireEvent.click(screen.getByRole('button', { name: '다음 페이지' }));
+    fireEvent.mouseDown(cell(grid(), 3, 2));
+    fireEvent.click(cell(grid(), 3, 2));
+    expect(onActive).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'R024' }), 'R024');
+
+    // 같은 행 값만 바뀐 새 배열로 다시 조회
+    const next = data.map((r) => (r.id === 'R024' ? { ...r, name: '바뀐 이름' } : { ...r }));
+    onActive.mockClear();
+    rerender(<DataGrid aria-label="목록" columns={columns} data={next} rowKey="id" rowNumber pagination={{ defaultPageSize: 20 }} onActiveRowChange={onActive} />);
+    expect(onActive).toHaveBeenCalledTimes(1);
+    expect(onActive).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'R024', name: '바뀐 이름' }), 'R024');
+    expect(bodyRows(grid())[0]).toHaveTextContent('R021');
+  });
+
+  it('보던 행이 없어지면 첫 페이지 첫 행으로 간다', () => {
+    const onActive = vi.fn();
+    const data = make(45);
+    const { grid, rerender } = setup({ pagination: { defaultPageSize: 20 }, onActiveRowChange: onActive }, data);
+    fireEvent.click(screen.getByRole('button', { name: '다음 페이지' }));
+    fireEvent.click(cell(grid(), 3, 2));
+    rerender(<DataGrid aria-label="목록" columns={columns} data={data.slice(0, 10)} rowKey="id" rowNumber pagination={{ defaultPageSize: 20 }} onActiveRowChange={onActive} />);
+    expect(onActive).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'R001' }), 'R001');
+  });
+});
