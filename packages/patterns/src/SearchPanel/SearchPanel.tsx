@@ -3,6 +3,8 @@ import {
   Children,
   isValidElement,
   useId,
+  useEffect,
+  useRef,
   useState,
   type CSSProperties,
   type FormEvent,
@@ -83,6 +85,23 @@ function SearchPanelRoot({
 }: SearchPanelProps) {
   const fieldsId = useId();
   const [inner, setInner] = useState(defaultCollapsed);
+  // 칸 수는 화면 너비가 아니라 패널 자신의 너비로 줄인다(좁은 카드·문서 미리보기 안에서도 입력이 겹치지 않게).
+  // 한 칸은 라벨 + 기간 입력이 들어갈 만큼(약 360px)은 되어야 한다.
+  const formRef = useRef<HTMLFormElement>(null);
+  const [fit, setFit] = useState(columns);
+  const [stacked, setStacked] = useState(false);
+  useEffect(() => {
+    const el = formRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      const w = el.clientWidth;
+      setStacked(w < 640);
+      setFit(Math.max(1, Math.floor((w - 200) / 360)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const cols = stacked ? 1 : Math.min(columns, fit);
   const collapsed = collapsible && (collapsedProp ?? inner);
 
   const toggle = () => {
@@ -101,8 +120,8 @@ function SearchPanelRoot({
   let hasMore = false;
   const items = Children.toArray(children).map((child, i) => {
     const isItem = isValidElement(child) && child.type === SearchPanelItem;
-    const span = Math.max(1, Math.min(columns, isItem ? ((child as ReactElement<SearchPanelItemProps>).props.span ?? 1) : 1));
-    const firstRow = used + span <= columns;
+    const span = Math.max(1, Math.min(cols, isItem ? ((child as ReactElement<SearchPanelItemProps>).props.span ?? 1) : 1));
+    const firstRow = used + span <= cols;
     used += span;
     if (!firstRow) hasMore = true;
     return (
@@ -119,10 +138,12 @@ function SearchPanelRoot({
 
   return (
     <form
+      ref={formRef}
+      data-stacked={stacked || undefined}
       role="search"
       aria-label={ariaLabel}
       className={[styles.root, className].filter(Boolean).join(' ')}
-      style={{ ...style, ['--kb-search-columns' as string]: columns }}
+      style={{ ...style, ['--kb-search-columns' as string]: cols }}
       onSubmit={onSubmit}
       noValidate
     >

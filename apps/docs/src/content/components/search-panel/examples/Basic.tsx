@@ -9,7 +9,7 @@ export default function Basic() {
   const [result, setResult] = useState('');
 
   return (
-    <div style={{ display: 'grid', gap: 8 }}>
+    <div style={{ display: 'grid', gap: 8, width: '100%' }}>
       <SearchPanel
         aria-label="거래처 조회조건"
         onSearch={() => setResult(JSON.stringify(form))}

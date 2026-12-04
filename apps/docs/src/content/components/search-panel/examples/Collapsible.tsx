@@ -5,7 +5,7 @@ import { useState } from 'react';
 export default function Collapsible() {
   const [count, setCount] = useState(0);
   return (
-    <div style={{ display: 'grid', gap: 8 }}>
+    <div style={{ display: 'grid', gap: 8, width: '100%' }}>
       <SearchPanel aria-label="주문 조회조건" columns={3} collapsible onSearch={() => setCount((n) => n + 1)} onReset={() => undefined}>
         <FormField label="주문번호" layout="horizontal" labelWidth={72}>
           <Input />

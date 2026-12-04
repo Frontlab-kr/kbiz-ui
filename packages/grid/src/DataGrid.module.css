@@ -15,6 +15,12 @@
   word-break: keep-all;
 }
 
+/* 여백 없는 카드(Card bodyPadding={false}) 안에서는 바깥 테두리를 빼고 카드 모서리를 따른다. */
+:global(.kb-Card-flush) > .root {
+  border-width: 1px 0 0;
+  border-radius: 0 0 var(--kb-radius-xl) var(--kb-radius-xl);
+}
+
 .scroll {
   flex: 1 1 auto;
   width: 100%;
@@ -40,7 +46,8 @@
   justify-content: center;
   padding: var(--kb-space-sm);
   border-top: 1px solid var(--kb-color-border-subtle);
-  border-radius: 0 0 var(--kb-radius-lg) var(--kb-radius-lg);
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
   background: var(--kb-color-bg);
 }
 

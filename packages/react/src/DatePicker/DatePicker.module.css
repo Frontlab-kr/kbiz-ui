@@ -45,8 +45,8 @@
 }
 
 .range {
-  flex: 0 1 260px;
-  min-width: 220px;
+  flex: 0 1 280px;
+  min-width: 256px;
 }
 
 .rangeInput {

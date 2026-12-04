@@ -10,6 +10,7 @@
   font-family: var(--kb-font-sans);
 }
 
+
 .fields {
   display: grid;
   flex: 1;
@@ -33,6 +34,15 @@
   gap: var(--kb-space-sm);
   align-items: center;
   align-self: flex-end;
+}
+
+/* 칸 수(--kb-search-columns)는 SearchPanel.tsx가 패널 너비를 재서 줄인다. 좁으면 버튼을 아래로 내린다. */
+.root[data-stacked] {
+  flex-direction: column;
+  align-items: stretch;
+}
+.root[data-stacked] .actions {
+  justify-content: flex-end;
 }
 
 @media (max-width: 960px) {

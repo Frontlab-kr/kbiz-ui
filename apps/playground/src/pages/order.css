@@ -16,8 +16,7 @@
 }
 
 .order-tabs {
-  padding: var(--kb-space-sm) var(--kb-space-md);
-  border-bottom: 1px solid var(--kb-color-border-subtle);
+  padding: 0 var(--kb-space-3xl) var(--kb-space-lg);
   overflow-x: auto;
 }
 
