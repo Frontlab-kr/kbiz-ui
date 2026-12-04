@@ -1,0 +1,1 @@
+.kb-MasterDetail-root{gap:var(--kb-space-lg);min-width:0;font-family:var(--kb-font-sans);grid-template-columns:minmax(0,1fr);display:grid}.kb-MasterDetail-fill{grid-template-rows:minmax(0, var(--kb-master-ratio,1fr)) minmax(0, var(--kb-detail-ratio,1fr))}
