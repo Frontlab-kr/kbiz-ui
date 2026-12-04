@@ -1,5 +1,7 @@
 # kbiz-ui (가칭)
 
+**문서:** https://frontlab-kr.github.io/kbiz-ui/
+
 국내 SI·대기업 사내 업무 시스템(ERP, 그룹웨어, 어드민)을 React로 만들 때 쓰는 **한국 업무 화면 특화 디자인 시스템**입니다.
 
 | 패키지 | 내용 | 상태 |
@@ -15,7 +17,7 @@
 corepack enable
 pnpm install
 pnpm build && pnpm test
-pnpm storybook
+pnpm docs   # 문서 사이트 http://localhost:5175
 ```
 
 라이선스: MIT (Pretendard 폰트는 SIL OFL 1.1)

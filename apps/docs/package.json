@@ -3,20 +3,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "storybook dev -p 6006",
-    "build": "storybook build -o storybook-static",
+    "dev": "vite --port 5175 --strictPort",
+    "build": "vite build --base=/kbiz-ui/",
+    "preview": "vite preview --base=/kbiz-ui/ --port 5176",
     "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@kbiz-ui/react": "workspace:^",
+    "@kbiz-ui/tokens": "workspace:^",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3"
   },
   "devDependencies": {
     "@joshwooding/vite-plugin-react-docgen-typescript": "^0.9.1",
-    "@kbiz-ui/react": "workspace:^",
-    "@kbiz-ui/tokens": "workspace:^",
-    "@storybook/addon-a11y": "^11.0.1",
-    "@storybook/addon-docs": "^11.0.1",
-    "@storybook/react-vite": "^11.0.1",
-    "react": ">=18",
-    "react-docgen-typescript": "^2.4.0",
-    "react-dom": ">=18",
-    "storybook": "^11.0.1"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1"
   }
 }

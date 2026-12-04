@@ -2,15 +2,28 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "storybook",
+      "name": "docs",
       "runtimeExecutable": "corepack",
-      "runtimeArgs": ["pnpm", "--filter", "docs", "dev"],
-      "port": 6006
+      "runtimeArgs": [
+        "pnpm",
+        "--filter",
+        "docs",
+        "dev"
+      ],
+      "port": 5175
     },
     {
       "name": "playground",
       "runtimeExecutable": "corepack",
-      "runtimeArgs": ["pnpm", "--filter", "playground", "dev", "--port", "5174", "--strictPort"],
+      "runtimeArgs": [
+        "pnpm",
+        "--filter",
+        "playground",
+        "dev",
+        "--port",
+        "5174",
+        "--strictPort"
+      ],
       "port": 5174
     }
   ]

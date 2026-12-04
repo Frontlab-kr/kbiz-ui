@@ -23,7 +23,7 @@
 - 그리드: TanStack Table(헤드리스) 위에 한국식 기능을 얹는다. 그리드를 처음부터 새로 만들지 않는다.
 - 엑셀 입출력: SheetJS Community Edition (라이선스 확인 후 사용)
 - 폰트: Pretendard (기본), 시스템 폰트 폴백
-- 문서·데모: Storybook
+- 문서·데모: 자체 문서 사이트 (`apps/docs`, Vite + React Router). PrimeReact 문서처럼 미리보기+코드, 사용법, 예제, 접근성, API 표 구성
 - 테스트: Vitest + Testing Library, 접근성 검사는 axe
 - 빌드: Vite 라이브러리 모드 또는 tsup (ESM + CJS + 타입 선언)
 
@@ -36,7 +36,7 @@ packages/
   grid/        # 업무용 그리드 (TanStack Table 래퍼)
   patterns/    # 조회조건 영역, 목록-상세 등 화면 패턴
 apps/
-  docs/        # Storybook
+  docs/        # 문서 사이트 (GitHub Pages)
   playground/  # 예제 업무 화면 (실제 SI 화면처럼)
 ```
 
@@ -103,10 +103,12 @@ apps/
 
 ## 작업 규칙
 
-- 컴포넌트마다 Storybook 스토리, 단위 테스트, 접근성 검사를 함께 만든다.
+- 컴포넌트마다 문서 페이지(예제·접근성·API), 단위 테스트, 접근성 검사를 함께 만든다.
+- 문서 예제는 `apps/docs/src/content/components/<이름>/examples/*.tsx`에 두고 `?raw`로 코드를 보여 준다(미리보기와 코드가 항상 같다). API 표는 타입·JSDoc에서 자동 생성되므로 props에 한국어 JSDoc을 단다.
+- 새 문서는 `apps/docs/src/content/registry.ts`에 등록한다(예정 항목은 `planned`).
 - 공개 API(props 이름)는 Ant Design과 비슷하게 맞춰 옮겨 오기 쉽게 하되, 한국 업무 관습이 다르면 그쪽을 따른다.
 - 외부 의존성은 꼭 필요한 것만 추가하고, 추가할 때 라이선스(MIT/Apache 등 상업 사용 가능 여부)를 확인한다.
-- 문서와 주석, Storybook 설명은 한국어로 쓴다.
+- 문서와 주석, 문서 사이트 설명은 한국어로 쓴다.
 - 범위가 커질 것 같으면 만들기 전에 먼저 물어본다.
 
 ## 확정·임시 결정 (2026-12-04)
@@ -117,12 +119,14 @@ apps/
 | 스타일 방식 | CSS 변수 토큰 + CSS Modules, 클래스 이름은 `kb-<컴포넌트>-<부분>`으로 고정(해시 없음) | 기본안 채택 |
 | 그리드 기반 | TanStack Table | 기본안 채택 |
 | 지원 브라우저 | 최신 Chrome·Edge·Safari·Firefox (Vite 기본 baseline-widely-available) | 기본안 채택 |
-| TypeScript | 6.x — 7은 Storybook이 컴포넌트 props 문서를 못 읽음 | 확정 |
-| 접근성 검사 | axe 전체 규칙, **색대비 포함**. jsdom은 색대비를 못 보므로 토큰 테스트(색 조합 4.5:1)와 Storybook a11y(`test: 'error'`)로 검사 | 확정 |
+| TypeScript | 6.x — 7은 react-docgen-typescript(문서 API 표 생성)가 못 읽음 | 확정 |
+| 문서 | Storybook 대신 자체 문서 사이트 (2026-12-04 변경) | 확정 |
+| 접근성 검사 | axe 전체 규칙, **색대비 포함**. jsdom은 색대비를 못 보므로 토큰 테스트(색 조합 4.5:1)와 문서 사이트를 실제 브라우저에서 axe로 검사 | 확정 |
 
 ## 개발 명령
 
 - pnpm은 corepack으로 쓴다: `corepack enable` 후 `pnpm …` (또는 `corepack pnpm …`)
 - `pnpm build` 패키지 빌드 · `pnpm test` 테스트 · `pnpm typecheck` 타입 검사
-- `pnpm storybook` 문서(6006) · `pnpm playground` 예제 화면
+- `pnpm docs` 문서 사이트(5175) · `pnpm playground` 예제 화면
+- 문서 배포: `pnpm build-docs` 후 `apps/docs/dist`를 `gh-pages` 브랜치에 올린다 → https://frontlab-kr.github.io/kbiz-ui/
 - 토큰은 `packages/tokens/src/tokens.ts`에서 고치고 빌드하면 `dist/tokens.css`가 생성된다

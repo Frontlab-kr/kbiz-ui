@@ -11,9 +11,9 @@
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
-    "storybook": "pnpm --filter @kbiz-ui/tokens build && pnpm --filter docs dev",
-    "build-storybook": "pnpm build && pnpm --filter docs build",
-    "playground": "pnpm --filter @kbiz-ui/tokens build && pnpm --filter playground dev"
+    "playground": "pnpm --filter @kbiz-ui/tokens build && pnpm --filter playground dev",
+    "docs": "pnpm --filter @kbiz-ui/tokens build && pnpm --filter docs dev",
+    "build-docs": "pnpm build && pnpm --filter docs build"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
