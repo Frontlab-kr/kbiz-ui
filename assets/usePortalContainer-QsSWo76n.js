@@ -1,0 +1,1 @@
+import{M as e,k as t}from"./index-BAQopseW.js";var n=e(t(),1),r=`[role="dialog"], [role="alertdialog"], dialog, main, [role="main"]`;function i(e){let[t,i]=(0,n.useState)(void 0);return[(0,n.useCallback)(t=>{i(t?.closest(r)??void 0),typeof e==`function`?e(t):e&&(e.current=t)},[e]),t]}export{i as t};
