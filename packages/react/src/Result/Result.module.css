@@ -1,0 +1,89 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--kb-space-4xl) var(--kb-space-3xl);
+  color: var(--kb-color-text);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  line-height: var(--kb-line-height-normal);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--kb-space-xl);
+}
+
+.icon svg {
+  display: block;
+}
+
+/* 상태별 원 색. 흰 표시와의 대비가 4.5:1 이상인 진한 색만 쓴다. */
+.ssuccess .icon {
+  color: var(--kb-color-success);
+}
+
+.serror .icon {
+  color: var(--kb-color-error);
+}
+
+.sinfo .icon {
+  color: var(--kb-color-primary);
+}
+
+.swarning .icon {
+  color: var(--kb-color-warning);
+}
+
+.s403 .icon,
+.s404 .icon,
+.s500 .icon {
+  color: var(--kb-color-text-placeholder);
+}
+
+.code {
+  font-size: 56px;
+  font-weight: var(--kb-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.title {
+  margin: 0;
+  color: var(--kb-color-text);
+  font-size: var(--kb-font-size-2xl);
+  font-weight: var(--kb-font-weight-bold);
+  line-height: var(--kb-line-height-tight);
+  letter-spacing: -0.02em;
+}
+
+.subTitle {
+  max-width: 480px;
+  margin-top: var(--kb-space-md);
+  color: var(--kb-color-text-secondary);
+}
+
+.content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  margin-top: var(--kb-space-3xl);
+  padding: var(--kb-space-xl) var(--kb-space-2xl);
+  border-radius: var(--kb-radius-lg);
+  background: var(--kb-color-bg-subtle);
+  color: var(--kb-color-text-secondary);
+  text-align: left;
+}
+
+.extra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--kb-space-md);
+  margin-top: var(--kb-space-3xl);
+}

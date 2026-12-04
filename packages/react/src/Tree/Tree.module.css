@@ -1,0 +1,148 @@
+.root {
+  --_indent: 20px;
+  --_switcher: 20px;
+
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--kb-color-text);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  line-height: var(--kb-line-height-tight);
+  word-break: keep-all;
+}
+
+.scroll {
+  overflow: auto;
+}
+
+.group {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  margin: 0;
+  outline: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--kb-space-xs);
+  box-sizing: border-box;
+  min-height: var(--kb-size-control-height);
+  padding-block: 2px;
+  padding-inline: calc(var(--_level, 0) * var(--_indent) + var(--kb-space-xs)) var(--kb-space-sm);
+  border-radius: var(--kb-radius-md);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--kb-duration-fast);
+}
+
+.row:hover {
+  background: var(--kb-color-bg-hover);
+}
+
+.item:focus-visible > .row {
+  outline: var(--kb-border-width-focus) solid var(--kb-color-focus);
+  outline-offset: -2px;
+}
+
+.selected,
+.selected:hover {
+  background: var(--kb-color-primary-subtle);
+  font-weight: var(--kb-font-weight-semibold);
+}
+
+.disabled {
+  color: var(--kb-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.disabled:hover {
+  background: transparent;
+}
+
+.switcher {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--_switcher);
+  height: var(--_switcher);
+  border-radius: var(--kb-radius-sm);
+  color: var(--kb-color-text-secondary);
+}
+
+.switcher svg {
+  transition: transform var(--kb-duration-fast);
+}
+
+.open svg {
+  transform: rotate(90deg);
+}
+
+.check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  /* 흰 배경 대비 3:1 이상 */
+  border: var(--kb-border-width-default) solid var(--kb-palette-gray500);
+  border-radius: var(--kb-radius-sm);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-on-primary);
+}
+
+.check svg {
+  width: 12px;
+  height: 12px;
+}
+
+.checkOn {
+  border-color: var(--kb-color-primary);
+  background: var(--kb-color-primary);
+}
+
+.disabled .check {
+  border-color: var(--kb-color-border);
+  background: var(--kb-color-bg-disabled);
+}
+
+.disabled .checkOn {
+  color: var(--kb-color-text-disabled);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--kb-color-text-secondary);
+}
+
+.title {
+  min-width: 0;
+}
+
+/* 단계 안내선: 부모 펼침 표시 가운데에서 아래로 */
+.showLine .group::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--_level, 0) * var(--_indent) + var(--kb-space-xs) + var(--_switcher) / 2);
+  border-inline-start: 1px solid var(--kb-color-border-subtle);
+  content: '';
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switcher svg,
+  .row {
+    transition: none;
+  }
+}

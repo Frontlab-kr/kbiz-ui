@@ -5,8 +5,14 @@ import { Section, SubSection } from '../../../doc/DocPage';
 import { PropsTable } from '../../../doc/PropsTable';
 import Attached from './examples/Attached';
 import attachedSrc from './examples/Attached.tsx?raw';
+import Overflow from './examples/Overflow';
+import overflowSrc from './examples/Overflow.tsx?raw';
+import SideMenu from './examples/SideMenu';
+import sideMenuSrc from './examples/SideMenu.tsx?raw';
 import Standalone from './examples/Standalone';
 import standaloneSrc from './examples/Standalone.tsx?raw';
+import StatusDot from './examples/StatusDot';
+import statusDotSrc from './examples/StatusDot.tsx?raw';
 
 export default function BadgeDoc() {
   return (
@@ -38,6 +44,32 @@ export default function BadgeDoc() {
             <Standalone />
           </Demo>
         </SubSection>
+        <SubSection id="side-menu" title="메뉴 옆 미처리 건수">
+          <p>
+            링크 안에 배지를 두면 <code>label</code>이 링크 이름에 함께 읽힙니다(예: "결재 대기 미처리 5건"). 0건이면 배지가 사라지므로 메뉴 이름만
+            읽힙니다.
+          </p>
+          <Demo code={sideMenuSrc} label="메뉴 건수 예제 코드" align="start">
+            <SideMenu />
+          </Demo>
+        </SubSection>
+        <SubSection id="overflow" title="최대치 줄이기·0 보이기">
+          <p>
+            보이는 숫자는 <code>overflowCount</code>(기본 99)를 넘으면 <code>99+</code>로 줄지만, <code>label</code>에는 실제 건수를 넣어 화면 낭독기
+            사용자도 정확한 수를 듣게 합니다. 건수가 큰 화면은 기준을 <code>999</code>처럼 올립니다.
+          </p>
+          <Demo code={overflowSrc} label="최대치 예제 코드" align="start">
+            <Overflow />
+          </Demo>
+        </SubSection>
+        <SubSection id="status-dot" title="상태 점과 글자">
+          <p>
+            <code>dot</code>을 단독으로 두면 상태 점이 됩니다. 점은 읽히지 않고 색만으로는 뜻을 알 수 없으므로, 상태 글자를 반드시 옆에 씁니다.
+          </p>
+          <Demo code={statusDotSrc} label="상태 점 예제 코드" align="start">
+            <StatusDot />
+          </Demo>
+        </SubSection>
       </Section>
 
       <Section id="accessibility" title="접근성">
@@ -49,6 +81,10 @@ export default function BadgeDoc() {
           <li>
             버튼에 붙일 때는 버튼 이름에 개수를 넣는 편이 낫습니다. 숨긴 글자는 버튼 바깥에 있어 버튼 이름에 포함되지 않기 때문입니다.
           </li>
+          <li>
+            <code>99+</code>처럼 줄여 보일 때도 <code>label</code>에는 실제 건수를 넣습니다. 0건이라 배지가 사라지면 숨긴 글자도 함께 사라집니다.
+          </li>
+          <li>색(빨강·파랑·회색)만으로 뜻을 전하지 않습니다. 점 배지는 상태 글자와 함께 씁니다.</li>
           <li>배지는 빨강 바탕에 흰 글자(4.5:1 이상)이며, 숫자는 고정폭 숫자로 표시합니다.</li>
         </ul>
       </Section>

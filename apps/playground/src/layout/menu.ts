@@ -44,6 +44,14 @@ export const menu: MenuGroup[] = [
       { label: '접속 이력', path: '/access-logs', icon: 'history' },
     ],
   },
+  {
+    label: '오류 화면',
+    items: [
+      { label: '권한 없음 (403)', path: '/error/403', icon: 'lock' },
+      { label: '페이지 없음 (404)', path: '/error/404', icon: 'search' },
+      { label: '서버 오류 (500)', path: '/error/500', icon: 'error' },
+    ],
+  },
 ];
 
 export function isActive(item: MenuItem, path: string) {

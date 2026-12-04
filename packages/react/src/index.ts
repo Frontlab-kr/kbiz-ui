@@ -36,5 +36,13 @@ export * from './Space';
 export * from './MonthPicker';
 export * from './TimePicker';
 export * from './Upload';
+export * from './Timeline';
+export * from './Statistic';
+export * from './Avatar';
+export * from './Result';
+export * from './Tree';
+export * from './Transfer';
+export * from './Calendar';
+export * from './Slider';
 // @register
 export { cx } from './utils/cx';

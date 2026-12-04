@@ -4,13 +4,16 @@ import {
   Campaign,
   Dashboard,
   DataTable,
+  Error as ErrorIcon,
   Forum,
   Group,
   History,
+  Lock,
   Inventory2,
   Logout,
   Menu,
   Payments,
+  SearchOff,
   ShoppingCart,
 } from '@kbiz-ui/icons';
 
@@ -29,4 +32,7 @@ export const icons = {
   settlement: <Payments size={18} />,
   logout: <Logout size={18} />,
   menu: <Menu size={20} />,
+  lock: <Lock size={18} />,
+  search: <SearchOff size={18} />,
+  error: <ErrorIcon size={18} />,
 };

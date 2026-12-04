@@ -85,6 +85,14 @@ export const docs: DocEntry[] = [
   ready('month-picker', 'MonthPicker', '날짜·시간', '연월 선택 (YYYY.MM) — 정산월·기준월', () => import('./components/month-picker/MonthPickerDoc'), '월 연월 정산월 month'),
   ready('time-picker', 'TimePicker', '날짜·시간', '시각 입력 (HH:mm) — 숫자 입력·↑↓·목록', () => import('./components/time-picker/TimePickerDoc'), '시간 시각 time'),
   ready('upload', 'Upload', '버튼·입력', '파일 첨부 (형식·크기·개수 검사, 끌어다 놓기)', () => import('./components/upload/UploadDoc'), '첨부 파일 업로드 file'),
+  ready('timeline', 'Timeline', '데이터 표시', '처리 이력·결재 진행·배송 추적을 시간 순서로 보여 주는 타임라인', () => import('./components/timeline/TimelineDoc'), '타임라인 이력 히스토리 history 결재 배송 추적 로그'),
+  ready('statistic', 'Statistic', '데이터 표시', '대시보드 KPI 숫자와 증감 표시', () => import('./components/statistic/StatisticDoc'), '통계 수치 KPI 지표 대시보드 숫자 증감'),
+  ready('avatar', 'Avatar', '데이터 표시', '담당자·작성자·결재자를 사진이나 이름 글자로 표시', () => import('./components/avatar/AvatarDoc'), '아바타 프로필 사진 담당자 사용자 avatar'),
+  ready('result', 'Result', '피드백', '처리 결과·오류 화면 (완료·실패·403·404·500)', () => import('./components/result/ResultDoc'), '결과 완료 실패 오류 403 404 500 result'),
+  ready('tree', 'Tree', '데이터 표시', '계층 목록 — 메뉴 권한·부서 조직도·코드 분류', () => import('./components/tree/TreeDoc'), '트리 계층 조직도 부서 메뉴 권한 tree'),
+  ready('transfer', 'Transfer', '선택', '두 목록 사이로 옮겨 고르기 — 권한 부여·그룹 배정', () => import('./components/transfer/TransferDoc'), '이동 목록 권한 배정 셔틀 transfer'),
+  ready('calendar', 'Calendar', '날짜·시간', '월간 일정표 — 일정·휴가·배송 예정을 한 달 판에 표시', () => import('./components/calendar/CalendarDoc'), '캘린더 일정 달력 월간 스케줄 schedule'),
+  ready('slider', 'Slider', '버튼·입력', '끌어서 숫자·범위 고르기 (가격 범위·비율)', () => import('./components/slider/SliderDoc'), '슬라이더 범위 range 가격'),
   // @register — 새 컴포넌트 문서는 이 줄 위에 추가된다(scripts/kb-register).
 
   ready('data-grid', 'DataGrid', '그리드', '다단 헤더·고정 컬럼·행 상태(I/U/D)·합계·가상 스크롤·엑셀', () => import('./components/data-grid/DataGridDoc'), '그리드 테이블 table'),

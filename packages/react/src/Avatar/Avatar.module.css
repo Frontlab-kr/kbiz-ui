@@ -1,0 +1,116 @@
+.root {
+  --_size: 32px;
+  --_font: 13px;
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text-secondary);
+  font-family: var(--kb-font-sans);
+  font-size: var(--_font);
+  font-weight: var(--kb-font-weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.small {
+  --_size: 24px;
+  --_font: 11px;
+}
+
+.default {
+  --_size: 32px;
+  --_font: 13px;
+}
+
+.large {
+  --_size: 40px;
+  --_font: 16px;
+}
+
+.square {
+  border-radius: var(--kb-radius-md);
+}
+
+.small.square {
+  border-radius: var(--kb-radius-sm);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text {
+  letter-spacing: -0.02em;
+}
+
+.icon {
+  display: inline-flex;
+  width: 62%;
+  height: 62%;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 글자·배경 조합은 토큰 테스트(4.5:1)를 통과한 상태 색 쌍을 쓴다. */
+.gray {
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text-secondary);
+}
+
+.blue {
+  background: var(--kb-status-update-bg);
+  color: var(--kb-status-update-text);
+}
+
+.green {
+  background: var(--kb-status-new-bg);
+  color: var(--kb-status-new-text);
+}
+
+.orange {
+  background: var(--kb-status-warning-bg);
+  color: var(--kb-status-warning-text);
+}
+
+.red {
+  background: var(--kb-status-error-bg);
+  color: var(--kb-status-error-text);
+}
+
+/* 묶음: 겹쳐 놓고 흰 테두리로 사람마다 구분한다. */
+.group {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.group > .root {
+  box-shadow: 0 0 0 2px var(--kb-color-bg);
+}
+
+.group > .root + .root {
+  margin-left: calc(var(--_size) * -0.25);
+}
+
+.more {
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}

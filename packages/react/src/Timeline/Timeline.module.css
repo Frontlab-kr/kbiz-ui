@@ -1,0 +1,142 @@
+.root {
+  --_axis: 20px;
+  --_label-width: var(--kb-timeline-label-width, 132px);
+
+  margin: 0;
+  padding: 0;
+  color: var(--kb-color-text);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  line-height: 20px;
+  list-style: none;
+  word-break: keep-all;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: var(--_axis) minmax(0, 1fr);
+  grid-template-areas: 'axis content';
+  column-gap: var(--kb-space-lg);
+}
+
+.hasLabel .item {
+  grid-template-columns: var(--_label-width) var(--_axis) minmax(0, 1fr);
+  grid-template-areas: 'label axis content';
+}
+
+.label {
+  grid-area: label;
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.axis {
+  position: relative;
+  display: flex;
+  grid-area: axis;
+  justify-content: center;
+  color: var(--_dot);
+}
+
+/* 다음 항목으로 이어지는 선. 마지막 항목에는 없다. */
+.item:not(:last-child) .axis::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--kb-color-bg-muted);
+}
+
+.dashed .axis::after {
+  background: repeating-linear-gradient(to bottom, var(--kb-color-border) 0 4px, transparent 4px 8px);
+}
+
+.dot {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: var(--kb-radius-full);
+  background: var(--_dot);
+}
+
+.customDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  line-height: 0;
+}
+
+.content {
+  grid-area: content;
+  min-width: 0;
+  padding-bottom: var(--kb-space-2xl);
+}
+
+.item:last-child .content {
+  padding-bottom: 0;
+}
+
+.primary {
+  --_dot: var(--kb-color-primary);
+}
+
+.success {
+  --_dot: var(--kb-color-success);
+}
+
+.warning {
+  --_dot: var(--kb-color-warning);
+}
+
+.danger {
+  --_dot: var(--kb-color-danger);
+}
+
+.gray {
+  --_dot: var(--kb-color-text-placeholder);
+}
+
+.pending .dot {
+  border: 2px solid var(--_dot);
+  background: var(--kb-color-bg);
+}
+
+.pending .content {
+  color: var(--kb-color-text-secondary);
+}
+
+/* 번갈아 배치: 홀수 번째는 왼쪽 날짜 + 오른쪽 내용, 짝수 번째는 반대. */
+.alternate .item {
+  grid-template-columns: minmax(0, 1fr) var(--_axis) minmax(0, 1fr);
+}
+
+.alternate .item:nth-child(even) {
+  grid-template-areas: 'content axis label';
+}
+
+.alternate .item:nth-child(even) .content {
+  text-align: right;
+}
+
+.alternate .item:nth-child(even) .label {
+  text-align: left;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -6,6 +6,7 @@ import { AdminPage } from './pages/AdminPage';
 import { CodePage } from './pages/CodePage';
 import { CustomerPage } from './pages/CustomerPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { ErrorPage } from './pages/ErrorPage';
 import { InquiryPage } from './pages/InquiryPage';
 import { LoginPage } from './pages/LoginPage';
 import { MemberPage } from './pages/MemberPage';
@@ -46,6 +47,7 @@ const routes: Route[] = [
   { path: '/admins', title: '관리자·권한 관리', page: AdminPage },
   { path: '/access-logs', title: '접속 이력', page: AccessLogPage },
   { path: '/me', title: '내 정보', page: MyPage },
+  { path: '/error/:code', title: '오류', page: ErrorPage },
   { path: '/me/password', title: '비밀번호 변경', page: MyPage },
 ];
 
@@ -55,17 +57,6 @@ function resolve(path: string) {
     if (params) return { route, params };
   }
   return null;
-}
-
-function NotFound() {
-  return (
-    <div className="not-found">
-      <h1>화면을 찾을 수 없습니다</h1>
-      <p>
-        주소를 확인하거나 <a href="#/">대시보드</a>로 이동하세요.
-      </p>
-    </div>
-  );
 }
 
 export function App() {
@@ -88,7 +79,7 @@ export function App() {
   const Current = found?.route.page;
   return (
     <ToastProvider>
-      <AdminLayout path={path}>{Current ? <Current key={path} params={found!.params} /> : <NotFound />}</AdminLayout>
+      <AdminLayout path={path}>{Current ? <Current key={path} params={found!.params} /> : <ErrorPage params={{ code: '404' }} />}</AdminLayout>
     </ToastProvider>
   );
 }

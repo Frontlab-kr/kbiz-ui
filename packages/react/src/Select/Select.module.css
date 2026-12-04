@@ -32,8 +32,9 @@
   padding-inline: var(--kb-space-sm);
 }
 
-.clearable .trigger {
-  padding-right: calc(var(--kb-size-control-padding-x) + 22px);
+/* 화살표는 오른쪽 끝에 두고, 지우기 버튼 자리는 글자 쪽에서 비운다 */
+.clearable .value {
+  margin-right: 24px;
 }
 
 .value {
