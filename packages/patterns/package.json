@@ -1,0 +1,11 @@
+{
+  "name": "@kbiz-ui/patterns",
+  "version": "0.0.0",
+  "private": true,
+  "description": "업무 화면 패턴 (SearchPanel, ListDetail, MasterDetail, PageHeader) — 준비 중",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

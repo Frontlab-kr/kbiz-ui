@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="소개" />
+
+# kbiz-ui (가칭)
+
+국내 SI·대기업 사내 업무 시스템(ERP, 그룹웨어, 어드민)을 React로 만들 때 쓰는 디자인 시스템입니다.
+
+## 설치
+
+```ts
+import '@kbiz-ui/tokens/fonts.css';   // Pretendard, 패키지에 포함 (망분리 환경 대응)
+import '@kbiz-ui/tokens/tokens.css';
+import '@kbiz-ui/react/styles.css';
+```
+
+## 원칙
+
+- **고밀도**: 입력·버튼 높이 기본 32px, `data-density="compact"`에서 28px
+- **키보드 우선**: Tab 순서, Enter로 조회, 그리드 셀 키보드 이동
+- **한글 타이포**: `word-break: keep-all`, 숫자는 tabular-nums, 금액은 우측 정렬
+- **접근성**: KWCAG 기준. 모든 스토리는 axe 검사(색대비 포함)를 통과해야 합니다.
+- **외부 요청 없음**: 폰트·아이콘을 패키지에 포함하고 런타임에 CDN을 쓰지 않습니다.
+
+상단 툴바의 **밀도** 메뉴로 기본/촘촘하게를 바꿔 볼 수 있습니다.

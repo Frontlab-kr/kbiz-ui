@@ -1,0 +1,149 @@
+.root {
+  --_bg: var(--kb-color-bg);
+  --_bg-hover: var(--kb-color-bg-hover);
+  --_bg-active: var(--kb-color-bg-muted);
+  --_fg: var(--kb-color-text);
+  --_border: var(--kb-color-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kb-space-xs);
+  box-sizing: border-box;
+  height: var(--kb-size-control-height);
+  min-width: var(--kb-size-control-height);
+  padding: 0 var(--kb-size-control-padding-x);
+  border: var(--kb-border-width-default) solid var(--_border);
+  border-radius: var(--kb-radius-md);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  font-weight: var(--kb-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  word-break: keep-all;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--kb-duration-fast),
+    border-color var(--kb-duration-fast);
+}
+
+.root:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--_bg-hover);
+}
+
+.root:active:not(:disabled, [aria-disabled='true']) {
+  background: var(--_bg-active);
+}
+
+.root:focus-visible {
+  outline: var(--kb-border-width-focus) solid var(--kb-color-focus);
+  outline-offset: 1px;
+}
+
+/* 처리 중(aria-busy)은 누를 수 없지만 원래 색을 유지한다. */
+.root[aria-busy='true'] {
+  cursor: progress;
+}
+
+.root:disabled,
+.root[aria-disabled='true']:not([aria-busy='true']) {
+  --_bg: var(--kb-color-bg-disabled);
+  --_bg-hover: var(--kb-color-bg-disabled);
+  --_fg: var(--kb-color-text-disabled);
+  --_border: var(--kb-color-border-subtle);
+  cursor: not-allowed;
+}
+
+/* 종류 */
+.primary {
+  --_bg: var(--kb-color-primary);
+  --_bg-hover: var(--kb-color-primary-hover);
+  --_bg-active: var(--kb-color-primary-active);
+  --_fg: var(--kb-color-on-primary);
+  --_border: var(--kb-color-primary);
+}
+
+.text,
+.link {
+  --_bg: transparent;
+  --_border: transparent;
+}
+
+.link {
+  --_fg: var(--kb-color-text-link);
+  --_bg-hover: transparent;
+  --_bg-active: transparent;
+  padding-inline: var(--kb-space-2xs);
+}
+
+.link:hover:not(:disabled, [aria-disabled='true']) {
+  text-decoration: underline;
+}
+
+/* 위험 */
+.danger {
+  --_fg: var(--kb-color-danger);
+  --_border: var(--kb-color-danger);
+  --_bg-hover: var(--kb-color-danger-subtle);
+}
+
+.danger.primary {
+  --_bg: var(--kb-color-danger);
+  --_bg-hover: var(--kb-color-danger-hover);
+  --_bg-active: var(--kb-color-danger-active);
+  --_fg: var(--kb-color-on-danger);
+}
+
+.danger.text,
+.danger.link {
+  --_border: transparent;
+}
+
+/* 크기 */
+.small {
+  height: var(--kb-size-control-height-sm);
+  min-width: var(--kb-size-control-height-sm);
+  padding-inline: var(--kb-space-md);
+  font-size: var(--kb-font-size-sm);
+}
+
+.large {
+  height: var(--kb-size-control-height-lg);
+  min-width: var(--kb-size-control-height-lg);
+  font-size: var(--kb-font-size-lg);
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.iconOnly {
+  padding: 0;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "storybook",
+      "runtimeExecutable": "corepack",
+      "runtimeArgs": ["pnpm", "--filter", "docs", "dev"],
+      "port": 6006
+    },
+    {
+      "name": "playground",
+      "runtimeExecutable": "corepack",
+      "runtimeArgs": ["pnpm", "--filter", "playground", "dev", "--port", "5174", "--strictPort"],
+      "port": 5174
+    }
+  ]
+}

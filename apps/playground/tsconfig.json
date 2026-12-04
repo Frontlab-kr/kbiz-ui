@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "types": ["vite/client"], "paths": { "@kbiz-ui/react": ["../../packages/react/src/index.ts"] } },
+  "include": ["src", "../../packages/react/src/css-modules.d.ts"]
+}
