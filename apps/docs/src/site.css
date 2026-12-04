@@ -584,6 +584,11 @@ kbd {
   justify-content: center;
 }
 
+.demo-preview > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .demo-toolbar {
   display: flex;
   align-items: center;

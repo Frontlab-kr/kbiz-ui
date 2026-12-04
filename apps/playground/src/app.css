@@ -3,11 +3,32 @@ body {
   font-family: var(--kb-font-sans);
   font-size: var(--kb-font-size-md);
   color: var(--kb-color-text);
-  background: var(--kb-color-bg);
+  background: var(--kb-color-bg-subtle);
   word-break: keep-all;
 }
-.page { padding: var(--kb-space-xl); }
-.page-header { display: flex; align-items: center; justify-content: space-between; gap: var(--kb-space-md); }
-.page-header h1 { margin: 0; font-size: var(--kb-font-size-2xl); font-weight: var(--kb-font-weight-bold); }
-.actions { display: flex; gap: var(--kb-space-xs); }
-.todo { color: var(--kb-color-text-secondary); }
+
+.page {
+  display: grid;
+  gap: var(--kb-space-md);
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--kb-space-lg) var(--kb-space-xl);
+}
+
+.detail-form {
+  display: grid;
+  gap: var(--kb-space-sm);
+  padding-top: var(--kb-space-sm);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--kb-space-xl) 0;
+  color: var(--kb-color-text-secondary);
+  text-align: center;
+}
+
+.dirty {
+  color: var(--kb-status-warning-text);
+  font-size: var(--kb-font-size-sm);
+}

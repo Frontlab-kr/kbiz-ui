@@ -1,0 +1,95 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kb-space-xs);
+  min-height: var(--kb-size-control-height-sm);
+  color: var(--kb-color-text);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  line-height: var(--kb-line-height-tight);
+  word-break: keep-all;
+  cursor: pointer;
+  user-select: none;
+}
+
+.box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  /* 흰 배경 대비 3:1 이상 */
+  border: var(--kb-border-width-default) solid var(--kb-palette-gray500);
+  border-radius: var(--kb-radius-sm);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-on-primary);
+  cursor: inherit;
+  transition:
+    background-color var(--kb-duration-fast),
+    border-color var(--kb-duration-fast);
+}
+
+.root:hover .box:not(:disabled) {
+  border-color: var(--kb-color-primary);
+}
+
+.box:focus-visible {
+  outline: var(--kb-border-width-focus) solid var(--kb-color-focus);
+  outline-offset: 2px;
+}
+
+.box[data-state='checked'],
+.box[data-state='indeterminate'] {
+  border-color: var(--kb-color-primary);
+  background: var(--kb-color-primary);
+}
+
+.box[aria-invalid='true'] {
+  border-color: var(--kb-color-error);
+}
+
+.indicator {
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
+}
+
+.indicator svg {
+  width: 100%;
+  height: 100%;
+}
+
+.disabled {
+  color: var(--kb-color-text-secondary);
+  cursor: not-allowed;
+}
+
+.disabled .box {
+  border-color: var(--kb-color-border);
+  background: var(--kb-color-bg-disabled);
+}
+
+.disabled .box[data-state='checked'],
+.disabled .box[data-state='indeterminate'] {
+  border-color: var(--kb-color-border);
+  background: var(--kb-color-border);
+  color: var(--kb-palette-gray600);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--kb-space-lg);
+  row-gap: var(--kb-space-xs);
+  min-height: var(--kb-size-control-height);
+}
+
+.vertical {
+  flex-direction: column;
+  align-items: flex-start;
+}

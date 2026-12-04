@@ -11,7 +11,9 @@
     "@kbiz-ui/react": "workspace:^",
     "@kbiz-ui/tokens": "workspace:^",
     "react": ">=18",
-    "react-dom": ">=18"
+    "react-dom": ">=18",
+    "@kbiz-ui/grid": "workspace:^",
+    "@kbiz-ui/patterns": "workspace:^"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",

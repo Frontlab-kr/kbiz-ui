@@ -21,7 +21,7 @@
 - 접근성 기반: Radix UI primitives (headless)
 - 스타일: CSS 변수 기반 디자인 토큰 + CSS Modules. 사용하는 쪽에 Tailwind 같은 의존성을 강요하지 않는다.
 - 그리드: TanStack Table(헤드리스) 위에 한국식 기능을 얹는다. 그리드를 처음부터 새로 만들지 않는다.
-- 엑셀 입출력: SheetJS Community Edition (라이선스 확인 후 사용)
+- 엑셀 입출력: 자체 구현 (브라우저 내장 CompressionStream으로 xlsx 읽기·쓰기, 외부 의존성 없음)
 - 폰트: Pretendard (기본), 시스템 폰트 폴백
 - 문서·데모: 자체 문서 사이트 (`apps/docs`, Vite + React Router). PrimeReact 문서처럼 미리보기+코드, 사용법, 예제, 접근성, API 표 구성
 - 테스트: Vitest + Testing Library, 접근성 검사는 axe
@@ -116,6 +116,9 @@ apps/
 | 지원 브라우저 | 최신 Chrome·Edge·Safari·Firefox (Vite 기본 baseline-widely-available) | 기본안 채택 |
 | TypeScript | 6.x — 7은 react-docgen-typescript(문서 API 표 생성)가 못 읽음 | 확정 |
 | 문서 | Storybook 대신 자체 문서 사이트 (2026-12-04 변경) | 확정 |
+| 엑셀 입출력 | SheetJS 대신 자체 xlsx 읽기·쓰기(`packages/grid/src/excel`). npm의 SheetJS는 옛 버전(알려진 취약점)이고 최신판은 npm 밖에서 배포돼 망분리·공급망 관리가 어렵다 | 기본안 변경 |
+| 컴포넌트 기반 | `radix-ui` 통합 패키지(MIT). Combobox는 WAI-ARIA 패턴 직접 구현 | 채택 |
+| 의존성 설치 | pnpm 최소 공개 기간 정책을 지킨다(예외 목록을 추가하지 않는다) | 확정 |
 | 접근성 검사 | axe 전체 규칙, **색대비 포함**. jsdom은 색대비를 못 보므로 토큰 테스트(색 조합 4.5:1)와 문서 사이트를 실제 브라우저에서 axe로 검사 | 확정 |
 
 ## 개발 명령

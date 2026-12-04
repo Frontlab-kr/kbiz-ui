@@ -1,0 +1,329 @@
+.root {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 120px;
+  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-radius: var(--kb-radius-sm);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-text);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  word-break: keep-all;
+}
+
+.scroll {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  border-radius: inherit;
+}
+
+.table {
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+/* 헤더 */
+.th {
+  position: sticky;
+  z-index: 2;
+  box-sizing: border-box;
+  height: var(--kb-size-grid-header-height);
+  padding: 0;
+  border-right: 1px solid var(--kb-color-border);
+  border-bottom: 1px solid var(--kb-color-border);
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text);
+  font-weight: var(--kb-font-weight-semibold);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.th.pinned {
+  z-index: 3;
+}
+
+.thInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  min-height: inherit;
+  padding: 0 var(--kb-space-sm);
+  overflow: hidden;
+}
+
+.thText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable:hover {
+  background: var(--kb-color-bg-hover);
+}
+
+.sortIcon {
+  flex: none;
+  fill: var(--kb-color-text-secondary);
+}
+
+.sortActive {
+  fill: var(--kb-color-primary);
+}
+
+.required {
+  margin-left: 2px;
+  color: var(--kb-color-error);
+}
+
+.resizer {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  z-index: 1;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.resizer:hover,
+.resizing {
+  background: var(--kb-color-primary);
+}
+
+/* 본문 */
+.td {
+  box-sizing: border-box;
+  height: var(--kb-size-grid-row-height);
+  padding: 0 var(--kb-space-sm);
+  overflow: hidden;
+  border-right: 1px solid var(--kb-color-border-subtle);
+  border-bottom: 1px solid var(--kb-color-border-subtle);
+  background: var(--kb-color-bg);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  outline: none;
+}
+
+.td.pinned {
+  position: sticky;
+  z-index: 1;
+}
+
+.striped .td {
+  background: var(--kb-color-bg-subtle);
+}
+
+.tr:hover .td {
+  background: var(--kb-color-bg-hover);
+}
+
+.selected .td {
+  background: var(--kb-color-bg-muted);
+}
+
+.activeRow .td {
+  background: var(--kb-color-primary-subtle);
+}
+
+.cellText {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.align-left {
+  text-align: left;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.align-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.special {
+  color: var(--kb-color-text-secondary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 현재 칸: 그리드에 포커스가 있을 때 2px 안쪽 테두리 */
+.table:focus-within .activeCell {
+  box-shadow: inset 0 0 0 2px var(--kb-color-focus);
+}
+
+.td:focus-visible,
+.th:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--kb-color-focus);
+}
+
+.editing {
+  padding: 0;
+  box-shadow: inset 0 0 0 2px var(--kb-color-focus);
+}
+
+.invalid {
+  box-shadow: inset 0 0 0 2px var(--kb-color-error);
+}
+
+.table:focus-within .invalid.activeCell {
+  box-shadow:
+    inset 0 0 0 2px var(--kb-color-error),
+    inset 0 0 0 3px var(--kb-color-bg);
+}
+
+.deleted .td:not(.special) {
+  color: var(--kb-color-text-secondary);
+  text-decoration: line-through;
+}
+
+/* 고정 열 경계선 */
+.pinEdgeStart {
+  border-right: 1px solid var(--kb-color-border-strong);
+}
+
+.pinEdgeEnd {
+  border-left: 1px solid var(--kb-color-border-strong);
+}
+
+/* 행 상태 */
+.statusI,
+.statusU,
+.statusD {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: var(--kb-radius-sm);
+  font-size: var(--kb-font-size-xs);
+  font-weight: var(--kb-font-weight-semibold);
+  line-height: 18px;
+  text-decoration: none;
+}
+
+.statusI {
+  background: var(--kb-status-new-bg);
+  color: var(--kb-status-new-text);
+}
+
+.statusU {
+  background: var(--kb-status-update-bg);
+  color: var(--kb-status-update-text);
+}
+
+.statusD {
+  background: var(--kb-status-delete-bg);
+  color: var(--kb-status-delete-text);
+}
+
+.check {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--kb-color-primary);
+  cursor: pointer;
+}
+
+/* 편집기 */
+.editor {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: var(--kb-size-grid-row-height);
+  padding: 0 var(--kb-space-sm);
+  border: 0;
+  outline: 0;
+  background: var(--kb-color-bg);
+  color: var(--kb-color-text);
+  font: inherit;
+  text-align: inherit;
+}
+
+.td .numberEditor {
+  height: var(--kb-size-grid-row-height);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--kb-color-bg);
+}
+
+/* 합계 */
+.footTd {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  border-top: 1px solid var(--kb-color-border);
+  background: var(--kb-color-bg-muted);
+  font-weight: var(--kb-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.footTd.pinned {
+  z-index: 3;
+}
+
+.empty {
+  height: 96px;
+  color: var(--kb-color-text-secondary);
+  text-align: center;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kb-space-sm);
+  background: color-mix(in srgb, var(--kb-color-bg) 70%, transparent);
+  color: var(--kb-color-text);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--kb-color-border);
+  border-top-color: var(--kb-color-primary);
+  border-radius: 50%;
+  animation: kb-grid-spin 0.8s linear infinite;
+}
+
+@keyframes kb-grid-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

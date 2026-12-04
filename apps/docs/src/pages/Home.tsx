@@ -54,6 +54,10 @@ export function Home({ theme, onThemeChange }: { theme: ThemeState; onThemeChang
             <Link to="/docs/button" className="cta">
               컴포넌트 보기
             </Link>
+            {/* 예제 화면은 배포할 때 같은 사이트의 /playground/에 함께 올린다. */}
+            <a href={`${import.meta.env.BASE_URL}playground/`} className="cta">
+              예제 화면: 거래처 관리
+            </a>
           </div>
         </section>
 
@@ -162,18 +166,18 @@ export function Home({ theme, onThemeChange }: { theme: ThemeState; onThemeChang
                 </tr>
                 <tr>
                   <th scope="row"><code>@kbiz-ui/react</code></th>
-                  <td>기본 컴포넌트</td>
-                  <td>Button</td>
+                  <td>기본 컴포넌트 (버튼·입력·선택·날짜·탭·대화상자·알림 등)</td>
+                  <td>사용 가능</td>
                 </tr>
                 <tr>
                   <th scope="row"><code>@kbiz-ui/grid</code></th>
-                  <td>업무용 그리드 (TanStack Table 기반)</td>
-                  <td>개발 예정</td>
+                  <td>업무용 그리드 (TanStack Table 기반, 행 상태·편집·합계·가상 스크롤·엑셀)</td>
+                  <td>사용 가능</td>
                 </tr>
                 <tr>
                   <th scope="row"><code>@kbiz-ui/patterns</code></th>
                   <td>조회조건·목록-상세·마스터-디테일 화면 패턴</td>
-                  <td>개발 예정</td>
+                  <td>사용 가능</td>
                 </tr>
               </tbody>
             </table>

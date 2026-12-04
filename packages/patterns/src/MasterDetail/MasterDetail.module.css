@@ -1,0 +1,11 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--kb-space-lg);
+  min-width: 0;
+  font-family: var(--kb-font-sans);
+}
+
+.fill {
+  grid-template-rows: minmax(0, var(--kb-master-ratio, 1fr)) minmax(0, var(--kb-detail-ratio, 1fr));
+}

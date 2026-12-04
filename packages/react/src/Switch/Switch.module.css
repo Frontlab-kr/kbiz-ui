@@ -1,0 +1,93 @@
+.root {
+  --_w: 32px;
+  --_h: 18px;
+  --_thumb: 12px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kb-space-xs);
+  min-height: var(--kb-size-control-height-sm);
+  color: var(--kb-color-text);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  line-height: var(--kb-line-height-tight);
+  word-break: keep-all;
+  cursor: pointer;
+  user-select: none;
+}
+
+.small {
+  --_w: 26px;
+  --_h: 14px;
+  --_thumb: 8px;
+}
+
+.track {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--_w);
+  height: var(--_h);
+  margin: 0;
+  padding: 0 2px;
+  border: var(--kb-border-width-default) solid var(--kb-palette-gray500);
+  border-radius: var(--kb-radius-full);
+  background: var(--kb-color-bg);
+  cursor: inherit;
+  transition:
+    background-color var(--kb-duration-fast),
+    border-color var(--kb-duration-fast);
+}
+
+.track:focus-visible {
+  outline: var(--kb-border-width-focus) solid var(--kb-color-focus);
+  outline-offset: 2px;
+}
+
+.thumb {
+  display: block;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border-radius: var(--kb-radius-full);
+  background: var(--kb-palette-gray500);
+  transition: transform var(--kb-duration-fast);
+}
+
+.track[data-state='checked'] {
+  border-color: var(--kb-color-primary);
+  background: var(--kb-color-primary);
+}
+
+.track[data-state='checked'] .thumb {
+  background: var(--kb-color-on-primary);
+  /* 트랙 너비 - 좌우 여백 - 테두리 - 손잡이 */
+  transform: translateX(calc(var(--_w) - var(--_thumb) - 6px));
+}
+
+.disabled {
+  color: var(--kb-color-text-secondary);
+  cursor: not-allowed;
+}
+
+.disabled .track {
+  border-color: var(--kb-color-border);
+  background: var(--kb-color-bg-disabled);
+}
+
+.disabled .thumb,
+.disabled .track[data-state='checked'] .thumb {
+  background: var(--kb-color-border);
+}
+
+.disabled .track[data-state='checked'] {
+  background: var(--kb-color-bg-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb {
+    transition: none;
+  }
+}

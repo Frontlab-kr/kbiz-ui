@@ -4,8 +4,12 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "types": ["vite/client", "node"],
-    "paths": { "@kbiz-ui/react": ["../../packages/react/src/index.ts"] }
+    "paths": {
+      "@kbiz-ui/react": ["../../packages/react/src/index.ts"],
+      "@kbiz-ui/grid": ["../../packages/grid/src/index.ts"],
+      "@kbiz-ui/patterns": ["../../packages/patterns/src/index.ts"]
+    }
   },
-  "include": ["src", "vite.config.ts", "../../packages/react/src"],
-  "exclude": ["../../packages/react/src/**/*.test.tsx"]
+  "include": ["src", "vite.config.ts", "../../packages/react/src", "../../packages/grid/src", "../../packages/patterns/src"],
+  "exclude": ["../../packages/*/src/**/*.test.tsx", "../../packages/*/src/**/*.test.ts"]
 }

@@ -66,7 +66,7 @@ export function FormField({
         className={cx(styles.root, layout === 'horizontal' && styles.horizontal, disabled && styles.disabled, className)}
         style={rootStyle}
       >
-        <label className={styles.label} htmlFor={id}>
+        <label id={`${id}-label`} className={styles.label} htmlFor={id}>
           {label}
           {required && (
             <span className={styles.required} aria-hidden="true">

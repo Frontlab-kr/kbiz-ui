@@ -1,0 +1,28 @@
+.root[class] {
+  position: relative;
+}
+
+.clearable .input {
+  padding-right: 22px;
+}
+
+.chevron {
+  display: inline-flex;
+  flex: none;
+  color: var(--kb-color-text-secondary);
+  pointer-events: none;
+}
+
+.open .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  position: fixed;
+}
+
+.highlight {
+  background: var(--kb-color-primary-subtle);
+  color: inherit;
+  font-weight: var(--kb-font-weight-semibold);
+}

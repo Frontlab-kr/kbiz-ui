@@ -1,11 +1,50 @@
 {
   "name": "@kbiz-ui/patterns",
   "version": "0.0.0",
-  "private": true,
-  "description": "업무 화면 패턴 (SearchPanel, ListDetail, MasterDetail, PageHeader) — 준비 중",
+  "description": "한국 업무 화면 패턴 (PageHeader, SearchPanel, ListDetail, MasterDetail)",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "@kbiz-ui/react": "workspace:^",
+    "@kbiz-ui/tokens": "workspace:^",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@kbiz-ui/react": "workspace:^",
+    "@kbiz-ui/tokens": "workspace:^",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.1",
+    "react": ">=18",
+    "react-dom": ">=18",
+    "@kbiz-ui/grid": "workspace:^"
   }
 }

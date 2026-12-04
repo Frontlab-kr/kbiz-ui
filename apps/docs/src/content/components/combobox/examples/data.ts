@@ -1,0 +1,15 @@
+export const depts = [
+  { value: 'D10', label: '경영지원팀' },
+  { value: 'D11', label: '인사팀' },
+  { value: 'D12', label: '재무회계팀' },
+  { value: 'D20', label: '영업1팀' },
+  { value: 'D21', label: '영업2팀' },
+  { value: 'D22', label: '해외영업팀' },
+  { value: 'D30', label: '구매팀' },
+  { value: 'D31', label: '물류팀' },
+  { value: 'D40', label: 'IT개발팀' },
+  { value: 'D41', label: 'IT운영팀' },
+  { value: 'D50', label: '품질관리팀' },
+  { value: 'D60', label: '생산1팀' },
+  { value: 'D61', label: '생산2팀', disabled: true },
+];
