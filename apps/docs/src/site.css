@@ -868,7 +868,8 @@ kbd {
 
 .pager a {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   min-width: 200px;
   padding: 12px 16px;
   border: 1px solid var(--kb-color-border-subtle);
@@ -884,7 +885,33 @@ kbd {
   background: var(--kb-color-bg-subtle);
 }
 
-.pager span {
+.pager-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.pager-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--kb-color-text-secondary);
+  transition: transform var(--kb-duration-fast), color var(--kb-duration-fast);
+}
+
+.pager a:hover .pager-icon {
+  color: var(--kb-color-primary);
+}
+
+.pager-prev:hover .pager-icon {
+  transform: translateX(-2px);
+}
+
+.pager-next:hover .pager-icon {
+  transform: translateX(2px);
+}
+
+.pager-text span {
   color: var(--kb-color-text-secondary);
   font-size: 12px;
   font-weight: 500;

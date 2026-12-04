@@ -1,3 +1,4 @@
+import { ArrowBack, ArrowForward } from '@kbiz-ui/icons';
 import { Suspense, useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { docs, findDoc } from '../content/registry';
@@ -66,16 +67,22 @@ export function DocLayout({ theme, onThemeChange }: { theme: ThemeState; onTheme
               <nav className="pager" aria-label="이전·다음 문서">
                 {prev ? (
                   <Link to={`/docs/${prev.slug}`} className="pager-prev">
-                    <span>이전</span>
-                    {prev.title}
+                    <ArrowBack className="pager-icon" />
+                    <span className="pager-text">
+                      <span>이전</span>
+                      {prev.title}
+                    </span>
                   </Link>
                 ) : (
                   <span />
                 )}
                 {next && (
                   <Link to={`/docs/${next.slug}`} className="pager-next">
-                    <span>다음</span>
-                    {next.title}
+                    <span className="pager-text">
+                      <span>다음</span>
+                      {next.title}
+                    </span>
+                    <ArrowForward className="pager-icon" />
                   </Link>
                 )}
               </nav>
