@@ -27,6 +27,7 @@ import {
 import { Link } from '../router';
 import type { PageProps } from '../routes';
 import './inquiry.css';
+import { Edit } from '@kbiz-ui/icons';
 
 type StatusFilter = 'all' | 'waiting' | 'answered';
 
@@ -202,7 +203,7 @@ export function InquiryPage(_props: PageProps) {
               <span>
                 {current.answer?.answeredBy} · {current.answer?.answeredAt}
               </span>
-              <Button
+              <Button icon={<Edit />}
                 size="small"
                 onClick={() => {
                   setDraft(current.answer?.content ?? '');

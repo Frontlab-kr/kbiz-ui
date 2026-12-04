@@ -30,6 +30,7 @@ import {
 } from '../mock/orders';
 import type { PageProps } from '../routes';
 import './order.css';
+import { Download } from '@kbiz-ui/icons';
 
 const emptyQuery: OrderQuery = { ordered: [null, null], field: 'orderNo', keyword: '', payMethod: null };
 const tabs: Array<OrderStatus | 'all'> = ['all', 'paid', 'preparing', 'shipping', 'delivered', 'cancelRequested', 'returnRequested'];
@@ -175,7 +176,7 @@ export function OrderPage(_props: PageProps) {
       <PageHeader
         title="주문 관리"
         breadcrumb={['회원·주문', '주문 관리']}
-        extra={<Button onClick={() => grid.current!.exportExcel({ fileName: '주문목록', sheetName: '주문' })}>엑셀 다운로드</Button>}
+        extra={<Button icon={<Download />} onClick={() => grid.current!.exportExcel({ fileName: '주문목록', sheetName: '주문' })}>엑셀 다운로드</Button>}
       />
 
       <SearchPanel aria-label="주문 조회조건" onSearch={search} onReset={() => setQuery(emptyQuery)} loading={loading}>

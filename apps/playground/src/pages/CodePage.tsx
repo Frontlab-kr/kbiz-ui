@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { fetchCodeItems, saveCodes, searchCodeGroups, type CodeGroup, type CodeItem, type CodeQuery } from '../mock/codes';
 import type { PageProps } from '../routes';
 import './code.css';
+import { Delete, Save } from '@kbiz-ui/icons';
 
 const emptyQuery: CodeQuery = { groupCode: '', groupName: '', useYn: null };
 const useOptions = [
@@ -242,7 +243,7 @@ export function CodePage(_props: PageProps) {
             >
               엑셀 다운로드
             </DropdownButton>
-            <Button type="primary" onClick={save}>
+            <Button icon={<Save />} type="primary" onClick={save}>
               저장
             </Button>
           </>
@@ -269,7 +270,7 @@ export function CodePage(_props: PageProps) {
             <Button size="small" onClick={() => master.current!.addRow()}>
               행 추가
             </Button>
-            <Button size="small" danger onClick={() => removeRows('master')}>
+            <Button icon={<Delete />} size="small" danger onClick={() => removeRows('master')}>
               행 삭제
             </Button>
           </div>
@@ -298,7 +299,7 @@ export function CodePage(_props: PageProps) {
             <Button size="small" onClick={addDetail} disabled={!active || activeIsNew}>
               행 추가
             </Button>
-            <Button size="small" danger onClick={() => removeRows('detail')} disabled={!active || activeIsNew}>
+            <Button icon={<Delete />} size="small" danger onClick={() => removeRows('detail')} disabled={!active || activeIsNew}>
               행 삭제
             </Button>
           </div>

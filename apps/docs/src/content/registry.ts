@@ -41,6 +41,7 @@ export const docs: DocEntry[] = [
   ready('tokens', '디자인 토큰', '기초', '색·간격·타이포·그림자를 CSS 변수로 제공', () => import('./guides/Tokens'), 'token css variable color'),
   ready('density', '밀도', '기초', '기본(32px)과 촘촘하게(28px) 크기 전환', () => import('./guides/Density'), 'density compact'),
   ready('theming', '테마·브랜드 색', '기초', 'CSS 변수만 바꿔 회사 브랜드 색 적용', () => import('./guides/Theming'), 'theme brand color'),
+  ready('icons', '아이콘', '기초', 'Google Material Symbols 약 3,900개를 React 컴포넌트로', () => import('./guides/Icons'), 'icon material symbols google 아이콘'),
   ready('accessibility', '접근성', '기초', 'KWCAG 기준과 검사 방법', () => import('./guides/Accessibility'), 'a11y kwcag wcag'),
 
   ready('button', 'Button', '버튼·입력', '조회·저장·삭제 같은 화면 동작을 실행하는 버튼', () => import('./components/button/ButtonDoc'), '버튼'),

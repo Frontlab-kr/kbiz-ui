@@ -41,6 +41,7 @@ import {
 } from '../mock/members';
 import type { PageProps } from '../routes';
 import './member.css';
+import { Download, Save } from '@kbiz-ui/icons';
 
 /** 그리드에는 가린 값만 넣는다. 엑셀 내려받기도 이 값으로 나가므로 원본이 새지 않는다. */
 type MemberRow = Member;
@@ -189,7 +190,7 @@ export function MemberPage(_props: PageProps) {
             >
               <Button>상태 변경{selected.length ? ` (${selected.length})` : ''}</Button>
             </Dropdown>
-            <Button onClick={() => grid.current!.exportExcel({ fileName: '회원목록', sheetName: '회원' })}>엑셀 다운로드</Button>
+            <Button icon={<Download />} onClick={() => grid.current!.exportExcel({ fileName: '회원목록', sheetName: '회원' })}>엑셀 다운로드</Button>
           </>
         }
       />
@@ -360,7 +361,7 @@ export function MemberPage(_props: PageProps) {
                     <FormField label="관리자 메모" help="회원에게 보이지 않는 내부 메모입니다.">
                       <Textarea rows={6} maxLength={500} showCount value={memo} onChange={(e) => setMemo(e.target.value)} />
                     </FormField>
-                    <Button type="primary" onClick={saveMemo} disabled={memo === d.memo}>
+                    <Button icon={<Save />} type="primary" onClick={saveMemo} disabled={memo === d.memo}>
                       메모 저장
                     </Button>
                   </div>

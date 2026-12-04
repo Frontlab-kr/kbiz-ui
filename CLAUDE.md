@@ -36,6 +36,7 @@ packages/
   grid/        # 업무용 그리드 (TanStack Table 래퍼)
   patterns/    # 조회조건 영역, 목록-상세 등 화면 패턴
   charts/      # 차트 (SVG 직접 구현, 외부 의존성 없음)
+  icons/       # 아이콘 (Material Symbols → SVG 컴포넌트, 빌드 때 생성)
 apps/
   docs/        # 문서 사이트 (GitHub Pages)
   playground/  # 예제 업무 화면 (실제 SI 화면처럼)
@@ -122,6 +123,7 @@ apps/
 | 의존성 설치 | pnpm 최소 공개 기간 정책을 지킨다(예외 목록을 추가하지 않는다) | 확정 |
 | 쌓임 순서(z-index) | sticky 1050 < modal 1100 < dropdown 1150 < toast 1200 < tooltip 1300. 대화상자 안 팝업이 가려지지 않게 dropdown을 modal 위에 둔다 | 확정 |
 | 차트 | `@kbiz-ui/charts` 무료 공개, SVG 직접 구현(의존성 0, 망분리). 키보드 탐색·aria-live 안내·표로 보기 기본 제공. 계열 색 토큰 `--kb-chart-series1~8`(흰 바탕 3:1 이상) (2026-12-04) | 확정 |
+| 아이콘 | `@kbiz-ui/icons`: Google Material Symbols(Outlined, 굵기 400, Apache-2.0)를 `@material-symbols/svg-400`에서 생성한 SVG 컴포넌트(트리 셰이킹, 폰트·CDN 없음). `src/generated/`는 커밋하지 않고 build·test·dev 때 생성. 채운 모양은 `…Fill` (2026-12-04) | 확정 |
 | 접근성 검사 | axe 전체 규칙, **색대비 포함**. jsdom은 색대비를 못 보므로 토큰 테스트(색 조합 4.5:1)와 문서 사이트를 실제 브라우저에서 axe로 검사 | 확정 |
 
 ## 개발 명령

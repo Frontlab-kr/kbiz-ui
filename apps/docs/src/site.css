@@ -1593,3 +1593,63 @@ kbd {
     transition: none;
   }
 }
+
+/* 아이콘 찾기 */
+.icon-finder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.icon-finder-count {
+  color: var(--kb-color-text-secondary);
+  font-size: var(--kb-font-size-sm);
+}
+.icon-finder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.icon-finder-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 84px;
+  padding: 12px 6px 8px;
+  border: 1px solid var(--kb-color-border-subtle);
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.icon-finder-item:hover {
+  border-color: var(--kb-color-primary);
+  color: var(--kb-color-primary);
+}
+.icon-finder-item:focus-visible {
+  outline: 2px solid var(--kb-color-focus);
+  outline-offset: 1px;
+}
+.icon-finder-item span {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--kb-color-text-secondary);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.icon-finder-empty {
+  color: var(--kb-color-text-secondary);
+}
+.icon-finder-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}

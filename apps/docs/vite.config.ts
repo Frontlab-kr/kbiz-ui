@@ -10,6 +10,7 @@ const reactSrc = fileURLToPath(new URL('../../packages/react/src', import.meta.u
 const gridSrc = fileURLToPath(new URL('../../packages/grid/src', import.meta.url));
 const patternsSrc = fileURLToPath(new URL('../../packages/patterns/src', import.meta.url));
 const chartsSrc = fileURLToPath(new URL('../../packages/charts/src', import.meta.url));
+const iconsSrc = fileURLToPath(new URL('../../packages/icons/src', import.meta.url));
 
 /**
  * GitHub Pages는 서버 라우팅이 없다. 문서 주소(/docs/<slug>)마다 index.html을 복사해
@@ -58,6 +59,8 @@ export default defineConfig({
       '@kbiz-ui/grid': join(gridSrc, 'index.ts'),
       '@kbiz-ui/patterns': join(patternsSrc, 'index.ts'),
       '@kbiz-ui/charts': join(chartsSrc, 'index.ts'),
+      '@kbiz-ui/icons/catalog': join(iconsSrc, 'catalog.ts'),
+      '@kbiz-ui/icons': join(iconsSrc, 'index.ts'),
     },
   },
 });

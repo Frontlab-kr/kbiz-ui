@@ -26,6 +26,7 @@ import {
 } from '../mock/admins';
 import type { PageProps } from '../routes';
 import './admin.css';
+import { Add, Edit, Save } from '@kbiz-ui/icons';
 
 type Confirm = { title: string; description: string; okText: string; onOk: () => void };
 
@@ -249,10 +250,10 @@ function AccountTab() {
             >
               <Button size="small" disabled={!selected.length}>비밀번호 초기화</Button>
             </Popconfirm>
-            <Button size="small" onClick={() => grid.current && openForm(grid.current.getSelectedRows()[0])} disabled={selected.length !== 1}>
+            <Button icon={<Edit />} size="small" onClick={() => grid.current && openForm(grid.current.getSelectedRows()[0])} disabled={selected.length !== 1}>
               수정
             </Button>
-            <Button size="small" type="primary" onClick={() => openForm()}>
+            <Button icon={<Add />} size="small" type="primary" onClick={() => openForm()}>
               신규 등록
             </Button>
           </div>
@@ -429,7 +430,7 @@ function PermissionTab({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => v
             <Button size="small" onClick={() => void load()} disabled={!dirty}>
               되돌리기
             </Button>
-            <Button size="small" type="primary" onClick={() => void save()} disabled={!dirty} loading={saving}>
+            <Button icon={<Save />} size="small" type="primary" onClick={() => void save()} disabled={!dirty} loading={saving}>
               저장
             </Button>
           </div>

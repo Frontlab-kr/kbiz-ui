@@ -24,6 +24,7 @@ import {
 } from '@kbiz-ui/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { kindOptions, owners, saveCustomers, searchCustomers, type Customer, type CustomerQuery } from '../mock/customers';
+import { Add, Delete, Save } from '@kbiz-ui/icons';
 
 const emptyQuery: CustomerQuery = { name: '', kind: null, owner: null, since: [null, null], active: 'all', minLimit: null };
 const ownerOptions = owners.map((o) => ({ value: o, label: o }));
@@ -275,8 +276,8 @@ export function CustomerPage() {
             <Switch size="small" checked={compact} onChange={setCompact}>
               촘촘하게
             </Switch>
-            <Button onClick={() => grid.current!.addRow()}>신규</Button>
-            <Button danger onClick={remove}>
+            <Button icon={<Add />} onClick={() => grid.current!.addRow()}>신규</Button>
+            <Button icon={<Delete />} danger onClick={remove}>
               삭제
             </Button>
             <DropdownButton
@@ -294,7 +295,7 @@ export function CustomerPage() {
             >
               엑셀 다운로드
             </DropdownButton>
-            <Button type="primary" onClick={save}>
+            <Button icon={<Save />} type="primary" onClick={save}>
               저장
             </Button>
             <input

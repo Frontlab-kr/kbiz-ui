@@ -6,6 +6,7 @@ import { Link, navigate, useRoute } from '../../router';
 import type { PageProps } from '../../routes';
 import { readListState, toQueryString, type NoticeListState } from './noticeQuery';
 import './notices.css';
+import { EditSquare } from '@kbiz-ui/icons';
 
 const PAGE_SIZE = 10;
 
@@ -76,7 +77,7 @@ export function NoticeListPage(_props: PageProps) {
         breadcrumb={['고객 지원', '공지사항']}
         description="회원에게 보이는 공지를 등록하고 관리합니다."
         extra={
-          <Button type="primary" onClick={() => navigate('/notices/new')}>
+          <Button icon={<EditSquare />} type="primary" onClick={() => navigate('/notices/new')}>
             글쓰기
           </Button>
         }

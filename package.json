@@ -9,10 +9,10 @@
   "scripts": {
     "build": "pnpm -r --filter \"./packages/*\" build",
     "typecheck": "pnpm -r typecheck",
-    "test": "vitest run",
+    "test": "pnpm --filter @kbiz-ui/icons generate && vitest run",
     "test:watch": "vitest",
-    "playground": "pnpm --filter @kbiz-ui/tokens build && pnpm --filter playground dev",
-    "docs": "pnpm --filter @kbiz-ui/tokens build && pnpm --filter docs dev",
+    "playground": "pnpm --filter @kbiz-ui/tokens build && pnpm --filter @kbiz-ui/icons generate && pnpm --filter playground dev",
+    "docs": "pnpm --filter @kbiz-ui/tokens build && pnpm --filter @kbiz-ui/icons generate && pnpm --filter docs dev",
     "build-docs": "pnpm build && pnpm --filter docs build && pnpm --filter playground exec vite build --base=/kbiz-ui/pages/ --outDir ../docs/dist/pages --emptyOutDir"
   },
   "devDependencies": {

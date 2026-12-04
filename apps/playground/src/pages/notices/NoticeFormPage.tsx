@@ -23,6 +23,7 @@ import { navigate, useRoute } from '../../router';
 import type { PageProps } from '../../routes';
 import { queryOf } from './noticeQuery';
 import './notices.css';
+import { List } from '@kbiz-ui/icons';
 
 interface Form {
   category: string | null;
@@ -146,7 +147,7 @@ export function NoticeFormPage({ params }: PageProps) {
             <Skeleton title rows={8} />
           ) : (
             <Empty description="수정할 공지를 찾을 수 없습니다.">
-              <Button onClick={() => navigate(`/notices${qs}`)}>목록</Button>
+              <Button icon={<List />} onClick={() => navigate(`/notices${qs}`)}>목록</Button>
             </Empty>
           )}
         </Card>

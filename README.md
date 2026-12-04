@@ -11,6 +11,7 @@
 | `@kbiz-ui/grid` | 업무용 그리드 (TanStack Table 기반): 다단 헤더, 고정, 정렬, 행 상태 I/U/D, 편집, 합계, 가상 스크롤, 엑셀 입출력 | 사용 가능 |
 | `@kbiz-ui/patterns` | PageHeader, SearchPanel(조회조건), ListDetail, MasterDetail | 사용 가능 |
 | `@kbiz-ui/charts` | 막대·선·영역·혼합·원/도넛·스파크라인·게이지 (SVG 직접 구현, 의존성 없음) | 사용 가능 |
+| `@kbiz-ui/icons` | Google Material Symbols 약 3,900개를 React SVG 컴포넌트로 (Apache-2.0, 외부 요청 없음) | 사용 가능 |
 
 ## 개발
 

@@ -6,6 +6,7 @@ import { Link, navigate, useRoute } from '../../router';
 import type { PageProps } from '../../routes';
 import { queryOf } from './noticeQuery';
 import './notices.css';
+import { Delete, Edit, List } from '@kbiz-ui/icons';
 
 type Loaded = { notice: Notice; prev: Notice | null; next: Notice | null } | null;
 
@@ -48,7 +49,7 @@ export function NoticeDetailPage({ params }: PageProps) {
         {header('공지사항 상세')}
         <Card>
           <Empty description="공지를 찾을 수 없습니다. 삭제되었거나 주소가 잘못되었습니다.">
-            <Button onClick={toList}>목록</Button>
+            <Button icon={<List />} onClick={toList}>목록</Button>
           </Empty>
         </Card>
       </div>
@@ -153,12 +154,12 @@ export function NoticeDetailPage({ params }: PageProps) {
         </table>
 
         <div className="notice-actions">
-          <Button onClick={toList}>목록</Button>
+          <Button icon={<List />} onClick={toList}>목록</Button>
           <div className="notice-actions-right">
-            <Button danger onClick={() => setConfirmOpen(true)}>
+            <Button icon={<Delete />} danger onClick={() => setConfirmOpen(true)}>
               삭제
             </Button>
-            <Button type="primary" onClick={() => navigate(`/notices/${n.id}/edit${qs}`)}>
+            <Button icon={<Edit />} type="primary" onClick={() => navigate(`/notices/${n.id}/edit${qs}`)}>
               수정
             </Button>
           </div>

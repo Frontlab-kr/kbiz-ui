@@ -14,7 +14,8 @@
     "react-dom": ">=18",
     "@kbiz-ui/grid": "workspace:^",
     "@kbiz-ui/patterns": "workspace:^",
-    "@kbiz-ui/charts": "workspace:^"
+    "@kbiz-ui/charts": "workspace:^",
+    "@kbiz-ui/icons": "workspace:^"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",

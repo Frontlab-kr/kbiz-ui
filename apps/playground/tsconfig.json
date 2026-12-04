@@ -8,7 +8,8 @@
       "@kbiz-ui/react": ["../../packages/react/src/index.ts"],
       "@kbiz-ui/grid": ["../../packages/grid/src/index.ts"],
       "@kbiz-ui/patterns": ["../../packages/patterns/src/index.ts"],
-      "@kbiz-ui/charts": ["../../packages/charts/src/index.ts"]
+      "@kbiz-ui/charts": ["../../packages/charts/src/index.ts"],
+      "@kbiz-ui/icons": ["../../packages/icons/src/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts", "../../packages/react/src/css-modules.d.ts"]

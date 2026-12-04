@@ -21,6 +21,7 @@ import { useEffect, useRef, useState } from 'react';
 import { type AccessLog, type AccessLogQuery, admins, kindLabel, kindOptions, type LogKind, logExcelDownload, searchAccessLogs } from '../mock/accessLogs';
 import type { PageProps } from '../routes';
 import './log.css';
+import { Download } from '@kbiz-ui/icons';
 
 const initialQuery = (): AccessLogQuery => ({ period: [addDays(todayISO(), -7), todayISO()], admin: null, kind: null, ip: '' });
 const adminOptions = admins.map((a) => ({ value: a.id, label: `${a.name} (${a.id})` }));
@@ -111,7 +112,7 @@ export function AccessLogPage(_props: PageProps) {
         title="접속 이력"
         breadcrumb={['시스템', '접속 이력']}
         description="관리자의 로그인·개인정보 조회·다운로드 기록을 확인합니다."
-        extra={<Button onClick={openExcel}>엑셀 다운로드</Button>}
+        extra={<Button icon={<Download />} onClick={openExcel}>엑셀 다운로드</Button>}
       />
 
       <Alert

@@ -14,6 +14,7 @@ export default defineConfig({
       '@kbiz-ui/grid': src('grid'),
       '@kbiz-ui/patterns': src('patterns'),
       '@kbiz-ui/charts': src('charts'),
+      '@kbiz-ui/icons': src('icons'),
     },
   },
 });

@@ -10,7 +10,7 @@ export default function Installation() {
       <Section id="install" title="설치">
         <CodeBlock language="bash" label="설치 명령" code={`pnpm add @kbiz-ui/tokens @kbiz-ui/react`} />
         <p>그리드·화면 패턴·차트가 필요하면 함께 설치합니다.</p>
-        <CodeBlock language="bash" label="그리드·화면 패턴·차트 설치 명령" code={`pnpm add @kbiz-ui/grid @kbiz-ui/patterns @kbiz-ui/charts`} />
+        <CodeBlock language="bash" label="그리드·화면 패턴·차트·아이콘 설치 명령" code={`pnpm add @kbiz-ui/grid @kbiz-ui/patterns @kbiz-ui/charts @kbiz-ui/icons`} />
         <p>React 18 이상이 필요합니다.</p>
       </Section>
       <Section id="styles" title="스타일 불러오기">
