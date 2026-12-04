@@ -31,7 +31,7 @@ function typeLabel(type: DocgenProp['type']): string {
 }
 
 /** 컴포넌트 타입(JSDoc 포함)에서 자동으로 만든 props 표. */
-export function PropsTable({ component }: { component: ComponentType<never> }) {
+export function PropsTable({ component, element = 'button' }: { component: ComponentType<never>; element?: string | null }) {
   const info = (component as unknown as { __docgenInfo?: DocgenInfo }).__docgenInfo;
   if (!info) return <p>props 정보를 불러오지 못했습니다.</p>;
 
@@ -66,9 +66,11 @@ export function PropsTable({ component }: { component: ComponentType<never> }) {
           ))}
         </tbody>
       </table>
-      <p className="table-note">
-        위 props 외에 <code>&lt;button&gt;</code>의 기본 HTML 속성(<code>aria-*</code>, <code>onClick</code> 등)을 모두 받습니다.
-      </p>
+      {element && (
+        <p className="table-note">
+          위 props 외에 <code>&lt;{element}&gt;</code>의 기본 HTML 속성(<code>aria-*</code>, <code>on*</code> 이벤트 등)을 모두 받습니다.
+        </p>
+      )}
     </div>
   );
 }

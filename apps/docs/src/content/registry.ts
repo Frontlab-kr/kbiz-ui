@@ -32,7 +32,7 @@ const planned = (slug: string, title: string, group: string, description: string
   keywords,
 });
 
-export const groups = ['시작하기', '기초', '기본 컴포넌트', '한국 특화 입력', '그리드', '화면 패턴'] as const;
+export const groups = ['시작하기', '기초', '기본 컴포넌트', '그리드', '화면 패턴'] as const;
 
 export const docs: DocEntry[] = [
   ready('introduction', '소개', '시작하기', '한국 업무 화면을 위한 디자인 시스템의 목표와 원칙', () => import('./guides/Introduction')),
@@ -45,9 +45,10 @@ export const docs: DocEntry[] = [
 
   ready('button', 'Button', '기본 컴포넌트', '조회·저장·삭제 같은 화면 동작을 실행하는 버튼', () => import('./components/button/ButtonDoc'), '버튼'),
   planned('icon-button', 'IconButton', '기본 컴포넌트', '아이콘만 있는 버튼', '아이콘 버튼'),
-  planned('input', 'Input', '기본 컴포넌트', '한 줄 텍스트 입력', '입력'),
-  planned('number-input', 'NumberInput', '기본 컴포넌트', '콤마가 들어가는 숫자·금액 입력', '숫자 금액'),
-  planned('textarea', 'Textarea', '기본 컴포넌트', '여러 줄 텍스트 입력', '여러 줄'),
+  ready('input', 'Input', '기본 컴포넌트', '한 줄 텍스트 입력', () => import('./components/input/InputDoc'), '입력 텍스트'),
+  ready('number-input', 'NumberInput', '기본 컴포넌트', '콤마가 들어가는 숫자·금액 입력', () => import('./components/number-input/NumberInputDoc'), '숫자 금액 콤마'),
+  ready('textarea', 'Textarea', '기본 컴포넌트', '여러 줄 텍스트 입력', () => import('./components/textarea/TextareaDoc'), '여러 줄 비고'),
+  ready('form-field', 'FormField', '기본 컴포넌트', '라벨·필수 표시·오류 메시지', () => import('./components/form-field/FormFieldDoc'), '폼 라벨 필수 오류'),
   planned('select', 'Select', '기본 컴포넌트', '목록에서 하나 고르기', '셀렉트 선택'),
   planned('combobox', 'Combobox', '기본 컴포넌트', '검색해서 고르는 선택 상자', '콤보 검색'),
   planned('checkbox', 'Checkbox', '기본 컴포넌트', '여러 개 선택', '체크박스'),
@@ -59,12 +60,6 @@ export const docs: DocEntry[] = [
   planned('dialog', 'Dialog', '기본 컴포넌트', '모달 대화상자', '모달 팝업'),
   planned('toast', 'Toast', '기본 컴포넌트', '처리 결과 알림', '알림 토스트'),
   planned('tooltip', 'Tooltip', '기본 컴포넌트', '도움말 말풍선', '툴팁'),
-  planned('form-field', 'FormField', '기본 컴포넌트', '라벨·필수 표시·오류 메시지', '폼 라벨'),
-
-  planned('business-number', '사업자등록번호', '한국 특화 입력', '자동 하이픈과 검증 (000-00-00000)', 'business registration'),
-  planned('corporate-number', '법인등록번호', '한국 특화 입력', '자동 하이픈과 검증 (000000-0000000)', 'corporate registration'),
-  planned('phone', '전화번호', '한국 특화 입력', '일반·휴대폰 번호 자동 하이픈', 'phone mobile 휴대폰'),
-  planned('amount', '금액', '한국 특화 입력', '원화 콤마와 한글 금액 보조 표시', 'amount money 원화'),
 
   planned('data-grid', 'DataGrid', '그리드', '다단 헤더·고정 컬럼·행 상태(I/U/D)·합계·가상 스크롤·엑셀', '그리드 테이블 table'),
 

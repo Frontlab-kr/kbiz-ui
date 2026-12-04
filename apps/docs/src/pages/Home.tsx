@@ -9,7 +9,7 @@ const features = [
   { title: '고밀도', body: '입력·버튼 높이 32px, 촘촘하게 28px. 한 화면에 조회조건과 그리드를 함께 담습니다.' },
   { title: '키보드 우선', body: 'Tab 순서, Enter로 조회, 그리드 셀 이동·편집. 마우스 없이 입력하는 업무 사용자를 위해 설계합니다.' },
   { title: '한글 타이포', body: 'Pretendard, 단어 단위 줄바꿈(keep-all), 고정폭 숫자, 금액 우측 정렬.' },
-  { title: '한국 표기 관습', body: 'YYYY.MM.DD 날짜, 원화 콤마, 사업자등록번호·전화번호 자동 하이픈.' },
+  { title: '한국 표기 관습', body: 'YYYY.MM.DD 날짜, 원화 콤마, 요일·오전/오후 한국어 표기.' },
   { title: 'KWCAG 접근성', body: '명도 대비 4.5:1, 키보드 조작, 화면 읽기 프로그램 지원. 공공·대기업 납품 요건을 기준으로 합니다.' },
   { title: '망분리 환경', body: '폰트·아이콘을 패키지에 포함하고 런타임 외부 요청이 없습니다. 외부 CDN 없이 동작합니다.' },
 ];
@@ -162,7 +162,7 @@ export function Home({ theme, onThemeChange }: { theme: ThemeState; onThemeChang
                 </tr>
                 <tr>
                   <th scope="row"><code>@kbiz-ui/react</code></th>
-                  <td>기본 컴포넌트와 한국 특화 입력</td>
+                  <td>기본 컴포넌트</td>
                   <td>Button</td>
                 </tr>
                 <tr>

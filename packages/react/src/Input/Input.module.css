@@ -1,0 +1,139 @@
+/* Input·NumberInput·Textarea가 함께 쓰는 입력 상자 */
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kb-space-sm);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--kb-size-control-height);
+  padding: 0 var(--kb-size-control-padding-x);
+  border: var(--kb-border-width-default) solid var(--kb-color-border);
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-color-bg);
+  color: var(--kb-color-text);
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  line-height: var(--kb-line-height-tight);
+  cursor: text;
+  transition:
+    border-color var(--kb-duration-fast),
+    box-shadow var(--kb-duration-fast);
+}
+
+.root:hover {
+  border-color: var(--kb-color-border-strong);
+}
+
+/* 포커스: 테두리 + 1px 그림자 = 2px 강조 */
+.root:focus-within {
+  border-color: var(--kb-color-focus);
+  box-shadow: 0 0 0 1px var(--kb-color-focus);
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.input::placeholder {
+  color: var(--kb-color-text-placeholder);
+  opacity: 1;
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.affix {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--kb-color-text-secondary);
+  white-space: nowrap;
+}
+
+.clear {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0 -2px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kb-radius-full);
+  background: transparent;
+  color: var(--kb-color-text-secondary);
+  cursor: pointer;
+}
+
+.clear:hover {
+  background: var(--kb-color-bg-muted);
+  color: var(--kb-color-text);
+}
+
+/* 상태 */
+.error {
+  border-color: var(--kb-color-error);
+}
+
+.error:hover {
+  border-color: var(--kb-color-error);
+}
+
+.error:focus-within {
+  border-color: var(--kb-color-error);
+  box-shadow: 0 0 0 1px var(--kb-color-error);
+}
+
+.warning {
+  border-color: var(--kb-color-warning);
+}
+
+.warning:focus-within {
+  border-color: var(--kb-color-warning);
+  box-shadow: 0 0 0 1px var(--kb-color-warning);
+}
+
+.readOnly {
+  background: var(--kb-color-bg-subtle);
+}
+
+.disabled {
+  border-color: var(--kb-color-border-subtle);
+  background: var(--kb-color-bg-disabled);
+  color: var(--kb-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.disabled:hover {
+  border-color: var(--kb-color-border-subtle);
+}
+
+.disabled .input {
+  cursor: not-allowed;
+}
+
+/* 크기 */
+.small {
+  height: var(--kb-size-control-height-sm);
+  padding-inline: var(--kb-space-sm);
+  font-size: var(--kb-font-size-sm);
+}
+
+.large {
+  height: var(--kb-size-control-height-lg);
+  font-size: var(--kb-font-size-lg);
+}

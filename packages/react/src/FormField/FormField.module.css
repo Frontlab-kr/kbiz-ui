@@ -1,0 +1,71 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kb-space-xs);
+  min-width: 0;
+  font-family: var(--kb-font-sans);
+  font-size: var(--kb-size-control-font-size);
+  word-break: keep-all;
+}
+
+.horizontal {
+  display: grid;
+  grid-template-columns: var(--kb-field-label-width, 96px) minmax(0, 1fr);
+  column-gap: var(--kb-space-md);
+  row-gap: var(--kb-space-2xs);
+  align-items: start;
+}
+
+.label {
+  color: var(--kb-color-text);
+  font-weight: var(--kb-font-weight-semibold);
+  line-height: var(--kb-line-height-tight);
+}
+
+.horizontal .label {
+  display: flex;
+  align-items: center;
+  min-height: var(--kb-size-control-height);
+}
+
+.required {
+  margin-left: 2px;
+  color: var(--kb-color-error);
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kb-space-2xs);
+  min-width: 0;
+}
+
+.help,
+.error {
+  margin: 0;
+  font-size: var(--kb-font-size-sm);
+  line-height: var(--kb-line-height-normal);
+}
+
+.help {
+  color: var(--kb-color-text-secondary);
+}
+
+.error {
+  color: var(--kb-color-error);
+}
+
+.disabled .label {
+  color: var(--kb-color-text-secondary);
+}
+
+/* 좁은 화면에서는 세로 배치 */
+@media (max-width: 480px) {
+  .horizontal {
+    display: flex;
+  }
+
+  .horizontal .label {
+    min-height: 0;
+  }
+}
